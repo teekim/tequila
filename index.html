@@ -130,6 +130,10 @@ h1{font:400 clamp(30px,9vw,44px)/1.05 "Mochiy Pop One",sans-serif;margin:14px 0 
 .peek{position:fixed;left:0;top:0;width:120px;z-index:21;pointer-events:none;transform:translate(-300px,-300px)}
 .peek svg{width:100%;height:auto;display:block}
 @media(prefers-reduced-motion:reduce){.peek{display:none}}
+.champVid{display:none;position:relative;width:150px;height:150px;margin:0 auto 10px;border-radius:50%;overflow:hidden;border:4px solid #fff;box-shadow:0 0 0 4px #ffd24a,0 6px 14px rgba(58,26,18,.2)}
+.champVid.on{display:block;animation:pop .4s cubic-bezier(.3,1.5,.5,1)}
+.champVid video{width:100%;height:100%;object-fit:cover;display:block}
+.champVid .realTag{background:#e6b422;color:#3a1a12}
 .askReal{position:relative;width:190px;height:190px;margin:4px auto 0;border-radius:50%;overflow:hidden;border:5px solid #fff;box-shadow:0 0 0 4px #ff8fb0,0 8px 18px rgba(58,26,18,.25)}
 .askReal video{width:100%;height:100%;object-fit:cover;display:block}
 .realTag{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:#ff3d7f;color:#fff;font:900 12px "Zen Maru Gothic",sans-serif;padding:3px 10px;border-radius:99px;white-space:nowrap}
@@ -163,6 +167,7 @@ h1{font:400 clamp(30px,9vw,44px)/1.05 "Mochiy Pop One",sans-serif;margin:14px 0 
 .chip:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 .sep{flex:none;width:2px;height:30px;background:var(--line);border-radius:2px;margin:0 4px}
 .played .style{display:none}
+.played .walker .wp{pointer-events:none}
 .walker .wp{pointer-events:visiblePainted;cursor:pointer;transform-box:fill-box;transform-origin:50% 100%}
 .walker.joy .wp{animation:wjoy .5s ease-out 2}
 @keyframes wjoy{40%{transform:translateY(-26px)}}
@@ -390,6 +395,7 @@ footer{text-align:center;font-size:13px;opacity:.6;padding:8px 20px 22px}
     <p class="q" id="q">どれを出す？</p>
     <div class="hands" id="hands"></div>
     <div class="result" id="result" aria-live="polite">
+      <div class="champVid" id="champVid"><video id="danceVid" src="media/real-dance.mp4" muted loop playsinline preload="none"></video><span class="realTag" id="danceTag"></span></div>
       <div class="vsrow" id="vsrow"></div>
       <p class="verdict" id="verdict"></p>
       <p class="msg" id="msg"></p>
@@ -561,7 +567,7 @@ const T = {
     orProfile:"開かない時 →", pbT:"テキーラと写真撮った？", pbS:"", photoBtn:"フレームをつける", met:"テキーラに会った日 ♡", wan:"ワン♡", frameTip:"長押しで保存", shareImg:"シェア",
     pa:"甲：", youDef:"あなた", sigWord:"サイン：", nmL:"", nmPh:"お名前", sigL:"サイン", sigClr:"消す", share:"ストーリーにシェア", making:"…", saveTip:"長押しで保存", close:"閉じる",
     cardT:["テキーラに","じゃんけんで負けました"], cardScore:(y,d)=>"あなた "+y+" - "+d+" テキーラ", cardDate:"行き先：", cardNoDate:"行き先：？",
-    musNeed:"♪ タップで音", realTag:"本物のテキーラ", askH:"ねぇねぇ…\nインスタ交換してくれる？", askYes:"いいよ！", askNo:"契約書を見る"},
+    musNeed:"♪ タップで音", realTag:"本物のテキーラ", danceTag:"優勝ダンス", askH:"ねぇねぇ…\nインスタ交換してくれる？", askYes:"いいよ！", askNo:"契約書を見る"},
   en:{tag:"CEO", title:"Janken with Tequila", sub:"Best of 3", q:"Your move?", rock:"Rock", scissors:"Scissors", paper:"Paper", lang:"日本語",
     taunts:["Only ever lost to a sock","I'm the CEO","No mercy","You may pet me","Dad is shy"],
     sayStart:"Let's go!", back:n=>n?n+", you're back!":"You're back!", xmas:"Merry Christmas!", sayNext:"Next!", call:["Rock…","Paper…","Shoot!"], boop:"boop♡", you:"You", dog:"Tequila",
@@ -578,7 +584,7 @@ const T = {
     orProfile:"Not opening? →", pbT:"Photo with Tequila?", pbS:"", photoBtn:"Add a frame", met:"The day I met Tequila ♡", wan:"Woof♡", frameTip:"Long-press to save", shareImg:"Share",
     pa:"A: ", youDef:"You", sigWord:"Signed: ", nmL:"", nmPh:"Your name", sigL:"Sign", sigClr:"Clear", share:"Share to story", making:"…", saveTip:"Long-press to save", close:"Close",
     cardT:["I lost to Tequila","at janken"], cardScore:(y,d)=>"You "+y+" - "+d+" Tequila", cardDate:"Where: ", cardNoDate:"Where: ?",
-    musNeed:"♪ Tap for sound", realTag:"The real Tequila", askH:"Hey…\nswap Instagrams?", askYes:"Sure!", askNo:"See the contract"}
+    musNeed:"♪ Tap for sound", realTag:"The real Tequila", danceTag:"Victory dance", askH:"Hey…\nswap Instagrams?", askYes:"Sure!", askNo:"See the contract"}
 };
 
 const $ = id => document.getElementById(id);
@@ -687,6 +693,8 @@ function showResult(r,fresh){
   $("verdict").className = "verdict "+(r==="cheat"?"cheat":r);
   $("msg").textContent = r==="win" ? t.winMsg[Math.max(0,Math.min(M.you,2)-1)] : r==="draw" ? t.drawMsg : fin ? (r==="cheat"?t.cheatMsg+" "+t.champMsg:t.champMsg) : t.loseMsg;
   $("cert").classList.toggle("on",fin);
+  { const cv=$("champVid"), dv=$("danceVid"); const was=cv.classList.contains("on"); cv.classList.toggle("on",fin); $("danceTag").textContent=t.danceTag;
+    if(fin&&!was){ try{ dv.currentTime=0; const pp=dv.play(); if(pp&&pp.catch) pp.catch(()=>{}); }catch(e){} } if(!fin) try{ dv.pause(); }catch(e){} }
   if(fin) renderDoc();
 
   const tb=$("treatBtn"); tb.style.display=r==="win"?"":"none"; $("treatCount").style.display=r==="win"&&treats?"":"none";
