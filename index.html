@@ -134,6 +134,11 @@ h1{font:400 clamp(30px,9vw,44px)/1.05 "Mochiy Pop One",sans-serif;margin:14px 0 
 .champVid.on{display:block;animation:pop .4s cubic-bezier(.3,1.5,.5,1)}
 .champVid video{width:100%;height:100%;object-fit:cover;display:block}
 .champVid .realTag{background:#e6b422;color:#3a1a12}
+.cardPrev{display:none;position:relative;width:min(220px,62%);margin:16px auto 4px;padding:0;border:0;background:none;cursor:pointer}
+.cardPrev.on{display:block}
+.cardPrev img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;box-shadow:0 8px 20px rgba(58,26,18,.22),0 0 0 3px #fff;background:#ffd9c4}
+.cpTag{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:rgba(58,26,18,.75);color:#fff;font:900 12px "Zen Maru Gothic",sans-serif;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.cardPrev.busy img{opacity:.6}
 .askReal{position:relative;width:190px;height:190px;margin:4px auto 0;border-radius:50%;overflow:hidden;border:5px solid #fff;box-shadow:0 0 0 4px #ff8fb0,0 8px 18px rgba(58,26,18,.25)}
 .askReal video{width:100%;height:100%;object-fit:cover;display:block}
 .realTag{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:#ff3d7f;color:#fff;font:900 12px "Zen Maru Gothic",sans-serif;padding:3px 10px;border-radius:99px;white-space:nowrap}
@@ -428,6 +433,7 @@ footer{text-align:center;font-size:13px;opacity:.6;padding:8px 20px 22px}
         </div>
       </div>
       <a class="dogLink" id="dogLink" href="https://www.instagram.com/uvxteki/" target="_blank" rel="noopener"></a>
+      <button class="cardPrev" id="cardPrev" type="button" aria-label="preview"><img id="cardPrevImg" alt=""><span class="cpTag" id="cpTag"></span></button>
       <button class="btn share" id="shareBtn" type="button"></button>
       <button class="btn ghost" id="again" type="button"></button>
     </div>
@@ -567,7 +573,7 @@ const T = {
     orProfile:"開かない時 →", pbT:"テキーラと写真撮った？", pbS:"", photoBtn:"フレームをつける", met:"テキーラに会った日 ♡", wan:"ワン♡", frameTip:"長押しで保存", shareImg:"シェア",
     pa:"甲：", youDef:"あなた", sigWord:"サイン：", nmL:"", nmPh:"お名前", sigL:"サイン", sigClr:"消す", share:"ストーリーにシェア", making:"…", saveTip:"長押しで保存", close:"閉じる",
     cardT:["テキーラに","じゃんけんで負けました"], cardScore:(y,d)=>"あなた "+y+" - "+d+" テキーラ", cardDate:"行き先：", cardNoDate:"行き先：？",
-    musNeed:"♪ タップで音", realTag:"本物のテキーラ", danceTag:"優勝ダンス", askH:"ねぇねぇ…\nインスタ交換してくれる？", askYes:"いいよ！", askNo:"契約書を見る"},
+    musNeed:"♪ タップで音", realTag:"本物のテキーラ", cpTag:"プレビュー・タップで拡大", danceTag:"優勝ダンス", askH:"ねぇねぇ…\nインスタ交換してくれる？", askYes:"いいよ！", askNo:"契約書を見る"},
   en:{tag:"CEO", title:"Janken with Tequila", sub:"Best of 3", q:"Your move?", rock:"Rock", scissors:"Scissors", paper:"Paper", lang:"日本語",
     taunts:["Only ever lost to a sock","I'm the CEO","No mercy","You may pet me","Dad is shy"],
     sayStart:"Let's go!", back:n=>n?n+", you're back!":"You're back!", xmas:"Merry Christmas!", sayNext:"Next!", call:["Rock…","Paper…","Shoot!"], boop:"boop♡", you:"You", dog:"Tequila",
@@ -584,7 +590,7 @@ const T = {
     orProfile:"Not opening? →", pbT:"Photo with Tequila?", pbS:"", photoBtn:"Add a frame", met:"The day I met Tequila ♡", wan:"Woof♡", frameTip:"Long-press to save", shareImg:"Share",
     pa:"A: ", youDef:"You", sigWord:"Signed: ", nmL:"", nmPh:"Your name", sigL:"Sign", sigClr:"Clear", share:"Share to story", making:"…", saveTip:"Long-press to save", close:"Close",
     cardT:["I lost to Tequila","at janken"], cardScore:(y,d)=>"You "+y+" - "+d+" Tequila", cardDate:"Where: ", cardNoDate:"Where: ?",
-    musNeed:"♪ Tap for sound", realTag:"The real Tequila", danceTag:"Victory dance", askH:"Hey…\nswap Instagrams?", askYes:"Sure!", askNo:"See the contract"}
+    musNeed:"♪ Tap for sound", realTag:"The real Tequila", cpTag:"Preview · tap to enlarge", danceTag:"Victory dance", askH:"Hey…\nswap Instagrams?", askYes:"Sure!", askNo:"See the contract"}
 };
 
 const $ = id => document.getElementById(id);
@@ -692,7 +698,7 @@ function showResult(r,fresh){
   $("verdict").textContent = fin ? (r==="cheat"?t.champCheat:t.champ) : t[r];
   $("verdict").className = "verdict "+(r==="cheat"?"cheat":r);
   $("msg").textContent = r==="win" ? t.winMsg[Math.max(0,Math.min(M.you,2)-1)] : r==="draw" ? t.drawMsg : fin ? (r==="cheat"?t.cheatMsg+" "+t.champMsg:t.champMsg) : t.loseMsg;
-  $("cert").classList.toggle("on",fin);
+  $("cert").classList.toggle("on",fin); if(!fin){ $("cardPrev").classList.remove("on"); } else schedPrev();
   { const cv=$("champVid"), dv=$("danceVid"); const was=cv.classList.contains("on"); cv.classList.toggle("on",fin); $("danceTag").textContent=t.danceTag;
     if(fin&&!was){ try{ dv.currentTime=0; const pp=dv.play(); if(pp&&pp.catch) pp.catch(()=>{}); }catch(e){} } if(!fin) try{ dv.pause(); }catch(e){} }
   if(fin) renderDoc();
@@ -771,7 +777,7 @@ $("dopts").addEventListener("click", e=>{
   try{ navigator.clipboard.writeText(msg).then(()=>{ $("dhint").textContent=t.picked(l)+" "+t.copied; }).catch(()=>{}); }catch(err){}
   const s=document.querySelector(".stamp"); s.style.transform="rotate(-14deg) scale(1.5)"; setTimeout(()=>s.style.transform="",250);
 });
-$("nm").addEventListener("input", e=>{ herName=e.target.value.trim(); try{ localStorage.setItem("tq-name",herName); }catch(err){} const av=$("avHer"); if(herName) av.textContent=[...herName][0]; else av.innerHTML=HEART; });
+$("nm").addEventListener("input", e=>{ herName=e.target.value.trim(); schedPrev(); try{ localStorage.setItem("tq-name",herName); }catch(err){} const av=$("avHer"); if(herName) av.textContent=[...herName][0]; else av.innerHTML=HEART; });
 $("certOpen").addEventListener("click", openDoc);
 
 /* signature pad */
@@ -781,9 +787,9 @@ window.clearSig=()=>{ sx.save(); sx.setTransform(1,0,0,1,0,0); sx.clearRect(0,0,
 const pos=e=>{ const r=SG.getBoundingClientRect(); return [e.clientX-r.left,e.clientY-r.top]; };
 SG.addEventListener("pointerdown",e=>{ sizeSig(); drawing=true; SG.setPointerCapture(e.pointerId); const [x,y]=pos(e); sx.beginPath(); sx.moveTo(x,y); sx.lineTo(x+.1,y+.1); sx.stroke(); });
 SG.addEventListener("pointermove",e=>{ if(!drawing) return; const [x,y]=pos(e); sx.lineTo(x,y); sx.stroke(); });
-const endSig=()=>{ if(drawing && !signed){ signed=true; sfx.sparkle(); } drawing=false; };
+const endSig=()=>{ if(drawing && !signed){ signed=true; sfx.sparkle(); } if(drawing) schedPrev(); drawing=false; };
 SG.addEventListener("pointerup",endSig); SG.addEventListener("pointercancel",endSig);
-$("sigClr").addEventListener("click",()=>{ clearSig(); sfx.tap(); });
+$("sigClr").addEventListener("click",()=>{ clearSig(); sfx.tap(); schedPrev(); });
 addEventListener("resize",()=>{ sigW=0; sizeSig(); });
 
 /* story card */
@@ -844,21 +850,21 @@ $("photoIn").addEventListener("change", async e=>{
   im.src=u;
 });
 $("ovClose").addEventListener("click",()=>{ $("ov").classList.remove("on"); sfx.tap(); });
-$("shareBtn").addEventListener("click", async ()=>{
-  const b=$("shareBtn"), t=T[lang]; sfx.tap(); b.disabled=true; b.textContent=t.making;
-  try{
-    const blob=await makeCard(), file=new File([blob],"tequila-janken.png",{type:"image/png"});
-    if(navigator.canShare && navigator.canShare({files:[file]})){
-      try{ await navigator.share({files:[file]}); } catch(err){ if(err.name!=="AbortError") showOv(blob); }
-    } else showOv(blob);
-  } finally { b.disabled=false; b.textContent=t.share; }
-});
+let prevBlob=null, prevT=null, prevBusy=false, prevAgain=false;
+async function refreshPrev(){
+  if(!isFinal()) return; if(prevBusy){ prevAgain=true; return; } prevBusy=true; $("cardPrev").classList.add("on","busy"); $("cpTag").textContent=T[lang].cpTag;
+  try{ prevBlob=await makeCard(); const im=$("cardPrevImg"); const old=im.src; im.src=URL.createObjectURL(prevBlob); if(old&&old.startsWith("blob:")) URL.revokeObjectURL(old); }catch(e){}
+  $("cardPrev").classList.remove("busy"); prevBusy=false; if(prevAgain){ prevAgain=false; refreshPrev(); } }
+function schedPrev(){ clearTimeout(prevT); prevT=setTimeout(refreshPrev,450); }
+async function openPreview(){ sfx.tap(); clearTimeout(prevT); await refreshPrev(); if(prevBlob) showOv(prevBlob,T[lang].saveTip,"tequila-janken.png"); }
+$("cardPrev").addEventListener("click", openPreview);
+$("shareBtn").addEventListener("click", openPreview);
 
 $("styleBar").addEventListener("click", e=>{
   const b=e.target.closest(".chip"); if(!b) return;
   if(b.dataset.sc){ scene=b.dataset.sc; applyScene(); sfx.sparkle(); }
   if(b.dataset.ofPick){ outfit=b.dataset.ofPick; applyOutfit(); $("askDog").innerHTML=""; $("avDog").innerHTML=""; PK.innerHTML=""; clonePeek(); anim("hop"); face("happy"); setTimeout(()=>face("idle"),900); sfx.boop(); }
-  try{ localStorage.setItem("tq-scene",scene); localStorage.setItem("tq-of",outfit); }catch(err){}
+  try{ localStorage.setItem("tq-scene",scene); localStorage.setItem("tq-of",outfit); }catch(err){} schedPrev();
   renderStyleBar();
 });
 $("lang").addEventListener("click", ()=>{ sfx.tap(); lang = lang==="ja"?"en":"ja"; paintText(); });
