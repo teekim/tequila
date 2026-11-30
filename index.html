@@ -5,27 +5,27 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tequila Janken</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: playful, flirty, a little cheeky; the dog does the talking
    IDEA: a Tokyo shop-front janken game machine with a shiba as the opponent
    PICTURE: big illustrated mame shiba who reacts to every round
-   COLOUR and TYPE: shiba persimmon field, warm cream, hot pink accent; Dela Gothic One + M PLUS Rounded
+   COLOUR and TYPE: shiba persimmon field, warm cream, hot pink accent; Mochiy Pop One + Zen Maru Gothic, pastel peach-pink, sparkles
    LAYOUT: one phone column: shiba stage, three big hand buttons, result card with Instagram */
 :root{color-scheme:light dark;
---bg:light-dark(#fff7ee,#1a120c);--ink:light-dark(#2a1608,#fff1e2);
+--bg:light-dark(#fff1f5,#1e1218);--ink:light-dark(#3a1a12,#ffeef3);
 --fur:#e9822f;--fur2:#c9651c;--cream:#fff4e4;--pink:#ff3d7f;
---card:light-dark(#ffffff,#2a1d14);--line:light-dark(#f1dcc6,#3b2a1d)}
+--card:light-dark(#ffffff,#2b1a22);--line:light-dark(#ffd3e0,#4a2c38)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "M PLUS Rounded 1c",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Zen Maru Gothic",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 .wrap{max-width:480px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column}
-.stage{background:var(--fur);color:#2a1608;padding:18px 20px 0;position:relative;border-radius:0 0 36px 36px;overflow:hidden}
-.stage::before{content:"";position:absolute;inset:auto -20% -40% -20%;height:70%;background:radial-gradient(ellipse at center,#ffb36b 0,transparent 65%);opacity:.7}
+.stage{background:linear-gradient(165deg,#ffbe8a 0%,#ffa3bd 100%);color:#2a1608;padding:18px 20px 0;position:relative;border-radius:0 0 36px 36px;overflow:hidden}
+.stage::before{content:"";position:absolute;inset:auto -20% -40% -20%;height:70%;background:radial-gradient(ellipse at center,#fff4e4 0,transparent 60%);opacity:.55}
 .top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}
 .tag{font-weight:800;font-size:14px;background:#2a1608;color:#fff4e4;padding:4px 12px;border-radius:99px}
-.lang{font:800 14px "M PLUS Rounded 1c",sans-serif;background:#fff4e4;color:#2a1608;border:0;border-radius:99px;padding:8px 14px;min-height:40px;cursor:pointer}
-h1{font:400 clamp(30px,9vw,44px)/1.05 "Dela Gothic One",sans-serif;margin:14px 0 4px;position:relative;z-index:2;text-wrap:balance}
+.lang{font:900 14px "Zen Maru Gothic",sans-serif;background:#fff4e4;color:#2a1608;border:0;border-radius:99px;padding:8px 14px;min-height:40px;cursor:pointer}
+h1{font:400 clamp(30px,9vw,44px)/1.05 "Mochiy Pop One",sans-serif;margin:14px 0 4px;position:relative;z-index:2;text-wrap:balance}
 .sub{margin:0;font-weight:800;position:relative;z-index:2;font-size:15px}
 .dogbox{position:relative;z-index:1;height:min(62vw,300px);display:grid;place-items:end center}
 #dog{width:min(70vw,300px);height:auto;display:block;transform-origin:50% 100%}
@@ -36,19 +36,33 @@ h1{font:400 clamp(30px,9vw,44px)/1.05 "Dela Gothic One",sans-serif;margin:14px 0
 .say{position:absolute;left:4%;top:6%;max-width:44%;margin:0;background:#2a1608;color:#fff4e4;font-weight:800;font-size:14px;line-height:1.35;padding:9px 12px;border-radius:16px 16px 16px 4px;z-index:3;transform-origin:0 100%}
 .say.pop{animation:pop .3s cubic-bezier(.3,1.5,.5,1)}
 #dog{cursor:pointer}
+ .spark{position:absolute;color:#fff;font-size:18px;z-index:1;animation:twinkle 2.4s ease-in-out infinite;pointer-events:none}
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1.1) rotate(20deg)}}
+.call{position:absolute;inset:0;display:grid;place-items:center;font:400 clamp(44px,14vw,64px) "Mochiy Pop One",sans-serif;color:#fff;-webkit-text-stroke:3px #3a1a12;paint-order:stroke;z-index:4;pointer-events:none;opacity:0}
+.call.on{animation:callpop .34s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes callpop{0%{opacity:0;transform:scale(.4) rotate(-8deg)}60%{opacity:1;transform:scale(1.15) rotate(3deg)}100%{opacity:1;transform:scale(1)}}
+.squish{animation:squish .35s ease-out}
+@keyframes squish{30%{transform:scale(1.08,.9)}60%{transform:scale(.96,1.05)}}
+.cert{display:none;background:light-dark(#fffaf0,#33221a);border:2px dashed var(--pink);border-radius:18px;padding:14px 16px 16px;margin:0 0 6px;text-align:start;position:relative}
+.cert.on{display:block}
+.certT{font:400 19px "Mochiy Pop One",sans-serif;margin:0 0 8px;text-align:center;color:var(--pink)}
+.cert ul{margin:0;padding:0;list-style:none;font-size:15px;font-weight:700}
+.cert li{padding:3px 0;border-bottom:1px dotted var(--line)}
+.stamp{position:absolute;right:10px;bottom:8px;width:54px;height:54px;transform:rotate(-14deg);opacity:.85}
+.verdict.cheat{color:var(--pink)}
 .treat{position:absolute;left:50%;top:-40px;width:56px;margin-left:-28px;opacity:0;z-index:3;pointer-events:none}
 .treat.drop{animation:drop .7s cubic-bezier(.5,0,.8,.6) forwards}
 @keyframes drop{0%{opacity:1;transform:translateY(0) rotate(-30deg)}85%{opacity:1;transform:translateY(calc(min(62vw,300px)*.5)) rotate(20deg)}100%{opacity:0;transform:translateY(calc(min(62vw,300px)*.52)) scale(.4)}}
 .hearts{position:absolute;inset:0;pointer-events:none;z-index:3}
-.hearts span{position:absolute;bottom:45%;font:400 26px "Dela Gothic One",sans-serif;color:var(--pink);animation:float 1.2s ease-out forwards}
+.hearts span{position:absolute;bottom:45%;font:400 26px "Mochiy Pop One",sans-serif;color:var(--pink);animation:float 1.2s ease-out forwards}
 @keyframes float{to{transform:translateY(-90px) scale(1.4);opacity:0}}
 .treatBtn{background:#2a1608;color:#fff4e4;box-shadow:0 5px 0 #000}
 :root[data-theme=dark] .treatBtn{background:#fff4e4;color:#2a1608}
 .treats{font-weight:800;font-size:14px;margin-top:6px;opacity:.8}
 .play{padding:22px 20px 10px;flex:1}
-.q{font:400 22px/1.2 "Dela Gothic One",sans-serif;margin:0 0 14px;text-align:center}
+.q{font:400 22px/1.2 "Mochiy Pop One",sans-serif;margin:0 0 14px;text-align:center}
 .hands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.hand{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:12px 4px 10px;color:var(--ink);font:800 15px "M PLUS Rounded 1c",sans-serif;cursor:pointer;display:grid;justify-items:center;gap:4px;min-height:44px;transition:transform .12s,border-color .12s}
+.hand{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:12px 4px 10px;color:var(--ink);font:900 15px "Zen Maru Gothic",sans-serif;cursor:pointer;display:grid;justify-items:center;gap:4px;min-height:44px;transition:transform .12s,border-color .12s}
 .hand svg{width:64px;height:64px}
 .hand:hover{border-color:var(--fur)}.hand:active{transform:scale(.95)}
 .hand:focus-visible,.btn:focus-visible,.lang:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
@@ -56,10 +70,10 @@ h1{font:400 clamp(30px,9vw,44px)/1.05 "Dela Gothic One",sans-serif;margin:14px 0
 .hand.pick{border-color:var(--pink);opacity:1}
 .result{display:none;background:var(--card);border:3px solid var(--line);border-radius:26px;padding:20px;text-align:center;margin-top:4px}
 .result.on{display:block;animation:pop .35s cubic-bezier(.3,1.5,.5,1)}
-.verdict{font:400 30px/1.1 "Dela Gothic One",sans-serif;margin:0 0 8px}
+.verdict{font:400 30px/1.1 "Mochiy Pop One",sans-serif;margin:0 0 8px}
 .verdict.win{color:var(--pink)}.verdict.lose{color:var(--fur2)}
 .msg{margin:0 0 16px;font-size:16px}
-.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;border:0;border-radius:99px;font:800 17px "M PLUS Rounded 1c",sans-serif;text-decoration:none;cursor:pointer;margin-top:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;border:0;border-radius:99px;font:900 17px "Zen Maru Gothic",sans-serif;text-decoration:none;cursor:pointer;margin-top:10px}
 .ig{background:linear-gradient(90deg,#ff3d7f,#ff7a3d);color:#fff;box-shadow:0 5px 0 #c4245c}
 .ig svg{width:22px;height:22px}
 .ghost{background:transparent;color:var(--ink);border:3px solid var(--line)}
@@ -82,6 +96,7 @@ footer{text-align:center;font-size:13px;opacity:.6;padding:8px 20px 22px}
     <div class="top"><span class="tag" id="tag">豆柴テキーラ</span><button class="lang" id="lang" type="button">EN</button></div>
     <h1 id="title">テキーラとじゃんけん勝負！</h1>
     <p class="sub" id="sub">勝っても負けても、ちょっとしたご褒美あり。</p>
+    <span class="spark" style="left:8%;top:30%">✦</span><span class="spark" style="right:10%;top:18%;animation-delay:.8s">✦</span><span class="spark" style="left:18%;top:62%;animation-delay:1.4s;font-size:13px">✦</span><span class="spark" style="right:22%;top:48%;animation-delay:.4s;font-size:14px">✦</span>
     <div class="dogbox">
       <svg id="dog" viewBox="0 0 300 260" aria-label="Tequila the mame shiba">
         <defs>
@@ -110,6 +125,7 @@ footer{text-align:center;font-size:13px;opacity:.6;padding:8px 20px 22px}
       </svg>
       <div class="bubble" id="bubble"></div>
       <p class="say" id="say"></p>
+      <div class="call" id="call"></div>
       <svg class="treat" id="treat" viewBox="0 0 60 30" aria-hidden="true"><path d="M10 6a7 7 0 0 1 10 5h20a7 7 0 1 1 10 4 7 7 0 1 1-10 4H20a7 7 0 1 1-10-4 7 7 0 0 1 0-9z" fill="#f3d19c" stroke="#8a5a2b" stroke-width="2.5"/></svg>
       <div class="hearts" id="hearts"></div>
     </div>
@@ -121,6 +137,8 @@ footer{text-align:center;font-size:13px;opacity:.6;padding:8px 20px 22px}
     <div class="result" id="result" aria-live="polite">
       <p class="verdict" id="verdict"></p>
       <p class="msg" id="msg"></p>
+      <div class="cert" id="cert"><p class="certT" id="certT"></p><ul id="certL"></ul>
+        <svg class="stamp" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="none" stroke="#e8243f" stroke-width="3"/><g fill="#e8243f"><ellipse cx="30" cy="36" rx="11" ry="9"/><circle cx="18" cy="23" r="5"/><circle cx="30" cy="17" r="5"/><circle cx="42" cy="23" r="5"/></g></svg></div>
       <button class="btn treatBtn" id="treatBtn" type="button"></button>
       <div class="treats" id="treatCount"></div>
       <a class="btn ig" id="igBtn" href="#" target="_blank" rel="noopener">
@@ -147,6 +165,7 @@ const ICON = {
   scissors:'<svg viewBox="0 0 64 64"><rect x="10" y="6" width="11" height="32" rx="5.5" transform="rotate(-14 15 22)" fill="#ffd8b5" stroke="#2a1608" stroke-width="3"/><rect x="30" y="5" width="11" height="32" rx="5.5" transform="rotate(12 35 21)" fill="#ffd8b5" stroke="#2a1608" stroke-width="3"/><rect x="12" y="30" width="40" height="28" rx="12" fill="#ffd8b5" stroke="#2a1608" stroke-width="3"/><path d="M38 38h8" stroke="#2a1608" stroke-width="3" stroke-linecap="round"/></svg>',
   paper:'<svg viewBox="0 0 64 64"><g fill="#ffd8b5" stroke="#2a1608" stroke-width="3"><rect x="9" y="12" width="9" height="26" rx="4.5"/><rect x="19" y="5" width="9" height="30" rx="4.5"/><rect x="29" y="4" width="9" height="31" rx="4.5"/><rect x="39" y="8" width="9" height="28" rx="4.5"/><rect x="47" y="28" width="9" height="20" rx="4.5" transform="rotate(35 51 38)"/><rect x="9" y="28" width="40" height="30" rx="13"/></g></svg>'
 };
+ICON.paw = '<svg viewBox="0 0 64 64"><g fill="#ff8fa3" stroke="#3a1a12" stroke-width="3"><ellipse cx="32" cy="40" rx="15" ry="12"/><circle cx="15" cy="24" r="7"/><circle cx="27" cy="14" r="7"/><circle cx="41" cy="14" r="7"/><circle cx="51" cy="25" r="7"/></g></svg>';
 const BEATS = {rock:"scissors", scissors:"paper", paper:"rock"};
 const ORDER = ["rock","scissors","paper"];
 
@@ -156,7 +175,10 @@ const T = {
     taunts:["じゃんけんで負けたこと、一回もないワン。靴下には負けたけど。","ぼく、CEOだよ。株式会社テキーレード。","手加減はしないワン。肉球だけど。","パパは知らない人に話しかけるの苦手。だからぼくが来た。","ネオン・音楽・カオス。それがぼく。","なでてもいいけど、勝負は勝負だワン。"],
     sayStart:"かかってこいワン。",
     win:"あなたの勝ち！", lose:DOG_NAME.ja+"の勝ち！", draw:"あいこ！",
-    sayWin:"え…ありえない。再試合を要求する。", sayLose:"ちょろいワン。", sayDraw:"マネしないで。",
+    sayWin:"え…ありえない。再試合を要求する。", sayLose:"ちょろいワン。", sayDraw:"マネしないで。", sayCheat:"ルール？しらないワン。",
+    call:["じゃん","けん","ぽん！"], boop:"ぷにっ♡",
+    cheat:"肉球の勝ち！", cheatMsg:"肉球はグーにもチョキにもパーにも勝つ。テキーラ家のルールです。異議は認めません。",
+    certT:"デート契約書", certL:["甲：あなた","乙：テキーラのパパ","内容：デート1回（おやつ代はパパ持ち）","立会人：豆柴CEO テキーラ","キャンセル料：テキーラをなでる"],
     winMsg:"CEOが負けた。株価暴落。お詫びとして"+DOG_NAME.ja+"におやつをあげる権利を進呈します。",
     treat:"おやつをあげる", treatN:n=>"支払われた賄賂："+n+"個", treatFull:"食べすぎて寝た",
     treatSay:["…まあ、許してやるワン。","採用。今日からテキーレード社員です。","この人のためなら散歩ガチる。","パパ、この人だワン。","zzz…（満腹）"],
@@ -169,7 +191,10 @@ const T = {
     taunts:["Undefeated at janken. I did once lose to a sock.","I'm a CEO. Tequil-ade Inc. Look it up.","No mercy. Only paws.","Dad's too shy to talk to you, so he sent me.","Neon. Music. Chaos. That's the brand.","You can pet me, but this is still business."],
     sayStart:"Come at me.",
     win:"You win!", lose:DOG_NAME.en+" wins!", draw:"Tie!",
-    sayWin:"Impossible. I demand a recount.", sayLose:"Too easy.", sayDraw:"Stop copying me.",
+    sayWin:"Impossible. I demand a recount.", sayLose:"Too easy.", sayDraw:"Stop copying me.", sayCheat:"Rules? Never heard of them.",
+    call:["Rock…","Paper…","Shoot!"], boop:"boop♡",
+    cheat:"Paw wins!", cheatMsg:"Paw beats rock, paper and scissors. Tequila house rules. No appeals.",
+    certT:"Official Date Contract", certL:["Party A: You","Party B: Tequila's dad","Terms: one (1) date, dad pays for snacks","Witness: Tequila, CEO","Cancellation fee: pet Tequila"],
     winMsg:"You beat a CEO. Tequil-ade stock is crashing. As compensation, you may now feed him treats.",
     treat:"Give him a treat", treatN:n=>"Bribes paid: "+n, treatFull:"Food coma. He's asleep.",
     treatSay:["...Fine. You're forgiven.","Hired. Welcome to Tequil-ade.","I would walk extra far for you.","Dad, she's the one.","zzz... (full)"],
@@ -193,7 +218,7 @@ function face(mode){
   $("eyesSad").style.display = mode==="sad"?"":"none";
   $("tongue").style.display = mode==="happy"?"":"none";
 }
-function anim(cls){ const d=$("dog"); d.classList.remove("shake","hop","droop"); void d.offsetWidth; if(cls) d.classList.add(cls); }
+function anim(cls){ const d=$("dog"); d.classList.remove("shake","hop","droop","squish"); void d.offsetWidth; if(cls) d.classList.add(cls); }
 let sayKey = "sayStart", sayIdx = -1;
 function say(text){ const s=$("say"); s.textContent=text; s.classList.remove("pop"); void s.offsetWidth; s.classList.add("pop"); }
 function sayNow(){ const t=T[lang]; say(sayIdx>=0 ? t[sayKey][sayIdx] : t[sayKey]); }
@@ -212,6 +237,9 @@ function showResult(r, fresh){
   const t = T[lang];
   $("verdict").textContent = t[r]; $("verdict").className = "verdict "+r;
   $("msg").textContent = t[r+"Msg"];
+  const lost = r==="lose"||r==="cheat";
+  $("cert").classList.toggle("on", lost);
+  if(lost){ $("certT").textContent = t.certT; $("certL").innerHTML = t.certL.map(x=>"<li>"+x+"</li>").join(""); }
   const ig = r!=="draw";
   const tb = $("treatBtn");
   tb.style.display = r==="win"?"":"none"; $("treatCount").style.display = r==="win"&&treats?"":"none";
@@ -220,7 +248,7 @@ function showResult(r, fresh){
   $("igBtn").style.display = ig?"":"none"; $("handle").style.display = ig?"":"none";
   $("igLabel").textContent = r==="win"?t.igWin:t.igLose;
   if(ig){
-    const h = IG[r];
+    const h = IG[lost?"lose":"win"];
     $("handle").textContent = "@"+h;
     $("igBtn").href = r==="win" ? "https://www.instagram.com/"+encodeURIComponent(h)+"/" : "https://ig.me/m/"+encodeURIComponent(h);
   }
@@ -236,24 +264,29 @@ function play(k){
   const bub = $("bubble"); bub.classList.remove("on");
   let i = 0;
   const spin = setInterval(()=>{ bub.innerHTML = ICON[ORDER[i++%3]]; bub.classList.add("on"); }, 110);
+  const call = $("call");
+  T[lang].call.forEach((w,j)=>setTimeout(()=>{ call.textContent = w; call.classList.remove("on"); void call.offsetWidth; call.classList.add("on"); }, j*380));
   setTimeout(()=>{
     clearInterval(spin);
-    const dog = ORDER[Math.floor(Math.random()*3)];
+    setTimeout(()=>call.classList.remove("on"), 500);
+    const cheat = Math.random() < 0.15;
+    const dog = cheat ? "paw" : ORDER[Math.floor(Math.random()*3)];
     bub.innerHTML = ICON[dog];
-    const r = k===dog ? "draw" : BEATS[k]===dog ? "win" : "lose";
-    score[r==="win"?"w":r==="lose"?"l":"d"]++;
+    const r = cheat ? "cheat" : k===dog ? "draw" : BEATS[k]===dog ? "win" : "lose";
+    score[r==="win"?"w":r==="draw"?"d":"l"]++;
     try{ localStorage.setItem("tq-score", JSON.stringify(score)); }catch(e){}
     if(r==="win"){ face("sad"); anim("droop"); }
-    else if(r==="lose"){ face("happy"); anim("hop"); }
+    else if(r!=="draw"){ face("happy"); anim("hop"); }
     else { face("happy"); anim("shake"); }
-    sayKey = r==="win"?"sayWin":r==="lose"?"sayLose":"sayDraw"; sayIdx = -1;
+    sayKey = {win:"sayWin",lose:"sayLose",draw:"sayDraw",cheat:"sayCheat"}[r]; sayIdx = -1;
     last = r; paintText(); showResult(r, true);
     document.querySelectorAll(".hand").forEach(b=>{ b.disabled = true; b.classList.toggle("pick", b.dataset.k===k); });
     busy = false;
-  }, 900);
+  }, 1180);
 }
 $("hands").addEventListener("click", e=>{ const b = e.target.closest(".hand"); if(b && !b.disabled) play(b.dataset.k); });
-$("dog").addEventListener("click", ()=>{ if(busy) return; let i; do{ i=Math.floor(Math.random()*T[lang].taunts.length); }while(i===sayIdx && sayKey==="taunts"); setSay("taunts", i); anim("shake"); });
+$("dog").addEventListener("click", ()=>{ if(busy) return; let i; do{ i=Math.floor(Math.random()*T[lang].taunts.length); }while(i===sayIdx && sayKey==="taunts"); setSay("taunts", i); anim("squish");
+  const h=$("hearts"), b=document.createElement("span"); b.textContent=T[lang].boop; b.style.left=(35+Math.random()*25)+"%"; b.style.fontSize="22px"; h.appendChild(b); setTimeout(()=>b.remove(),1300); });
 $("again").addEventListener("click", ()=>{ last = null; setSay("sayStart"); $("result").classList.remove("on"); $("bubble").classList.remove("on"); face("idle"); anim(null); renderHands(); window.scrollTo({top:0,behavior:"smooth"}); });
 $("treatBtn").addEventListener("click", ()=>{
   if(treats>=5) return;
