@@ -45,11 +45,17 @@ h1{font:400 clamp(30px,9vw,44px)/1.05 "Mochiy Pop One",sans-serif;margin:14px 0 
 @keyframes squish{30%{transform:scale(1.08,.9)}60%{transform:scale(.96,1.05)}}
 .cert{display:none;background:light-dark(#fffaf0,#33221a);border:2px dashed var(--pink);border-radius:18px;padding:14px 16px 16px;margin:0 0 6px;text-align:start;position:relative}
 .cert.on{display:block}
-.certT{font:400 19px "Mochiy Pop One",sans-serif;margin:0 0 8px;text-align:center;color:var(--pink)}
+.certT{font:400 19px "Mochiy Pop One",sans-serif;margin:4px 60px 10px 0;text-align:start;color:var(--pink)}
 .cert ul{margin:0;padding:0;list-style:none;font-size:15px;font-weight:700}
 .cert li{padding:3px 0;border-bottom:1px dotted var(--line)}
-.stamp{position:absolute;right:10px;bottom:8px;width:54px;height:54px;transform:rotate(-14deg);opacity:.85}
+.stamp{position:absolute;right:10px;top:8px;width:54px;height:54px;transform:rotate(-14deg);opacity:.85}
 .verdict.cheat{color:var(--pink)}
+.sub{margin-top:8px!important}
+.played h1,.played .sub,.played .q,.played .hands{display:none}
+.played .dogbox{height:min(52vw,230px)}
+.played .stage{padding-top:12px}
+.played .play{padding-top:14px}
+.played .result{margin-top:0}
 .treat{position:absolute;left:50%;top:-40px;width:56px;margin-left:-28px;opacity:0;z-index:3;pointer-events:none}
 .treat.drop{animation:drop .7s cubic-bezier(.5,0,.8,.6) forwards}
 @keyframes drop{0%{opacity:1;transform:translateY(0) rotate(-30deg)}85%{opacity:1;transform:translateY(calc(min(62vw,300px)*.5)) rotate(20deg)}100%{opacity:0;transform:translateY(calc(min(62vw,300px)*.52)) scale(.4)}}
@@ -254,7 +260,7 @@ function showResult(r, fresh){
   }
   $("again").textContent = r==="draw"?t.again:t.again2;
   $("result").classList.add("on");
-  if(fresh) $("result").scrollIntoView({behavior:"smooth",block:"nearest"});
+  if(fresh){ document.body.classList.add("played"); window.scrollTo({top:0,behavior:"smooth"}); }
 }
 function play(k){
   if(busy) return; busy = true;
@@ -287,7 +293,7 @@ function play(k){
 $("hands").addEventListener("click", e=>{ const b = e.target.closest(".hand"); if(b && !b.disabled) play(b.dataset.k); });
 $("dog").addEventListener("click", ()=>{ if(busy) return; let i; do{ i=Math.floor(Math.random()*T[lang].taunts.length); }while(i===sayIdx && sayKey==="taunts"); setSay("taunts", i); anim("squish");
   const h=$("hearts"), b=document.createElement("span"); b.textContent=T[lang].boop; b.style.left=(35+Math.random()*25)+"%"; b.style.fontSize="22px"; h.appendChild(b); setTimeout(()=>b.remove(),1300); });
-$("again").addEventListener("click", ()=>{ last = null; setSay("sayStart"); $("result").classList.remove("on"); $("bubble").classList.remove("on"); face("idle"); anim(null); renderHands(); window.scrollTo({top:0,behavior:"smooth"}); });
+$("again").addEventListener("click", ()=>{ last = null; document.body.classList.remove("played"); setSay("sayStart"); $("result").classList.remove("on"); $("bubble").classList.remove("on"); face("idle"); anim(null); renderHands(); window.scrollTo({top:0,behavior:"smooth"}); });
 $("treatBtn").addEventListener("click", ()=>{
   if(treats>=5) return;
   treats++;
