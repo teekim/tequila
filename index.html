@@ -112,7 +112,7 @@ h1{font:400 clamp(30px,9vw,44px)/1.05 "Mochiy Pop One",sans-serif;margin:14px 0 
 .ov.on{display:grid}
 .ovIn{max-width:360px;width:100%;text-align:center;color:#fff;font-weight:900}
 .ovIn img{width:100%;max-height:68vh;object-fit:contain;border-radius:18px;-webkit-touch-callout:default}
-.photoBox{margin:22px 0 6px;background:var(--card);border:3px dashed var(--line);border-radius:26px;padding:18px 18px 20px;text-align:center}
+.photoBox{display:none;margin:22px 0 6px;background:var(--card);border:3px dashed var(--line);border-radius:26px;padding:18px 18px 20px;text-align:center}
 .pbIcon{width:34px;height:34px;color:var(--pink)}
 .pbT{font:400 19px "Mochiy Pop One",sans-serif;margin:4px 0 4px}
 .pbS{margin:0 0 6px;font-size:14px;font-weight:700;opacity:.8}
@@ -135,7 +135,10 @@ h1{font:400 clamp(30px,9vw,44px)/1.05 "Mochiy Pop One",sans-serif;margin:14px 0 
 .champVid video{width:100%;height:100%;object-fit:cover;display:block}
 .champVid .realTag{background:#e6b422;color:#3a1a12}
 .cardPrev{display:none;position:relative;width:min(220px,62%);margin:16px auto 4px;padding:0;border:0;background:none;cursor:pointer}
-.cardPrev.on{display:block}
+.cardPrev.on{display:none}
+.cert.open~.cardPrev.on{display:block}
+.share{display:none!important}
+.cert.open~.share{display:flex!important}
 .cardPrev img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;box-shadow:0 8px 20px rgba(58,26,18,.22),0 0 0 3px #fff;background:#ffd9c4}
 .cpTag{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:rgba(58,26,18,.75);color:#fff;font:900 12px "Zen Maru Gothic",sans-serif;padding:3px 10px;border-radius:99px;white-space:nowrap}
 .cardPrev.busy img{opacity:.6}
@@ -162,7 +165,7 @@ h1{font:400 clamp(30px,9vw,44px)/1.05 "Mochiy Pop One",sans-serif;margin:14px 0 
 .twk{animation:twinkle 2.4s ease-in-out infinite}
 .wave{animation:wv 3s ease-in-out infinite alternate}
 @keyframes wv{to{transform:translateX(-18px)}}
-.style{display:flex;gap:8px;overflow-x:auto;padding:14px 16px 2px;scrollbar-width:none;align-items:center}
+.style{display:none;gap:8px;overflow-x:auto;padding:14px 16px 2px;scrollbar-width:none;align-items:center}
 .style::-webkit-scrollbar{display:none}
 .chip{flex:none;width:48px;height:48px;border-radius:50%;border:3px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;padding:0;overflow:hidden;transition:transform .12s}
 .chip svg{width:100%;height:100%}
@@ -171,7 +174,10 @@ h1{font:400 clamp(30px,9vw,44px)/1.05 "Mochiy Pop One",sans-serif;margin:14px 0 
 .chip:active{transform:scale(.92)}
 .chip:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 .sep{flex:none;width:2px;height:30px;background:var(--line);border-radius:2px;margin:0 4px}
+.style.open{display:flex}
 .played .style{display:none}
+body.fin .photoBox{display:block}
+.wardBtn{width:44px;padding:0;display:grid;place-items:center}.wardBtn svg{width:22px;height:22px}.wardBtn[aria-expanded=true]{background:#ff3d7f;color:#fff}
 .played .walker .wp{pointer-events:none}
 .walker .wp{pointer-events:visiblePainted;cursor:pointer;transform-box:fill-box;transform-origin:50% 100%}
 .walker.joy .wp{animation:wjoy .5s ease-out 2}
@@ -239,7 +245,7 @@ h1{font:400 clamp(30px,9vw,44px)/1.05 "Mochiy Pop One",sans-serif;margin:14px 0 
 .pips{display:flex;justify-content:center;gap:22px;margin:0 0 14px;font-weight:900;font-size:15px}
 .pip i{display:inline-block;width:13px;height:13px;border-radius:50%;border:2.5px solid var(--pink);margin-left:6px;vertical-align:-1px}
 .pip i.on{background:var(--pink)}
-.dogLink{display:block;margin-top:6px;font-weight:900;color:var(--pink);min-height:44px;line-height:44px}
+.dogLink{display:none!important;margin-top:6px;font-weight:900;color:var(--pink);min-height:44px;line-height:44px}
 .walker{position:fixed;left:0;bottom:4px;width:clamp(112px,30vw,140px);z-index:20;transform:translateX(-160px);pointer-events:none}
 .walker svg{width:100%;height:auto;display:block;overflow:visible}
 .walker .leg{transform-box:fill-box;transform-origin:50% 0;transition:transform .25s}
@@ -305,7 +311,7 @@ footer{text-align:center;font-size:13px;opacity:.6;padding:8px 20px 22px}
 <div class="wrap">
   <section class="stage" id="stage">
     <div class="scene" id="scene" aria-hidden="true"></div>
-    <div class="top"><span class="tag" id="tag">豆柴テキーラ</span><span class="tr"><button class="lang" id="mus" type="button" aria-label="music">♪</button><button class="lang" id="lang" type="button">EN</button></span></div>
+    <div class="top"><span class="tag" id="tag">豆柴テキーラ</span><span class="tr"><button class="lang wardBtn" id="wardBtn" type="button" aria-label="wardrobe" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7a2 2 0 1 1 2-2c0 1.2-2 1.6-2 3v1"/><path d="M12 9L3 16.5c-.8.7-.3 2 .8 2h16.4c1.1 0 1.6-1.3.8-2z"/></svg></button><button class="lang" id="mus" type="button" aria-label="music">♪</button><button class="lang" id="lang" type="button">EN</button></span></div>
     <h1 id="title">テキーラとじゃんけん勝負！</h1>
     <p class="sub" id="sub">勝っても負けても、ちょっとしたご褒美あり。</p>
     <span class="spark" style="left:8%;top:30%">✦</span><span class="spark" style="right:10%;top:18%;animation-delay:.8s">✦</span><span class="spark" style="left:18%;top:62%;animation-delay:1.4s;font-size:13px">✦</span><span class="spark" style="right:22%;top:48%;animation-delay:.4s;font-size:14px">✦</span>
@@ -698,7 +704,7 @@ function showResult(r,fresh){
   $("verdict").textContent = fin ? (r==="cheat"?t.champCheat:t.champ) : t[r];
   $("verdict").className = "verdict "+(r==="cheat"?"cheat":r);
   $("msg").textContent = r==="win" ? t.winMsg[Math.max(0,Math.min(M.you,2)-1)] : r==="draw" ? t.drawMsg : fin ? (r==="cheat"?t.cheatMsg+" "+t.champMsg:t.champMsg) : t.loseMsg;
-  $("cert").classList.toggle("on",fin); if(!fin){ $("cardPrev").classList.remove("on"); } else schedPrev();
+  $("cert").classList.toggle("on",fin); document.body.classList.toggle("fin",fin); if(!fin){ $("cardPrev").classList.remove("on"); } else schedPrev();
   { const cv=$("champVid"), dv=$("danceVid"); const was=cv.classList.contains("on"); cv.classList.toggle("on",fin); $("danceTag").textContent=t.danceTag;
     if(fin&&!was){ try{ dv.currentTime=0; const pp=dv.play(); if(pp&&pp.catch) pp.catch(()=>{}); }catch(e){} } if(!fin) try{ dv.pause(); }catch(e){} }
   if(fin) renderDoc();
@@ -707,7 +713,7 @@ function showResult(r,fresh){
   tb.textContent=treats>=5?t.treatFull:t.treat; tb.disabled=treats>=5; $("treatCount").textContent=t.treatN(treats);
   for(const id of ["igBtn","handle","dogLink","shareBtn"]) $(id).style.display=fin?"":"none";
   $("shareBtn").textContent=t.share;
-  $("igLabel").textContent=t.igLose+(fin&&dateChoice!==null?(lang==="ja"?"（"+t.dates[dateChoice][0]+"）":" ("+t.dates[dateChoice][0]+")"):""); { const a=document.createElement("a"); a.href="https://www.instagram.com/"+encodeURIComponent(IG.dad)+"/"; a.target="_blank"; a.rel="noopener"; a.textContent=t.orProfile+" @"+IG.dad; $("handle").replaceChildren(a); } $("igBtn").href="https://ig.me/m/"+encodeURIComponent(IG.dad);
+  $("igLabel").textContent=t.igLose+(fin&&dateChoice!==null?(lang==="ja"?"（"+t.dates[dateChoice][0]+"）":" ("+t.dates[dateChoice][0]+")"):""); { const mk=(h,txt)=>{ const a=document.createElement("a"); a.href="https://www.instagram.com/"+encodeURIComponent(h)+"/"; a.target="_blank"; a.rel="noopener"; a.textContent=txt; return a; }; $("handle").replaceChildren(mk(IG.dad,t.orProfile+" @"+IG.dad), document.createTextNode(" ・ "), mk(IG.dog,"@"+IG.dog)); } $("igBtn").href="https://ig.me/m/"+encodeURIComponent(IG.dad);
   $("dogLink").textContent=t.igDog; $("dogLink").href="https://www.instagram.com/"+encodeURIComponent(IG.dog)+"/";
   $("again").textContent = fin ? t.again : t.next;
   $("result").classList.add("on");
@@ -744,7 +750,7 @@ $("dog").addEventListener("click", ()=>{ if(busy) return;
     setTimeout(()=>{ face("happy"); say(t.petBack); hearts(innerWidth/2,200,5); busy=false; anim(null); },3400); return; } let i; do{ i=Math.floor(Math.random()*T[lang].taunts.length); }while(i===sayIdx&&sayKey==="taunts"); setSay("taunts",i); anim("squish"); sfx.boop();
   const h=$("hearts"), b=document.createElement("span"); b.textContent=T[lang].boop; b.style.left=(35+Math.random()*25)+"%"; b.style.fontSize="22px"; h.appendChild(b); setTimeout(()=>b.remove(),1300); });
 $("again").addEventListener("click", ()=>{
-  sfx.whoosh(); $("poop").classList.remove("on"); if(isFinal()) newMatch();
+  sfx.whoosh(); $("poop").classList.remove("on"); document.body.classList.remove("fin"); if(isFinal()) newMatch();
   last=null; document.body.classList.remove("played");
   $("result").classList.remove("on"); $("bubble").classList.remove("on"); face("idle"); anim(null);
   setSay(M.step? "sayNext" : "sayStart"); renderHands(); renderPips(); window.scrollTo({top:0,behavior:"smooth"});
@@ -860,6 +866,7 @@ async function openPreview(){ sfx.tap(); clearTimeout(prevT); await refreshPrev(
 $("cardPrev").addEventListener("click", openPreview);
 $("shareBtn").addEventListener("click", openPreview);
 
+$("wardBtn").addEventListener("click", e=>{ e.stopPropagation(); const o=$("styleBar").classList.toggle("open"); $("wardBtn").setAttribute("aria-expanded",o); sfx.tap(); if(o) $("styleBar").scrollIntoView({behavior:"smooth",block:"nearest"}); });
 $("styleBar").addEventListener("click", e=>{
   const b=e.target.closest(".chip"); if(!b) return;
   if(b.dataset.sc){ scene=b.dataset.sc; applyScene(); sfx.sparkle(); }
