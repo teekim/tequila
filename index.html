@@ -56,6 +56,31 @@ h1{font:400 clamp(30px,9vw,44px)/1.05 "Mochiy Pop One",sans-serif;margin:14px 0 
 .played .stage{padding-top:12px}
 .played .play{padding-top:14px}
 .played .result{margin-top:0}
+.tr{display:flex;gap:8px}
+#mus.off{opacity:.45;text-decoration:line-through}
+.pips{display:flex;justify-content:center;gap:22px;margin:0 0 14px;font-weight:900;font-size:15px}
+.pip i{display:inline-block;width:13px;height:13px;border-radius:50%;border:2.5px solid var(--pink);margin-left:6px;vertical-align:-1px}
+.pip i.on{background:var(--pink)}
+.dogLink{display:block;margin-top:6px;font-weight:900;color:var(--pink);min-height:44px;line-height:44px}
+.walker{position:fixed;left:0;bottom:4px;width:96px;z-index:20;transform:translateX(-140px);cursor:pointer}
+.walker svg{width:96px;height:72px;display:block;overflow:visible}
+.walker .leg{transform-box:fill-box;transform-origin:50% 0;transition:transform .25s}
+.walker.walking .la{animation:step .3s ease-in-out infinite alternate}
+.walker.walking .lb{animation:step .3s ease-in-out infinite alternate-reverse}
+.walker.walking .wb{animation:bob .3s ease-in-out infinite alternate}
+.walker.hopw .wb{animation:wbark .22s ease-out 2}
+.walker .stream{display:none}
+.walker.pee .lift{transform:rotate(65deg)}
+.walker.pee .stream{display:block;animation:flow .3s linear infinite}
+@keyframes step{from{transform:rotate(20deg)}to{transform:rotate(-20deg)}}
+@keyframes bob{to{transform:translateY(-3px)}}
+@keyframes wbark{50%{transform:translateY(-10px)}}
+@keyframes flow{to{stroke-dashoffset:-8}}
+.wsay{position:absolute;bottom:74px;left:50%;transform:translateX(-30%);background:#fff;color:#3a1a12;font:900 14px "Zen Maru Gothic",sans-serif;padding:4px 11px;border-radius:12px;white-space:nowrap;opacity:0;transition:opacity .2s;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.wsay.on{opacity:1}
+.puddle{position:fixed;bottom:3px;width:36px;height:9px;border-radius:50%;background:#ffe066;z-index:19;animation:dry 6s forwards;pointer-events:none}
+@keyframes dry{0%{transform:scale(.2);opacity:.9}15%{transform:scale(1)}80%{opacity:.8}100%{opacity:0;transform:scale(1.3)}}
+@media(prefers-reduced-motion:reduce){.walker,.puddle{display:none}}
 .treat{position:absolute;left:50%;top:-40px;width:56px;margin-left:-28px;opacity:0;z-index:3;pointer-events:none}
 .treat.drop{animation:drop .7s cubic-bezier(.5,0,.8,.6) forwards}
 @keyframes drop{0%{opacity:1;transform:translateY(0) rotate(-30deg)}85%{opacity:1;transform:translateY(calc(min(62vw,300px)*.5)) rotate(20deg)}100%{opacity:0;transform:translateY(calc(min(62vw,300px)*.52)) scale(.4)}}
@@ -99,7 +124,7 @@ footer{text-align:center;font-size:13px;opacity:.6;padding:8px 20px 22px}
 <body>
 <div class="wrap">
   <section class="stage">
-    <div class="top"><span class="tag" id="tag">豆柴テキーラ</span><button class="lang" id="lang" type="button">EN</button></div>
+    <div class="top"><span class="tag" id="tag">豆柴テキーラ</span><span class="tr"><button class="lang" id="mus" type="button" aria-label="music">♪</button><button class="lang" id="lang" type="button">EN</button></span></div>
     <h1 id="title">テキーラとじゃんけん勝負！</h1>
     <p class="sub" id="sub">勝っても負けても、ちょっとしたご褒美あり。</p>
     <span class="spark" style="left:8%;top:30%">✦</span><span class="spark" style="right:10%;top:18%;animation-delay:.8s">✦</span><span class="spark" style="left:18%;top:62%;animation-delay:1.4s;font-size:13px">✦</span><span class="spark" style="right:22%;top:48%;animation-delay:.4s;font-size:14px">✦</span>
@@ -138,6 +163,7 @@ footer{text-align:center;font-size:13px;opacity:.6;padding:8px 20px 22px}
   </section>
 
   <section class="play">
+    <div class="pips" id="pips"></div>
     <p class="q" id="q">どれを出す？</p>
     <div class="hands" id="hands"></div>
     <div class="result" id="result" aria-live="polite">
@@ -152,20 +178,38 @@ footer{text-align:center;font-size:13px;opacity:.6;padding:8px 20px 22px}
         <span id="igLabel"></span>
       </a>
       <div class="handle" id="handle"></div>
+      <a class="dogLink" id="dogLink" href="https://www.instagram.com/uvxteki/" target="_blank" rel="noopener"></a>
       <button class="btn ghost" id="again" type="button"></button>
     </div>
-    <div class="score"><span id="sW"></span><span id="sL"></span><span id="sD"></span></div>
   </section>
   <footer id="foot"></footer>
 </div>
 
+<div class="walker" id="walker" aria-hidden="true"><div class="wsay" id="wsay"></div>
+<svg viewBox="0 0 120 90"><g class="wb">
+<path d="M30 44c-14-4-18-20-8-26 8-4 16 2 12 9-2 4-8 3-7-1" fill="none" stroke="#d86f22" stroke-width="9" stroke-linecap="round"/>
+<g class="leg la"><rect x="45" y="54" width="9" height="24" rx="4.5" fill="#c9651c"/><rect x="45" y="72" width="9" height="7" rx="3.5" fill="#f3e3cc"/></g>
+<g class="leg lb"><rect x="78" y="54" width="9" height="24" rx="4.5" fill="#c9651c"/><rect x="78" y="72" width="9" height="7" rx="3.5" fill="#f3e3cc"/></g>
+<path class="stream" d="M36 64q-12 6-14 24" stroke="#ffd43b" stroke-width="3.5" fill="none" stroke-dasharray="4 4" stroke-linecap="round"/>
+<g class="leg lb lift"><rect x="34" y="54" width="9" height="24" rx="4.5" fill="#e9822f"/><rect x="34" y="72" width="9" height="7" rx="3.5" fill="#fff4e4"/></g>
+<g class="leg la"><rect x="68" y="54" width="9" height="24" rx="4.5" fill="#e9822f"/><rect x="68" y="72" width="9" height="7" rx="3.5" fill="#fff4e4"/></g>
+<ellipse cx="57" cy="52" rx="30" ry="17" fill="#e9822f"/><ellipse cx="60" cy="61" rx="20" ry="6" fill="#fff4e4"/>
+<path d="M72 36q10 10 4 24l-9-6z" fill="#d3222f" stroke="#7a0f18" stroke-width="1.5"/>
+<path d="M78 22 84 4l12 14z" fill="#d86f22"/><path d="M82 18l3-9 6 8z" fill="#ffc2a6"/>
+<circle cx="88" cy="34" r="18" fill="#e9822f"/>
+<ellipse cx="100" cy="42" rx="13" ry="8.5" fill="#fff4e4"/>
+<circle cx="92" cy="22" r="2.6" fill="#fff4e4"/>
+<ellipse cx="94" cy="31" rx="3.4" ry="4" fill="#2a1608"/><circle cx="95.3" cy="29.6" r="1.3" fill="#fff"/>
+<ellipse cx="89" cy="41" rx="5" ry="3" fill="#ff8fa3" opacity=".7"/>
+<circle cx="111.5" cy="38.5" r="3.4" fill="#2a1608"/>
+<path d="M108 45q-3 3-7 1" stroke="#2a1608" stroke-width="2" fill="none" stroke-linecap="round"/>
+</g></svg></div>
 <script>
 {
-/* ===== CONFIG: change these ===== */
-const IG = {win:"uvxteki", lose:"r.b3ll0t"};   // win = Tequila's account, lose = Rafael's
+/* ===== CONFIG ===== */
+const IG = {dog:"uvxteki", dad:"r.b3ll0t"};
 const DOG_NAME = {ja:"テキーラ", en:"Tequila"};
-/* ================================ */
-
+/* ================== */
 const ICON = {
   rock:'<svg viewBox="0 0 64 64"><rect x="12" y="20" width="40" height="34" rx="14" fill="#ffd8b5" stroke="#2a1608" stroke-width="3"/><path d="M22 22v10M32 21v11M42 22v10" stroke="#2a1608" stroke-width="3" stroke-linecap="round"/><path d="M12 36c-6 0-6 10 2 10" fill="#ffd8b5" stroke="#2a1608" stroke-width="3"/></svg>',
   scissors:'<svg viewBox="0 0 64 64"><rect x="10" y="6" width="11" height="32" rx="5.5" transform="rotate(-14 15 22)" fill="#ffd8b5" stroke="#2a1608" stroke-width="3"/><rect x="30" y="5" width="11" height="32" rx="5.5" transform="rotate(12 35 21)" fill="#ffd8b5" stroke="#2a1608" stroke-width="3"/><rect x="12" y="30" width="40" height="28" rx="12" fill="#ffd8b5" stroke="#2a1608" stroke-width="3"/><path d="M38 38h8" stroke="#2a1608" stroke-width="3" stroke-linecap="round"/></svg>',
@@ -174,141 +218,183 @@ const ICON = {
 ICON.paw = '<svg viewBox="0 0 64 64"><g fill="#ff8fa3" stroke="#3a1a12" stroke-width="3"><ellipse cx="32" cy="40" rx="15" ry="12"/><circle cx="15" cy="24" r="7"/><circle cx="27" cy="14" r="7"/><circle cx="41" cy="14" r="7"/><circle cx="51" cy="25" r="7"/></g></svg>';
 const BEATS = {rock:"scissors", scissors:"paper", paper:"rock"};
 const ORDER = ["rock","scissors","paper"];
+const LOSES_TO = k => ORDER.find(h=>BEATS[h]===k);
 
 const T = {
-  ja:{tag:"豆柴CEO "+DOG_NAME.ja, title:DOG_NAME.ja+"とじゃんけん勝負！", sub:"勝てばおやつ係に任命。負けたら…罰ゲームあり。",
+  ja:{tag:"豆柴CEO "+DOG_NAME.ja, title:DOG_NAME.ja+"とじゃんけん勝負！", sub:"3本勝負。先に3勝したほうの勝ち。負けたら…罰ゲームあり。",
     q:"どれを出す？", rock:"グー", scissors:"チョキ", paper:"パー", lang:"EN",
     taunts:["じゃんけんで負けたこと、一回もないワン。靴下には負けたけど。","ぼく、CEOだよ。株式会社テキーレード。","手加減はしないワン。肉球だけど。","パパは知らない人に話しかけるの苦手。だからぼくが来た。","ネオン・音楽・カオス。それがぼく。","なでてもいいけど、勝負は勝負だワン。"],
-    sayStart:"かかってこいワン。",
-    win:"あなたの勝ち！", lose:DOG_NAME.ja+"の勝ち！", draw:"あいこ！",
-    sayWin:"え…ありえない。再試合を要求する。", sayLose:"ちょろいワン。", sayDraw:"マネしないで。", sayCheat:"ルール？しらないワン。",
-    call:["じゃん","けん","ぽん！"], boop:"ぷにっ♡",
-    cheat:"肉球の勝ち！", cheatMsg:"肉球はグーにもチョキにもパーにも勝つ。テキーラ家のルールです。異議は認めません。",
+    sayStart:"かかってこいワン。", sayNext:"次いくワン。",
+    call:["じゃん","けん","ぽん！"], boop:"ぷにっ♡", you:"あなた", dog:DOG_NAME.ja,
+    win:"あなたの勝ち！", lose:DOG_NAME.ja+"の勝ち！", draw:"あいこ！", champ:DOG_NAME.ja+"の優勝！", champCheat:"肉球で優勝！",
+    sayWin:["え…ありえない。再試合を要求する。","…ちょっと本気出す。"], sayLose:["ここからが本番だワン。","CEOをなめるなワン。"], sayChamp:"ちょろいワン。", sayCheat:"ルール？しらないワン。", sayDraw:"マネしないで。",
+    winMsg:["1本先取！CEOが動揺している。ご褒美におやつをあげてもいいよ。","2本目！あと1本で優勝…のはず。"],
+    loseMsg:DOG_NAME.ja+"が1本取り返した。目つきが変わった…", drawMsg:"気が合うね。運命かも。",
+    champMsg:"判決：パパと1回デートの刑。たぶんシンセの話を延々される。監視役としてぼくも同行するワン。日程はパパにDMで。",
+    cheatMsg:"最後は肉球。肉球はグーにもチョキにもパーにも勝つ。テキーラ家のルールです。異議は認めません。",
     certT:"デート契約書", certL:["甲：あなた","乙：テキーラのパパ","内容：デート1回（おやつ代はパパ持ち）","立会人：豆柴CEO テキーラ","キャンセル料：テキーラをなでる"],
-    winMsg:"CEOが負けた。株価暴落。お詫びとして"+DOG_NAME.ja+"におやつをあげる権利を進呈します。",
     treat:"おやつをあげる", treatN:n=>"支払われた賄賂："+n+"個", treatFull:"食べすぎて寝た",
     treatSay:["…まあ、許してやるワン。","採用。今日からテキーレード社員です。","この人のためなら散歩ガチる。","パパ、この人だワン。","zzz…（満腹）"],
-    loseMsg:"判決：パパと1回デートの刑。たぶんシンセの話を延々される。監視役としてぼくも同行するワン。日程はパパにDMで。",
-    drawMsg:"気が合うね。運命かも。もう一回！",
-    igWin:DOG_NAME.ja+"のインスタを見る", igLose:"パパにDMする", again:"もう一回", again2:"再戦する",
-    you:"勝ち", dog:"負け", tie:"あいこ", foot:"QRから来てくれてありがとう"},
-  en:{tag:"CEO "+DOG_NAME.en, title:"Beat "+DOG_NAME.en+" at rock paper scissors", sub:"Win and you're hired as treat manager. Lose and there's a penalty.",
+    igLose:"パパにDMする", igDog:DOG_NAME.ja+"のインスタも見る", next:"次のラウンドへ", again:"もう一回勝負する",
+    woof:"ワン！", sniff:"くんくん…", pee:"しー…", oops:"…なにも見てないよね？", foot:"QRから来てくれてありがとう"},
+  en:{tag:"CEO "+DOG_NAME.en, title:"Beat "+DOG_NAME.en+" at rock paper scissors", sub:"First to 3 wins. Lose and there's a penalty.",
     q:"Pick your move", rock:"Rock", scissors:"Scissors", paper:"Paper", lang:"日本語",
     taunts:["Undefeated at janken. I did once lose to a sock.","I'm a CEO. Tequil-ade Inc. Look it up.","No mercy. Only paws.","Dad's too shy to talk to you, so he sent me.","Neon. Music. Chaos. That's the brand.","You can pet me, but this is still business."],
-    sayStart:"Come at me.",
-    win:"You win!", lose:DOG_NAME.en+" wins!", draw:"Tie!",
-    sayWin:"Impossible. I demand a recount.", sayLose:"Too easy.", sayDraw:"Stop copying me.", sayCheat:"Rules? Never heard of them.",
-    call:["Rock…","Paper…","Shoot!"], boop:"boop♡",
-    cheat:"Paw wins!", cheatMsg:"Paw beats rock, paper and scissors. Tequila house rules. No appeals.",
+    sayStart:"Come at me.", sayNext:"Next round.",
+    call:["Rock…","Paper…","Shoot!"], boop:"boop♡", you:"You", dog:DOG_NAME.en,
+    win:"You win!", lose:DOG_NAME.en+" wins!", draw:"Tie!", champ:DOG_NAME.en+" is the champion!", champCheat:"Paw takes the title!",
+    sayWin:["Impossible. I demand a recount.","...Okay. Getting serious now."], sayLose:["The real game starts now.","Never underestimate a CEO."], sayChamp:"Too easy.", sayCheat:"Rules? Never heard of them.", sayDraw:"Stop copying me.",
+    winMsg:["You took round one! The CEO is rattled. You may feed him a treat.","Round two is yours! One more and you win... probably."],
+    loseMsg:DOG_NAME.en+" took one back. His eyes have changed...", drawMsg:"Same brain. Could be fate.",
+    champMsg:"Verdict: one (1) date with "+DOG_NAME.en+"'s dad. He will talk about synths. I'm coming as chaperone. DM him to pick the day.",
+    cheatMsg:"The final move was a paw. Paw beats rock, paper and scissors. Tequila house rules. No appeals.",
     certT:"Official Date Contract", certL:["Party A: You","Party B: Tequila's dad","Terms: one (1) date, dad pays for snacks","Witness: Tequila, CEO","Cancellation fee: pet Tequila"],
-    winMsg:"You beat a CEO. Tequil-ade stock is crashing. As compensation, you may now feed him treats.",
     treat:"Give him a treat", treatN:n=>"Bribes paid: "+n, treatFull:"Food coma. He's asleep.",
     treatSay:["...Fine. You're forgiven.","Hired. Welcome to Tequil-ade.","I would walk extra far for you.","Dad, she's the one.","zzz... (full)"],
-    loseMsg:"Verdict: one (1) date with "+DOG_NAME.en+"'s dad. He will talk about synths. I'm coming as chaperone. DM him to pick the day.",
-    drawMsg:"Same brain. Could be fate. Go again!",
-    igWin:"See "+DOG_NAME.en+"'s Instagram", igLose:"DM his dad", again:"Play again", again2:"Rematch",
-    you:"Won", dog:"Lost", tie:"Tied", foot:"Thanks for scanning"}
+    igLose:"DM his dad", igDog:"Also see "+DOG_NAME.en+"'s Instagram", next:"Next round", again:"New match",
+    woof:"Woof!", sniff:"sniff sniff...", pee:"psss...", oops:"...you saw nothing.", foot:"Thanks for scanning"}
 };
 
 const $ = id => document.getElementById(id);
+const sleep = ms => new Promise(r=>setTimeout(r,ms));
 let lang = (navigator.language||"ja").toLowerCase().startsWith("ja") ? "ja" : "en";
-let score = {w:0,l:0,d:0}, busy = false, last = null, treats = 0;
-try{ const s = JSON.parse(localStorage.getItem("tq-score")||"null"); if(s) score = s; }catch(e){}
+let busy = false, last = null, treats = 0, M;
 
-function renderHands(){
-  $("hands").innerHTML = ORDER.map(k=>`<button class="hand" type="button" data-k="${k}">${ICON[k]}<span>${T[lang][k]}</span></button>`).join("");
+/* ---- rigged match: she takes 1 or 2 rounds, Tequila always takes 3 ---- */
+function newMatch(){
+  const yw = Math.random()<.5 ? 1 : 2;
+  let seq = (yw===2 && Math.random()<.5) ? ["win","lose","win","lose"] : [...Array(yw).fill("win"),"lose","lose"];
+  seq.push(Math.random()<.45 ? "cheat" : "lose");
+  if(Math.random()<.4) seq.splice(Math.floor(Math.random()*(seq.length-1)),0,"draw");
+  M = {you:0, dog:0, seq, step:0};
 }
-function face(mode){
-  $("eyes").style.display = mode==="idle"?"":"none";
-  $("eyesHappy").style.display = mode==="happy"?"":"none";
-  $("eyesSad").style.display = mode==="sad"?"":"none";
-  $("tongue").style.display = mode==="happy"?"":"none";
-}
+newMatch();
+const isFinal = () => M.dog>=3;
+
+/* ---- sound ---- */
+let AC=null, MG=null, musicOn=true, musicTimer=null, mStep=0, mNext=0;
+function ac(){ if(!AC){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ return null; } } if(AC.state==="suspended") AC.resume(); return AC; }
+const live = () => AC && AC.state==="running";
+const mtof = m => 440*2**((m-69)/12);
+function tone(f,t0,dur,type,vol,dest){ const o=AC.createOscillator(), g=AC.createGain(); o.type=type; o.frequency.setValueAtTime(f,t0); g.gain.setValueAtTime(0,t0); g.gain.linearRampToValueAtTime(vol,t0+.012); g.gain.exponentialRampToValueAtTime(.0001,t0+dur); o.connect(g).connect(dest||AC.destination); o.start(t0); o.stop(t0+dur+.03); }
+const sfx = {
+  bark(){ if(!live()) return; const t=AC.currentTime; [0,.17].forEach(d=>{ const o=AC.createOscillator(), f=AC.createBiquadFilter(), g=AC.createGain(); o.type="sawtooth"; o.frequency.setValueAtTime(680,t+d); o.frequency.exponentialRampToValueAtTime(280,t+d+.13); f.type="bandpass"; f.frequency.value=1200; f.Q.value=1.6; g.gain.setValueAtTime(0,t+d); g.gain.linearRampToValueAtTime(.4,t+d+.015); g.gain.exponentialRampToValueAtTime(.001,t+d+.15); o.connect(f).connect(g).connect(AC.destination); o.start(t+d); o.stop(t+d+.17); }); },
+  pee(){ if(!live()) return; const t=AC.currentTime, n=AC.sampleRate*1.5, b=AC.createBuffer(1,n,AC.sampleRate), d=b.getChannelData(0); for(let i=0;i<n;i++) d[i]=Math.random()*2-1; const s=AC.createBufferSource(), f=AC.createBiquadFilter(), g=AC.createGain(); s.buffer=b; f.type="bandpass"; f.frequency.value=2600; f.Q.value=.9; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.07,t+.1); g.gain.setValueAtTime(.07,t+1.2); g.gain.linearRampToValueAtTime(0,t+1.5); s.connect(f).connect(g).connect(AC.destination); s.start(t); },
+  boop(){ if(!live()) return; const t=AC.currentTime, o=AC.createOscillator(), g=AC.createGain(); o.type="sine"; o.frequency.setValueAtTime(650,t); o.frequency.exponentialRampToValueAtTime(1400,t+.09); g.gain.setValueAtTime(.18,t); g.gain.exponentialRampToValueAtTime(.001,t+.14); o.connect(g).connect(AC.destination); o.start(t); o.stop(t+.15); },
+  pon(){ if(!live()) return; tone(mtof(84),AC.currentTime,.12,"square",.05); },
+  win(){ if(!live()) return; [72,76,79,84].forEach((m,i)=>tone(mtof(m),AC.currentTime+i*.08,.22,"square",.05)); },
+  sad(){ if(!live()) return; [67,63,60].forEach((m,i)=>tone(mtof(m),AC.currentTime+i*.16,.3,"triangle",.09)); },
+  fanfare(){ if(!live()) return; [72,72,72,76,79,84].forEach((m,i)=>tone(mtof(m),AC.currentTime+[0,.1,.2,.32,.46,.62][i],.3,"square",.05)); }
+};
+const MEL=[76,79,81,79,76,0,72,74, 76,79,81,84,81,0,79,0, 81,79,76,74,72,0,74,76, 79,76,74,72,74,0,0,0];
+const BASS=[48,45,41,43], STEP=60/132/2;
+function schedule(){ while(mNext < AC.currentTime+.2){ const st=mStep%32, m=MEL[st]; if(m){ tone(mtof(m),mNext,STEP*1.6,"triangle",.07,MG); tone(mtof(m+12),mNext,STEP*1.1,"sine",.02,MG); } if(st%4===0) tone(mtof(BASS[st>>3]),mNext,STEP*1.8,"triangle",.1,MG); if(st%2===1) tone(mtof(96),mNext,.03,"square",.006,MG); mStep++; mNext+=STEP; } }
+function startMusic(){ if(!ac() || musicTimer) return; if(!MG){ MG=AC.createGain(); MG.gain.value=.55; MG.connect(AC.destination); } mNext=AC.currentTime+.08; musicTimer=setInterval(schedule,60); }
+function stopMusic(){ clearInterval(musicTimer); musicTimer=null; }
+function paintMus(){ $("mus").classList.toggle("off",!musicOn); }
+let unlocked=false;
+function unlock(){ if(unlocked) return; if(!ac()) return; unlocked=true; if(musicOn) startMusic(); }
+["pointerdown","touchend","click"].forEach(ev=>document.addEventListener(ev,unlock,{passive:true}));
+$("mus").addEventListener("click", e=>{ e.stopPropagation(); ac(); unlocked=true; musicOn=!musicOn; musicOn?startMusic():stopMusic(); paintMus(); });
+
+/* ---- UI ---- */
+function renderHands(){ $("hands").innerHTML = ORDER.map(k=>`<button class="hand" type="button" data-k="${k}">${ICON[k]}<span>${T[lang][k]}</span></button>`).join(""); }
+function renderPips(){ const t=T[lang], row=(n,c)=>`<span class="pip">${n}${[0,1,2].map(i=>`<i class="${i<c?"on":""}"></i>`).join("")}</span>`; $("pips").innerHTML = row(t.you,M.you)+row(t.dog,M.dog); }
+function face(mode){ $("eyes").style.display=mode==="idle"?"":"none"; $("eyesHappy").style.display=mode==="happy"?"":"none"; $("eyesSad").style.display=mode==="sad"?"":"none"; $("tongue").style.display=mode==="happy"?"":"none"; }
 function anim(cls){ const d=$("dog"); d.classList.remove("shake","hop","droop","squish"); void d.offsetWidth; if(cls) d.classList.add(cls); }
-let sayKey = "sayStart", sayIdx = -1;
+let sayKey="sayStart", sayIdx=-1;
 function say(text){ const s=$("say"); s.textContent=text; s.classList.remove("pop"); void s.offsetWidth; s.classList.add("pop"); }
 function sayNow(){ const t=T[lang]; say(sayIdx>=0 ? t[sayKey][sayIdx] : t[sayKey]); }
-function setSay(key, idx=-1){ sayKey=key; sayIdx=idx; sayNow(); }
+function setSay(key,idx=-1){ sayKey=key; sayIdx=idx; sayNow(); }
 function paintText(){
-  const t = T[lang];
-  document.documentElement.lang = lang;
-  for(const k of ["tag","title","sub","q","foot"]) $(k).textContent = t[k];
-  $("lang").textContent = t.lang;
-  $("sW").textContent = t.you+" "+score.w; $("sL").textContent = t.dog+" "+score.l; $("sD").textContent = t.tie+" "+score.d;
-  renderHands();
-  sayNow();
-  if(last) showResult(last, false);
+  const t=T[lang]; document.documentElement.lang=lang;
+  for(const k of ["tag","title","sub","q","foot"]) $(k).textContent=t[k];
+  $("lang").textContent=t.lang; renderHands(); renderPips(); sayNow();
+  if(last) showResult(last,false);
 }
-function showResult(r, fresh){
-  const t = T[lang];
-  $("verdict").textContent = t[r]; $("verdict").className = "verdict "+r;
-  $("msg").textContent = t[r+"Msg"];
-  const lost = r==="lose"||r==="cheat";
-  $("cert").classList.toggle("on", lost);
-  if(lost){ $("certT").textContent = t.certT; $("certL").innerHTML = t.certL.map(x=>"<li>"+x+"</li>").join(""); }
-  const ig = r!=="draw";
-  const tb = $("treatBtn");
-  tb.style.display = r==="win"?"":"none"; $("treatCount").style.display = r==="win"&&treats?"":"none";
-  tb.textContent = treats>=5 ? t.treatFull : t.treat; tb.disabled = treats>=5;
-  $("treatCount").textContent = t.treatN(treats);
-  $("igBtn").style.display = ig?"":"none"; $("handle").style.display = ig?"":"none";
-  $("igLabel").textContent = r==="win"?t.igWin:t.igLose;
-  if(ig){
-    const h = IG[lost?"lose":"win"];
-    $("handle").textContent = "@"+h;
-    $("igBtn").href = r==="win" ? "https://www.instagram.com/"+encodeURIComponent(h)+"/" : "https://ig.me/m/"+encodeURIComponent(h);
-  }
-  $("again").textContent = r==="draw"?t.again:t.again2;
+function showResult(r,fresh){
+  const t=T[lang], fin=isFinal();
+  $("verdict").textContent = fin ? (r==="cheat"?t.champCheat:t.champ) : t[r];
+  $("verdict").className = "verdict "+(r==="cheat"?"cheat":r);
+  $("msg").textContent = r==="win" ? t.winMsg[Math.max(0,Math.min(M.you,2)-1)] : r==="draw" ? t.drawMsg : fin ? (r==="cheat"?t.cheatMsg+" "+t.champMsg:t.champMsg) : t.loseMsg;
+  $("cert").classList.toggle("on",fin);
+  if(fin){ $("certT").textContent=t.certT; $("certL").innerHTML=t.certL.map(x=>"<li>"+x+"</li>").join(""); }
+  const tb=$("treatBtn"); tb.style.display=r==="win"?"":"none"; $("treatCount").style.display=r==="win"&&treats?"":"none";
+  tb.textContent=treats>=5?t.treatFull:t.treat; tb.disabled=treats>=5; $("treatCount").textContent=t.treatN(treats);
+  for(const id of ["igBtn","handle","dogLink"]) $(id).style.display=fin?"":"none";
+  $("igLabel").textContent=t.igLose; $("handle").textContent="@"+IG.dad; $("igBtn").href="https://ig.me/m/"+encodeURIComponent(IG.dad);
+  $("dogLink").textContent=t.igDog+" @"+IG.dog; $("dogLink").href="https://www.instagram.com/"+encodeURIComponent(IG.dog)+"/";
+  $("again").textContent = fin ? t.again : t.next;
   $("result").classList.add("on");
   if(fresh){ document.body.classList.add("played"); window.scrollTo({top:0,behavior:"smooth"}); }
 }
 function play(k){
-  if(busy) return; busy = true;
-  const btns = [...document.querySelectorAll(".hand")];
-  btns.forEach(b=>{ b.disabled = true; b.classList.toggle("pick", b.dataset.k===k); });
+  if(busy) return; busy=true;
+  document.querySelectorAll(".hand").forEach(b=>{ b.disabled=true; b.classList.toggle("pick",b.dataset.k===k); });
   $("result").classList.remove("on"); face("idle"); anim("shake");
-  const bub = $("bubble"); bub.classList.remove("on");
-  let i = 0;
-  const spin = setInterval(()=>{ bub.innerHTML = ICON[ORDER[i++%3]]; bub.classList.add("on"); }, 110);
-  const call = $("call");
-  T[lang].call.forEach((w,j)=>setTimeout(()=>{ call.textContent = w; call.classList.remove("on"); void call.offsetWidth; call.classList.add("on"); }, j*380));
+  const bub=$("bubble"); bub.classList.remove("on");
+  let i=0; const spin=setInterval(()=>{ bub.innerHTML=ICON[ORDER[i++%3]]; bub.classList.add("on"); },110);
+  const call=$("call");
+  T[lang].call.forEach((w,j)=>setTimeout(()=>{ call.textContent=w; call.classList.remove("on"); void call.offsetWidth; call.classList.add("on"); sfx.pon(); },j*380));
   setTimeout(()=>{
-    clearInterval(spin);
-    setTimeout(()=>call.classList.remove("on"), 500);
-    const cheat = Math.random() < 0.15;
-    const dog = cheat ? "paw" : ORDER[Math.floor(Math.random()*3)];
-    bub.innerHTML = ICON[dog];
-    const r = cheat ? "cheat" : k===dog ? "draw" : BEATS[k]===dog ? "win" : "lose";
-    score[r==="win"?"w":r==="draw"?"d":"l"]++;
-    try{ localStorage.setItem("tq-score", JSON.stringify(score)); }catch(e){}
-    if(r==="win"){ face("sad"); anim("droop"); }
-    else if(r!=="draw"){ face("happy"); anim("hop"); }
-    else { face("happy"); anim("shake"); }
-    sayKey = {win:"sayWin",lose:"sayLose",draw:"sayDraw",cheat:"sayCheat"}[r]; sayIdx = -1;
-    last = r; paintText(); showResult(r, true);
-    document.querySelectorAll(".hand").forEach(b=>{ b.disabled = true; b.classList.toggle("pick", b.dataset.k===k); });
-    busy = false;
-  }, 1180);
+    clearInterval(spin); setTimeout(()=>call.classList.remove("on"),500);
+    const r = M.seq[M.step++] || "lose";
+    const dog = r==="cheat" ? "paw" : r==="win" ? BEATS[k] : r==="draw" ? k : LOSES_TO(k);
+    bub.innerHTML=ICON[dog];
+    if(r==="win") M.you++; else if(r!=="draw") M.dog++;
+    if(r==="win"){ face("sad"); anim("droop"); setSay("sayWin",Math.min(M.you,2)-1); sfx.win(); }
+    else if(r==="draw"){ face("happy"); anim("shake"); setSay("sayDraw"); }
+    else { face("happy"); anim("hop"); if(isFinal()){ setSay(r==="cheat"?"sayCheat":"sayChamp"); sfx.fanfare(); setTimeout(()=>sfx.bark(),700); } else { setSay("sayLose",(M.dog-1)%2); sfx.bark(); } }
+    last=r; paintText(); showResult(r,true);
+    document.querySelectorAll(".hand").forEach(b=>{ b.disabled=true; });
+    busy=false;
+  },1180);
 }
-$("hands").addEventListener("click", e=>{ const b = e.target.closest(".hand"); if(b && !b.disabled) play(b.dataset.k); });
-$("dog").addEventListener("click", ()=>{ if(busy) return; let i; do{ i=Math.floor(Math.random()*T[lang].taunts.length); }while(i===sayIdx && sayKey==="taunts"); setSay("taunts", i); anim("squish");
+$("hands").addEventListener("click", e=>{ const b=e.target.closest(".hand"); if(b&&!b.disabled) play(b.dataset.k); });
+$("dog").addEventListener("click", ()=>{ if(busy) return; let i; do{ i=Math.floor(Math.random()*T[lang].taunts.length); }while(i===sayIdx&&sayKey==="taunts"); setSay("taunts",i); anim("squish"); sfx.boop();
   const h=$("hearts"), b=document.createElement("span"); b.textContent=T[lang].boop; b.style.left=(35+Math.random()*25)+"%"; b.style.fontSize="22px"; h.appendChild(b); setTimeout(()=>b.remove(),1300); });
-$("again").addEventListener("click", ()=>{ last = null; document.body.classList.remove("played"); setSay("sayStart"); $("result").classList.remove("on"); $("bubble").classList.remove("on"); face("idle"); anim(null); renderHands(); window.scrollTo({top:0,behavior:"smooth"}); });
+$("again").addEventListener("click", ()=>{
+  if(isFinal()) newMatch();
+  last=null; document.body.classList.remove("played");
+  $("result").classList.remove("on"); $("bubble").classList.remove("on"); face("idle"); anim(null);
+  setSay(M.step? "sayNext" : "sayStart"); renderHands(); renderPips(); window.scrollTo({top:0,behavior:"smooth"});
+});
 $("treatBtn").addEventListener("click", ()=>{
-  if(treats>=5) return;
-  treats++;
-  const tr = $("treat"); tr.classList.remove("drop"); void tr.getBoundingClientRect(); tr.classList.add("drop");
+  if(treats>=5) return; treats++; sfx.boop();
+  const tr=$("treat"); tr.classList.remove("drop"); void tr.getBoundingClientRect(); tr.classList.add("drop");
   setTimeout(()=>{
-    face("happy"); anim("hop");
-    const h = $("hearts");
-    setSay("treatSay", treats-1);
-    if(treats>=5){ face("happy"); $("eyesHappy").style.display=""; anim("droop"); }
-    for(let i=0;i<4;i++){ const s=document.createElement("span"); s.textContent="♥"; s.style.left=(30+Math.random()*40)+"%"; s.style.animationDelay=(i*0.12)+"s"; h.appendChild(s); setTimeout(()=>s.remove(),1700); }
-    showResult("win", false);
-  }, 650);
+    face("happy"); anim("hop"); setSay("treatSay",treats-1);
+    const h=$("hearts");
+    for(let i=0;i<4;i++){ const s=document.createElement("span"); s.textContent="♥"; s.style.left=(30+Math.random()*40)+"%"; s.style.animationDelay=(i*.12)+"s"; h.appendChild(s); setTimeout(()=>s.remove(),1700); }
+    showResult("win",false);
+  },650);
 });
 $("lang").addEventListener("click", ()=>{ lang = lang==="ja"?"en":"ja"; paintText(); });
-paintText();
+
+/* ---- mini Tequila strolling across the screen ---- */
+const W=$("walker"), WS=$("wsay"); let wx=-140, wbusy=false;
+function wSay(txt,ms){ WS.textContent=txt; WS.classList.add("on"); clearTimeout(wSay.t); wSay.t=setTimeout(()=>WS.classList.remove("on"),ms); }
+async function walkTo(x,speed=80){ const d=Math.abs(x-wx); W.classList.add("walking"); W.style.transition=`transform ${d/speed}s linear`; W.style.transform=`translateX(${x}px)`; await sleep(d/speed*1000); W.classList.remove("walking"); wx=x; }
+async function stroll(){
+  if(wbusy || document.hidden) return; wbusy=true;
+  const vw=Math.min(innerWidth,1400), t=()=>T[lang];
+  wx=-140; W.style.transition="none"; W.style.transform=`translateX(${wx}px)`; void W.offsetWidth;
+  await walkTo(vw*.15);
+  wSay(t().woof,900); sfx.bark(); W.classList.add("hopw"); await sleep(900); W.classList.remove("hopw");
+  await walkTo(vw*.5-48);
+  wSay(t().sniff,1300); await sleep(1400);
+  W.classList.add("pee"); wSay(t().pee,1600); sfx.pee();
+  const pd=document.createElement("div"); pd.className="puddle"; pd.style.left=(wx+6)+"px"; document.body.appendChild(pd); setTimeout(()=>pd.remove(),6200);
+  await sleep(1700); W.classList.remove("pee");
+  wSay(t().oops,1400); await sleep(1300);
+  wSay(t().woof,700); sfx.bark(); await sleep(500);
+  await walkTo(innerWidth+40,140);
+  wbusy=false;
+}
+W.addEventListener("click", ()=>{ sfx.bark(); wSay(T[lang].woof,800); W.classList.remove("hopw"); void W.offsetWidth; W.classList.add("hopw"); });
+setTimeout(stroll,3500); setInterval(stroll,24000);
+
+paintText(); paintMus();
 }
 </script>
 </body>
