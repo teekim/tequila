@@ -56,11 +56,29 @@ h1{font:400 clamp(30px,9vw,44px)/1.05 "Mochiy Pop One",sans-serif;margin:14px 0 
 .sigHead{display:flex;justify-content:space-between;align-items:center;margin:14px 0 6px;font:400 15px "Mochiy Pop One",sans-serif}
 .sigClr{font:900 13px "Zen Maru Gothic",sans-serif;background:none;border:0;color:var(--pink);min-height:40px;cursor:pointer;text-decoration:underline}
 .sig{display:block;width:100%;height:110px;background:light-dark(#fff,#24170f);border:2px solid var(--line);border-radius:12px;touch-action:none;cursor:crosshair}
-.share{background:var(--card);color:var(--pink);border:3px solid var(--pink)}
+.share{background:light-dark(#ffe3ec,#4a1f2b);color:var(--pink);border:3px solid var(--pink)}
 .ov{position:fixed;inset:0;background:rgba(20,8,12,.82);z-index:50;display:none;place-items:center;padding:20px}
 .ov.on{display:grid}
 .ovIn{max-width:360px;width:100%;text-align:center;color:#fff;font-weight:900}
 .ovIn img{width:100%;max-height:68vh;object-fit:contain;border-radius:18px;-webkit-touch-callout:default}
+.photoBox{margin:22px 0 6px;background:var(--card);border:3px dashed var(--line);border-radius:26px;padding:18px 18px 20px;text-align:center}
+.pbIcon{width:34px;height:34px;color:var(--pink)}
+.pbT{font:400 19px "Mochiy Pop One",sans-serif;margin:4px 0 4px}
+.pbS{margin:0 0 6px;font-size:14px;font-weight:700;opacity:.8}
+.ovX{color:#fff;border-color:rgba(255,255,255,.5)}
+.msg:empty,.pbS:empty,footer:empty,.nm span:empty{display:none}
+.vsrow{display:flex;justify-content:center;align-items:flex-start;gap:14px;margin:0 0 8px}
+.vsrow .sd{display:grid;justify-items:center;gap:3px;font-size:12px;font-weight:900;opacity:.85}
+.vsrow .sl{width:70px;height:70px;border-radius:18px;background:var(--bg);display:grid;place-items:center;border:3px solid var(--line)}
+.vsrow .sl svg{width:50px;height:50px}
+.vsrow .sl.w{border-color:var(--pink);background:light-dark(#ffe3ec,#4a1f2b)}
+.vsrow .sl.l{opacity:.45}
+.vsrow b{font:400 20px "Mochiy Pop One",sans-serif;color:var(--pink);align-self:center;margin-top:-14px}
+#mus.need{background:#ffd84a;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.peek{position:fixed;left:0;top:0;width:120px;z-index:21;pointer-events:none;transform:translate(-300px,-300px)}
+.peek svg{width:100%;height:auto;display:block}
+@media(prefers-reduced-motion:reduce){.peek{display:none}}
 .dq{font:400 15px "Mochiy Pop One",sans-serif;margin:14px 0 8px}
 .dopts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .dopt{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;min-height:66px;font:900 13px "Zen Maru Gothic",sans-serif;display:grid;justify-items:center;align-content:center;gap:3px;padding:8px 2px;cursor:pointer;transition:transform .12s}
@@ -187,6 +205,7 @@ footer{text-align:center;font-size:13px;opacity:.6;padding:8px 20px 22px}
     <p class="q" id="q">どれを出す？</p>
     <div class="hands" id="hands"></div>
     <div class="result" id="result" aria-live="polite">
+      <div class="vsrow" id="vsrow"></div>
       <p class="verdict" id="verdict"></p>
       <p class="msg" id="msg"></p>
       <div class="cert" id="cert"><p class="certT" id="certT"></p><label class="nm"><span id="nmL"></span><input id="nm" type="text" maxlength="20" autocomplete="given-name"></label>
@@ -205,11 +224,18 @@ footer{text-align:center;font-size:13px;opacity:.6;padding:8px 20px 22px}
       <button class="btn share" id="shareBtn" type="button"></button>
       <button class="btn ghost" id="again" type="button"></button>
     </div>
+    <div class="photoBox">
+      <svg class="pbIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+      <p class="pbT" id="pbT"></p><p class="pbS" id="pbS"></p>
+      <button class="btn ig" id="photoBtn" type="button"></button>
+      <input type="file" id="photoIn" accept="image/*" hidden>
+    </div>
   </section>
   <footer id="foot"></footer>
 </div>
 
-<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="ovIn"><img id="ovImg" alt=""><p id="ovTxt"></p><button class="btn ig" id="ovClose" type="button"></button></div></div>
+<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="ovIn"><img id="ovImg" alt=""><p id="ovTxt"></p><button class="btn ig" id="ovShare" type="button"></button><button class="btn ghost ovX" id="ovClose" type="button"></button></div></div>
+<div class="peek" id="peek" aria-hidden="true"></div>
 <div class="walker" id="walker" aria-hidden="true"><div class="wsay" id="wsay"></div>
 <svg viewBox="0 0 120 90"><g class="wb">
 <path d="M30 44c-14-4-18-20-8-26 8-4 16 2 12 9-2 4-8 3-7-1" fill="none" stroke="#d86f22" stroke-width="9" stroke-linecap="round"/>
@@ -246,50 +272,44 @@ const ORDER = ["rock","scissors","paper"];
 const LOSES_TO = k => ORDER.find(h=>BEATS[h]===k);
 
 const T = {
-  ja:{tag:"豆柴CEO "+DOG_NAME.ja, title:DOG_NAME.ja+"とじゃんけん勝負！", sub:"3本勝負。先に3勝したほうの勝ち。負けたら…テキーラのお散歩に付き合う刑。",
-    q:"どれを出す？", rock:"グー", scissors:"チョキ", paper:"パー", lang:"EN",
-    taunts:["じゃんけんで負けたこと、一回もないワン。靴下には負けたけど。","ぼく、CEOだよ。株式会社テキーレード。","手加減はしないワン。肉球だけど。","パパは知らない人に話しかけるの苦手。だからぼくが来た。","ネオン・音楽・カオス。それがぼく。","なでてもいいけど、勝負は勝負だワン。"],
-    sayStart:"かかってこいワン。", sayNext:"次いくワン。",
-    call:["じゃん","けん","ぽん！"], boop:"ぷにっ♡", you:"あなた", dog:DOG_NAME.ja,
-    win:"あなたの勝ち！", lose:DOG_NAME.ja+"の勝ち！", draw:"あいこ！", champ:DOG_NAME.ja+"の優勝！", champCheat:"肉球で優勝！",
-    sayWin:["え…ありえない。再試合を要求する。","…ちょっと本気出す。"], sayLose:["ここからが本番だワン。","CEOをなめるなワン。"], sayChamp:"ちょろいワン。", sayCheat:"ルール？しらないワン。", sayDraw:"マネしないで。",
-    winMsg:["1本先取！CEOが動揺している。ご褒美におやつをあげてもいいよ。","2本目！あと1本で優勝…のはず。"],
-    loseMsg:DOG_NAME.ja+"が1本取り返した。目つきが変わった…", drawMsg:"気が合うね。運命かも。",
-    champMsg:"判決：テキーラのお散歩に1回付き合う刑。パパも付き添いで来るけど、たぶんシンセの話しかしないので気にしないで。日程はパパにDMで。",
-    cheatMsg:"最後は肉球。肉球はグーにもチョキにもパーにも勝つ。テキーラ家のルールです。異議は認めません。",
-    certT:"お散歩契約書", certL:["甲：あなた","乙：テキーラ（パパは付き添い）","内容：テキーラとおでかけ1回（おやつ代はパパ持ち）","立会人：豆柴CEO テキーラ","キャンセル料：テキーラをなでる"],
-    orProfile:"開かない時はプロフィールから →", pa:"甲：", youDef:"あなた", sigWord:"署名：", nmL:"お名前（ニックネームでOK）", sigL:"ここにサインしてね", sigClr:"書き直す", share:"ストーリーでシェアする", making:"作成中…", saveTip:"長押しで保存して、ストーリーに載せてね", close:"閉じる", cardT:[DOG_NAME.ja+"に","じゃんけんで負けました"], cardScore:(y,d)=>"あなた "+y+" - "+d+" "+DOG_NAME.ja, cardDate:"おでかけ：", cardNoDate:"おでかけ：未定（パパにDMで決定）",
-    term:"内容：", dq:"おでかけ先を選んでね", dates:[["カフェ","テキーラとカフェでひと休み（ケーキはパパ持ち）"],["ごはん","テキーラも一緒にごはん（お会計はパパ持ち）"],["ピクニック","公園でテキーラとピクニック"]],
-    dmTpl:l=>DOG_NAME.ja+"にじゃんけんで負けました。罰ゲームの「"+l+"」のおでかけ、いつにしますか？", copied:"DMの文章をコピーしたよ。パパのDMに貼ってね。", picked:l=>"「"+l+"」で契約成立！",
-    treat:"おやつをあげる", treatN:n=>"支払われた賄賂："+n+"個", treatFull:"食べすぎて寝た",
-    treatSay:["…まあ、許してやるワン。","採用。今日からテキーレード社員です。","この人のためなら散歩ガチる。","パパ、この人だワン。","zzz…（満腹）"],
-    igLose:"パパにDMして日程きめる", igDog:DOG_NAME.ja+"のインスタも見る", next:"次のラウンドへ", again:"もう一回勝負する",
-    woof:"ワン！", sniff:"くんくん…", pee:"しー…", oops:"…なにも見てないよね？", foot:"QRから来てくれてありがとう"},
-  en:{tag:"CEO "+DOG_NAME.en, title:"Beat "+DOG_NAME.en+" at rock paper scissors", sub:"First to 3 wins. Lose and you have to walk Tequila.",
-    q:"Pick your move", rock:"Rock", scissors:"Scissors", paper:"Paper", lang:"日本語",
-    taunts:["Undefeated at janken. I did once lose to a sock.","I'm a CEO. Tequil-ade Inc. Look it up.","No mercy. Only paws.","Dad's too shy to talk to you, so he sent me.","Neon. Music. Chaos. That's the brand.","You can pet me, but this is still business."],
-    sayStart:"Come at me.", sayNext:"Next round.",
-    call:["Rock…","Paper…","Shoot!"], boop:"boop♡", you:"You", dog:DOG_NAME.en,
-    win:"You win!", lose:DOG_NAME.en+" wins!", draw:"Tie!", champ:DOG_NAME.en+" is the champion!", champCheat:"Paw takes the title!",
-    sayWin:["Impossible. I demand a recount.","...Okay. Getting serious now."], sayLose:["The real game starts now.","Never underestimate a CEO."], sayChamp:"Too easy.", sayCheat:"Rules? Never heard of them.", sayDraw:"Stop copying me.",
-    winMsg:["You took round one! The CEO is rattled. You may feed him a treat.","Round two is yours! One more and you win... probably."],
-    loseMsg:DOG_NAME.en+" took one back. His eyes have changed...", drawMsg:"Same brain. Could be fate.",
-    champMsg:"Verdict: you must join "+DOG_NAME.en+" for one (1) walk. Dad tags along, he'll probably only talk about synths, just ignore him. DM him to pick the day.",
-    cheatMsg:"The final move was a paw. Paw beats rock, paper and scissors. Tequila house rules. No appeals.",
-    certT:"Official Walk Contract", certL:["Party A: You","Party B: Tequila (dad as escort)","Terms: one (1) outing with Tequila, dad pays for snacks","Witness: Tequila, CEO","Cancellation fee: pet Tequila"],
-    orProfile:"Doesn't open? Go to his profile →", pa:"Party A: ", youDef:"You", sigWord:"Signed: ", nmL:"Your name (nickname is fine)", sigL:"Sign here", sigClr:"Clear", share:"Share to your story", making:"Making…", saveTip:"Long-press to save, then post it to your story", close:"Close", cardT:["I lost to "+DOG_NAME.en,"at rock paper scissors"], cardScore:(y,d)=>"You "+y+" - "+d+" "+DOG_NAME.en, cardDate:"Outing: ", cardNoDate:"Outing: TBD (DM his dad)",
-    term:"Terms: ", dq:"Pick the outing", dates:[["Café","café break with Tequila (dad pays for cake)"],["Food","a meal with Tequila (dad pays the bill)"],["Picnic","picnic in the park with Tequila"]],
-    dmTpl:l=>"I lost to "+DOG_NAME.en+" at janken. When should we do the "+l.toLowerCase()+" outing?", copied:"Message copied. Paste it in your DM to his dad.", picked:l=>"Contract signed: "+l+"!",
-    treat:"Give him a treat", treatN:n=>"Bribes paid: "+n, treatFull:"Food coma. He's asleep.",
-    treatSay:["...Fine. You're forgiven.","Hired. Welcome to Tequil-ade.","I would walk extra far for you.","Dad, she's the one.","zzz... (full)"],
-    igLose:"DM his dad to pick a day", igDog:"Also see "+DOG_NAME.en+"'s Instagram", next:"Next round", again:"New match",
-    woof:"Woof!", sniff:"sniff sniff...", pee:"psss...", oops:"...you saw nothing.", foot:"Thanks for scanning"}
+  ja:{tag:"豆柴CEO", title:"テキーラとじゃんけん", sub:"3本勝負", q:"どれ出す？", rock:"グー", scissors:"チョキ", paper:"パー", lang:"EN",
+    taunts:["靴下にしか負けたことないワン","CEOだワン","手加減しないワン","なでてもいいワン","パパはシャイだワン"],
+    sayStart:"勝負だワン！", sayNext:"次いくワン", call:["じゃん","けん","ぽん！"], boop:"ぷにっ♡", you:"あなた", dog:"テキーラ",
+    win:"勝ち！", lose:"負け…", draw:"あいこ", champ:"テキーラの優勝！", champCheat:"肉球で優勝！",
+    sayWin:["ありえないワン…","本気出すワン"], sayLose:["ここからだワン","CEOなめるなワン"], sayChamp:"ちょろいワン", sayCheat:"肉球は最強ワン", sayDraw:"マネしないで",
+    winMsg:["",""], loseMsg:"", drawMsg:"", champMsg:"罰ゲーム：テキーラとおでかけ", cheatMsg:"肉球はぜんぶに勝つ。",
+    certT:"お散歩契約書", certL:["甲：あなた","乙：テキーラ（パパ付き）","行き先：？","キャンセル料：なでなで"], term:"行き先：",
+    dq:"どこ行く？", dates:[["カフェ","カフェ"],["ごはん","ごはん"],["ピクニック","ピクニック"]],
+    dmTpl:l=>"テキーラにじゃんけんで負けました。罰ゲームの"+l+"、いつにしますか？", copied:"DM文コピーしたよ", picked:l=>l+"に決定！",
+    treat:"おやつをあげる", treatN:n=>"おやつ ×"+n, treatFull:"おなかいっぱい", treatSay:["許すワン","採用だワン","好きだワン","パパ、この人だワン","zzz…"],
+    igLose:"パパにDM", igDog:"@uvxteki", next:"次へ", again:"もう一回",
+    woof:["ワン！","ワンワン！","ワン？"], sniff:"くんくん", pee:"しー…", oops:"見てないよね？", foot:"",
+    orProfile:"開かない時 →", pbT:"テキーラと写真撮った？", pbS:"", photoBtn:"フレームをつける", met:"テキーラに会った日 ♡", wan:"ワン♡", frameTip:"長押しで保存", shareImg:"シェア",
+    pa:"甲：", youDef:"あなた", sigWord:"サイン：", nmL:"", nmPh:"お名前", sigL:"サイン", sigClr:"消す", share:"ストーリーにシェア", making:"…", saveTip:"長押しで保存", close:"閉じる",
+    cardT:["テキーラに","じゃんけんで負けました"], cardScore:(y,d)=>"あなた "+y+" - "+d+" テキーラ", cardDate:"行き先：", cardNoDate:"行き先：？",
+    musNeed:"♪ タップで音"},
+  en:{tag:"CEO", title:"Janken with Tequila", sub:"First to 3", q:"Your move?", rock:"Rock", scissors:"Scissors", paper:"Paper", lang:"日本語",
+    taunts:["Only ever lost to a sock","I'm the CEO","No mercy","You may pet me","Dad is shy"],
+    sayStart:"Let's go!", sayNext:"Next!", call:["Rock…","Paper…","Shoot!"], boop:"boop♡", you:"You", dog:"Tequila",
+    win:"You win!", lose:"You lose…", draw:"Tie", champ:"Tequila wins!", champCheat:"Paw wins it all!",
+    sayWin:["Impossible…","Getting serious"], sayLose:["Here we go","Respect the CEO"], sayChamp:"Too easy", sayCheat:"Paw beats all", sayDraw:"Copycat",
+    winMsg:["",""], loseMsg:"", drawMsg:"", champMsg:"Penalty: an outing with Tequila", cheatMsg:"Paw beats everything.",
+    certT:"Walk Contract", certL:["A: You","B: Tequila (+ dad)","Where: ?","Cancel fee: pets"], term:"Where: ",
+    dq:"Where to?", dates:[["Café","café"],["Food","food"],["Picnic","picnic"]],
+    dmTpl:l=>"I lost to Tequila at janken. When's our "+l.toLowerCase()+" outing?", copied:"DM text copied", picked:l=>l+" it is!",
+    treat:"Give a treat", treatN:n=>"Treats ×"+n, treatFull:"Full!", treatSay:["Forgiven","Hired","Love you","Dad, it's her","zzz…"],
+    igLose:"DM his dad", igDog:"@uvxteki", next:"Next", again:"Again",
+    woof:["Woof!","Woof woof!","Woof?"], sniff:"sniff", pee:"psss…", oops:"You saw nothing", foot:"",
+    orProfile:"Not opening? →", pbT:"Photo with Tequila?", pbS:"", photoBtn:"Add a frame", met:"The day I met Tequila ♡", wan:"Woof♡", frameTip:"Long-press to save", shareImg:"Share",
+    pa:"A: ", youDef:"You", sigWord:"Signed: ", nmL:"", nmPh:"Your name", sigL:"Sign", sigClr:"Clear", share:"Share to story", making:"…", saveTip:"Long-press to save", close:"Close",
+    cardT:["I lost to Tequila","at janken"], cardScore:(y,d)=>"You "+y+" - "+d+" Tequila", cardDate:"Where: ", cardNoDate:"Where: ?",
+    musNeed:"♪ Tap for sound"}
 };
 
 const $ = id => document.getElementById(id);
 const sleep = ms => new Promise(r=>setTimeout(r,ms));
 let lang = (navigator.language||"ja").toLowerCase().startsWith("ja") ? "ja" : "en";
-let busy = false, last = null, treats = 0, M, dateChoice = null, herName = "", signed = false;
+let lastMe = null, lastDog = null, busy = false, last = null, treats = 0, M, dateChoice = null, herName = "", signed = false;
 const DICON=['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h12v6a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5z"/><path d="M17 11h2a2 2 0 0 1 0 4h-2"/><path d="M9 3c-1 2 1 3 0 5M13 3c-1 2 1 3 0 5"/></svg>','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v5a2 2 0 0 0 4 0V3M7 10v11M7 3v5"/><path d="M17 3c-2.5 2-2.5 7 0 9v9"/></svg>','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18l-2 10H5z"/><path d="M7 10a5 5 0 0 1 10 0"/><path d="M8 14v3M12 14v3M16 14v3"/></svg>'];
 
 /* ---- rigged match: she takes 1 or 2 rounds, Tequila always takes 3 ---- */
@@ -305,12 +325,28 @@ const isFinal = () => M.dog>=3;
 
 /* ---- sound ---- */
 let AC=null, MG=null, musicOn=true, musicTimer=null, mStep=0, mNext=0;
-function ac(){ if(!AC){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ return null; } } if(AC.state==="suspended") AC.resume(); return AC; }
+let silentEl=null;
+function silentURL(){ const n=4410, b=new ArrayBuffer(44+n*2), v=new DataView(b), w=(o,x)=>{ for(let i=0;i<x.length;i++) v.setUint8(o+i,x.charCodeAt(i)); };
+  w(0,"RIFF"); v.setUint32(4,36+n*2,true); w(8,"WAVE"); w(12,"fmt "); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true); v.setUint32(24,44100,true); v.setUint32(28,88200,true); v.setUint16(32,2,true); v.setUint16(34,16,true); w(36,"data"); v.setUint32(40,n*2,true);
+  return URL.createObjectURL(new Blob([b],{type:"audio/wav"})); }
+function ac(){
+  try{ if(navigator.audioSession) navigator.audioSession.type="playback"; }catch(e){}
+  try{ if(!silentEl){ silentEl=new Audio(silentURL()); silentEl.loop=true; silentEl.setAttribute("playsinline",""); } const sp=silentEl.play(); if(sp&&sp.catch) sp.catch(()=>{}); }catch(e){}
+  if(!AC){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); AC.onstatechange=paintMus; }catch(e){ return null; } }
+  if(AC.state!=="running"){ const r=AC.resume(); if(r&&r.then) r.then(paintMus,()=>{}); }
+  try{ const o=AC.createOscillator(), g=AC.createGain(); g.gain.value=.0001; o.connect(g).connect(AC.destination); o.start(); o.stop(AC.currentTime+.02); }catch(e){}
+  return AC; }
 const live = () => AC && AC.state==="running";
 const mtof = m => 440*2**((m-69)/12);
 function tone(f,t0,dur,type,vol,dest){ const o=AC.createOscillator(), g=AC.createGain(); o.type=type; o.frequency.setValueAtTime(f,t0); g.gain.setValueAtTime(0,t0); g.gain.linearRampToValueAtTime(vol,t0+.012); g.gain.exponentialRampToValueAtTime(.0001,t0+dur); o.connect(g).connect(dest||AC.destination); o.start(t0); o.stop(t0+dur+.03); }
 const sfx = {
-  bark(){ if(!live()) return; const t=AC.currentTime; [0,.17].forEach(d=>{ const o=AC.createOscillator(), f=AC.createBiquadFilter(), g=AC.createGain(); o.type="sawtooth"; o.frequency.setValueAtTime(680,t+d); o.frequency.exponentialRampToValueAtTime(280,t+d+.13); f.type="bandpass"; f.frequency.value=1200; f.Q.value=1.6; g.gain.setValueAtTime(0,t+d); g.gain.linearRampToValueAtTime(.4,t+d+.015); g.gain.exponentialRampToValueAtTime(.001,t+d+.15); o.connect(f).connect(g).connect(AC.destination); o.start(t+d); o.stop(t+d+.17); }); },
+  woof(t,p){ const len=.16+Math.random()*.05, out=AC.createGain(); out.gain.value=.8; out.connect(AC.destination);
+    const o=AC.createOscillator(); o.type="sawtooth"; o.frequency.setValueAtTime(p*.8,t); o.frequency.linearRampToValueAtTime(p*1.35,t+.02); o.frequency.exponentialRampToValueAtTime(p*.5,t+len);
+    const env=AC.createGain(); env.gain.setValueAtTime(.0001,t); env.gain.exponentialRampToValueAtTime(1,t+.01); env.gain.setValueAtTime(1,t+.045); env.gain.exponentialRampToValueAtTime(.0001,t+len);
+    [[650,1300,550,4,1.3],[2000,2800,1700,6,.45]].forEach(([f0,f1,f2,q,gv])=>{ const f=AC.createBiquadFilter(); f.type="bandpass"; f.Q.value=q; f.frequency.setValueAtTime(f0,t); f.frequency.linearRampToValueAtTime(f1,t+.03); f.frequency.linearRampToValueAtTime(f2,t+len); const g=AC.createGain(); g.gain.value=gv; o.connect(f); f.connect(g); g.connect(env); });
+    env.connect(out); o.start(t); o.stop(t+len+.03);
+    sfx.noise(.07,"bandpass",1500,1700,.35,t); },
+  bark(n){ if(!live()) return; n=n||(Math.random()<.5?1:2); const base=470+Math.random()*90; let t=AC.currentTime+.02; for(let i=0;i<n;i++){ sfx.woof(t,base*(i?.92:1)); t+=.25+Math.random()*.05; } },
   pee(){ if(!live()) return; const t=AC.currentTime, n=AC.sampleRate*1.5, b=AC.createBuffer(1,n,AC.sampleRate), d=b.getChannelData(0); for(let i=0;i<n;i++) d[i]=Math.random()*2-1; const s=AC.createBufferSource(), f=AC.createBiquadFilter(), g=AC.createGain(); s.buffer=b; f.type="bandpass"; f.frequency.value=2600; f.Q.value=.9; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.07,t+.1); g.gain.setValueAtTime(.07,t+1.2); g.gain.linearRampToValueAtTime(0,t+1.5); s.connect(f).connect(g).connect(AC.destination); s.start(t); },
   boop(){ if(!live()) return; const t=AC.currentTime, o=AC.createOscillator(), g=AC.createGain(); o.type="sine"; o.frequency.setValueAtTime(650,t); o.frequency.exponentialRampToValueAtTime(1400,t+.09); g.gain.setValueAtTime(.18,t); g.gain.exponentialRampToValueAtTime(.001,t+.14); o.connect(g).connect(AC.destination); o.start(t); o.stop(t+.15); },
   pon(){ if(!live()) return; tone(mtof(84),AC.currentTime,.12,"square",.05); },
@@ -333,11 +369,12 @@ const MEL=[76,79,81,79,76,0,72,74, 76,79,81,84,81,0,79,0, 81,79,76,74,72,0,74,76
 const BASS=[48,45,41,43], STEP=60/132/2;
 function schedule(){ while(mNext < AC.currentTime+.2){ const st=mStep%32, m=MEL[st]; if(m){ tone(mtof(m),mNext,STEP*1.6,"triangle",.07,MG); tone(mtof(m+12),mNext,STEP*1.1,"sine",.02,MG); } if(st%4===0) tone(mtof(BASS[st>>3]),mNext,STEP*1.8,"triangle",.1,MG); if(st%2===1) tone(mtof(96),mNext,.03,"square",.006,MG); mStep++; mNext+=STEP; } }
 function startMusic(){ if(!ac() || musicTimer) return; if(!MG){ MG=AC.createGain(); MG.gain.value=.55; MG.connect(AC.destination); } mNext=AC.currentTime+.08; musicTimer=setInterval(schedule,60); }
-function stopMusic(){ clearInterval(musicTimer); musicTimer=null; }
-function paintMus(){ $("mus").classList.toggle("off",!musicOn); }
+function stopMusic(){ clearInterval(musicTimer); musicTimer=null; if(silentEl) silentEl.pause(); }
+function paintMus(){ const m=$("mus"); if(!m) return; const need=musicOn&&(!AC||AC.state!=="running"); m.classList.toggle("off",!musicOn); m.classList.toggle("need",need); m.textContent=need?T[lang].musNeed:"♪"; }
 let unlocked=false;
-function unlock(){ if(unlocked) return; if(!ac()) return; unlocked=true; if(musicOn) startMusic(); }
-["pointerdown","touchend","click"].forEach(ev=>document.addEventListener(ev,unlock,{passive:true}));
+function unlock(e){ if(e&&e.target&&e.target.id==="mus") return; if(!musicOn&&unlocked) return; if(!ac()) return; unlocked=true; if(musicOn) startMusic(); paintMus(); }
+["touchend","click","keydown"].forEach(ev=>addEventListener(ev,unlock,true));
+document.addEventListener("visibilitychange",()=>{ if(document.hidden){ if(silentEl) silentEl.pause(); } else paintMus(); });
 $("mus").addEventListener("click", e=>{ e.stopPropagation(); ac(); unlocked=true; musicOn=!musicOn; musicOn?startMusic():stopMusic(); paintMus(); sfx.tap(); });
 
 /* ---- UI ---- */
@@ -351,21 +388,22 @@ function sayNow(){ const t=T[lang]; say(sayIdx>=0 ? t[sayKey][sayIdx] : t[sayKey
 function setSay(key,idx=-1){ sayKey=key; sayIdx=idx; sayNow(); }
 function paintText(){
   const t=T[lang]; document.documentElement.lang=lang;
-  for(const k of ["tag","title","sub","q","foot"]) $(k).textContent=t[k];
+  for(const k of ["tag","title","sub","q","foot","pbT","pbS","photoBtn"]) $(k).textContent=t[k];
   $("lang").textContent=t.lang; renderHands(); renderPips(); sayNow();
   if(last) showResult(last,false);
 }
 function showResult(r,fresh){
   const t=T[lang], fin=isFinal();
+  if(lastMe){ const sl=(m,c,n)=>`<span class="sd"><span class="sl ${c}">${ICON[m]}</span>${n}</span>`; const yw=r==="win", dw=r==="lose"||r==="cheat"; $("vsrow").innerHTML=sl(lastMe,yw?"w":dw?"l":"",t.you)+"<b>VS</b>"+sl(lastDog,dw?"w":yw?"l":"",t.dog); }
   $("verdict").textContent = fin ? (r==="cheat"?t.champCheat:t.champ) : t[r];
   $("verdict").className = "verdict "+(r==="cheat"?"cheat":r);
   $("msg").textContent = r==="win" ? t.winMsg[Math.max(0,Math.min(M.you,2)-1)] : r==="draw" ? t.drawMsg : fin ? (r==="cheat"?t.cheatMsg+" "+t.champMsg:t.champMsg) : t.loseMsg;
   $("cert").classList.toggle("on",fin);
   if(fin){
     $("certT").textContent=t.certT;
-    const lines=t.certL.slice(); lines[0]=t.pa+(herName||t.youDef); if(dateChoice!==null) lines[2]=t.term+t.dates[dateChoice][1];
+    const lines=t.certL.slice(); lines[0]=t.pa+(herName||t.youDef); if(dateChoice!==null) lines[2]=t.term+t.dates[dateChoice][0];
     $("certL").replaceChildren(...lines.map(x=>{ const li=document.createElement("li"); li.textContent=x; return li; }));
-    $("nmL").textContent=t.nmL; $("sigL").textContent=t.sigL; $("sigClr").textContent=t.sigClr;
+    $("nmL").textContent=t.nmL; $("nm").placeholder=t.nmPh; $("sigL").textContent=t.sigL; $("sigClr").textContent=t.sigClr;
     requestAnimationFrame(sizeSig);
     $("dq").textContent=t.dq;
     $("dopts").innerHTML=t.dates.map((d,i)=>`<button class="dopt${i===dateChoice?" sel":""}" type="button" data-i="${i}" aria-pressed="${i===dateChoice}">${DICON[i]}<span>${d[0]}</span></button>`).join("");
@@ -376,7 +414,7 @@ function showResult(r,fresh){
   for(const id of ["igBtn","handle","dogLink","shareBtn"]) $(id).style.display=fin?"":"none";
   $("shareBtn").textContent=t.share;
   $("igLabel").textContent=t.igLose+(fin&&dateChoice!==null?(lang==="ja"?"（"+t.dates[dateChoice][0]+"）":" ("+t.dates[dateChoice][0]+")"):""); { const a=document.createElement("a"); a.href="https://www.instagram.com/"+encodeURIComponent(IG.dad)+"/"; a.target="_blank"; a.rel="noopener"; a.textContent=t.orProfile+" @"+IG.dad; $("handle").replaceChildren(a); } $("igBtn").href="https://ig.me/m/"+encodeURIComponent(IG.dad);
-  $("dogLink").textContent=t.igDog+" @"+IG.dog; $("dogLink").href="https://www.instagram.com/"+encodeURIComponent(IG.dog)+"/";
+  $("dogLink").textContent=t.igDog; $("dogLink").href="https://www.instagram.com/"+encodeURIComponent(IG.dog)+"/";
   $("again").textContent = fin ? t.again : t.next;
   $("result").classList.add("on");
   if(fresh){ document.body.classList.add("played"); window.scrollTo({top:0,behavior:"smooth"}); }
@@ -393,7 +431,7 @@ function play(k){
     clearInterval(spin); setTimeout(()=>call.classList.remove("on"),500);
     const r = M.seq[M.step++] || "lose";
     const dog = r==="cheat" ? "paw" : r==="win" ? BEATS[k] : r==="draw" ? k : LOSES_TO(k);
-    bub.innerHTML=ICON[dog];
+    bub.innerHTML=ICON[dog]; lastMe=k; lastDog=dog;
     if(r==="win") M.you++; else if(r!=="draw") M.dog++;
     if(r==="win"){ face("sad"); anim("droop"); setSay("sayWin",Math.min(M.you,2)-1); sfx.win(); setTimeout(()=>sfx.wah(),450); }
     else if(r==="draw"){ face("happy"); anim("shake"); setSay("sayDraw"); sfx.boing(); }
@@ -447,7 +485,7 @@ $("sigClr").addEventListener("click",()=>{ clearSig(); sfx.tap(); });
 addEventListener("resize",()=>{ sigW=0; sizeSig(); });
 
 /* story card */
-function svgImg(el){ return new Promise((ok,no)=>{ const c=el.cloneNode(true); c.setAttribute("xmlns","http://www.w3.org/2000/svg"); c.setAttribute("width","600"); c.setAttribute("height","520"); c.removeAttribute("class"); c.removeAttribute("style"); const u=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(c)],{type:"image/svg+xml"})); const im=new Image(); im.onload=()=>{ ok(im); URL.revokeObjectURL(u); }; im.onerror=no; im.src=u; }); }
+function svgImg(el,happy){ return new Promise((ok,no)=>{ const c=el.cloneNode(true); if(happy){ const q=id=>c.querySelector("#"+id); q("eyes").style.display="none"; q("eyesSad").style.display="none"; q("eyesHappy").style.display=""; q("tongue").style.display=""; } c.setAttribute("xmlns","http://www.w3.org/2000/svg"); c.setAttribute("width","600"); c.setAttribute("height","520"); c.removeAttribute("class"); c.removeAttribute("style"); c.removeAttribute("id"); const u=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(c)],{type:"image/svg+xml"})); const im=new Image(); im.onload=()=>{ ok(im); URL.revokeObjectURL(u); }; im.onerror=no; im.src=u; }); }
 function wrap(ctx,text,x,y,maxW,lh){ let line=""; for(const ch of text){ if(ctx.measureText(line+ch).width>maxW && line){ ctx.fillText(line,x,y); y+=lh; line=ch; } else line+=ch; } ctx.fillText(line,x,y); return y+lh; }
 async function makeCard(){
   const t=T[lang], C=document.createElement("canvas"); C.width=1080; C.height=1920; const c=C.getContext("2d");
@@ -463,14 +501,46 @@ async function makeCard(){
   c.fillStyle="#fffaf0"; c.beginPath(); c.roundRect(110,1290,860,400,40); c.fill(); c.setLineDash([14,10]); c.lineWidth=5; c.strokeStyle="#ff3d7f"; c.stroke(); c.setLineDash([]);
   c.textAlign="left"; c.fillStyle="#ff3d7f"; c.font='54px "Mochiy Pop One", sans-serif'; c.fillText(t.certT,160,1375);
   c.fillStyle="#3a1a12"; c.font='900 42px "Zen Maru Gothic", sans-serif'; c.fillText(t.pa+(herName||t.youDef),160,1450);
-  wrap(c,dateChoice!==null?t.cardDate+t.dates[dateChoice][1]:t.cardNoDate,160,1515,740,54);
+  wrap(c,dateChoice!==null?t.cardDate+t.dates[dateChoice][0]:t.cardNoDate,160,1515,740,54);
   c.fillText(t.sigWord,160,1650); if(signed){ const sw=330, sh=Math.round(sw*SG.height/SG.width); c.drawImage(SG,c.measureText(t.sigWord).width+170,1650-sh*.72,sw,sh); }
   c.save(); c.translate(860,1360); c.rotate(-.25); c.strokeStyle="#e8243f"; c.fillStyle="#e8243f"; c.lineWidth=6; c.beginPath(); c.arc(0,0,58,0,7); c.stroke(); c.beginPath(); c.ellipse(0,14,22,18,0,0,7); c.fill(); [[-24,-12],[0,-26],[24,-12]].forEach(([x,y])=>{ c.beginPath(); c.arc(x,y,10,0,7); c.fill(); }); c.restore();
   c.textAlign="center"; c.fillStyle="#3a1a12"; c.font='80px "Mochiy Pop One", sans-serif'; c.fillText("@"+IG.dog,540,1800);
   c.font='900 38px "Zen Maru Gothic", sans-serif'; c.fillText("teekim.github.io/tequila",540,1868);
   return new Promise(r=>C.toBlob(r,"image/png"));
 }
-function showOv(blob){ const t=T[lang]; $("ovImg").src=URL.createObjectURL(blob); $("ovTxt").textContent=t.saveTip; $("ovClose").textContent=t.close; $("ov").classList.add("on"); }
+let ovBlob=null, ovName="tequila.png";
+function showOv(blob,tip,name){ const t=T[lang]; ovBlob=blob; ovName=name||"tequila-janken.png"; $("ovImg").src=URL.createObjectURL(blob); $("ovTxt").textContent=tip||t.saveTip; $("ovClose").textContent=t.close; $("ovShare").textContent=t.shareImg; const f=new File([blob],ovName,{type:"image/png"}); $("ovShare").style.display=(navigator.canShare&&navigator.canShare({files:[f]}))?"":"none"; $("ov").classList.add("on"); }
+$("ovShare").addEventListener("click", async ()=>{ if(!ovBlob) return; sfx.tap(); try{ await navigator.share({files:[new File([ovBlob],ovName,{type:"image/png"})]}); }catch(e){} });
+function drawPaw(c,x,y,sc,col){ c.save(); c.translate(x,y); c.scale(sc,sc); c.fillStyle=col; c.beginPath(); c.ellipse(0,8,13,11,0,0,7); c.fill(); [[-13,-7],[-4,-15],[6,-15],[14,-6]].forEach(([a,b])=>{ c.beginPath(); c.arc(a,b,5.5,0,7); c.fill(); }); c.restore(); }
+function today(){ const d=new Date(); return d.getFullYear()+"."+String(d.getMonth()+1).padStart(2,"0")+"."+String(d.getDate()).padStart(2,"0"); }
+async function makeFrame(img){
+  const t=T[lang], C=document.createElement("canvas"); C.width=1080; C.height=1350; const c=C.getContext("2d");
+  try{ await Promise.all([document.fonts.load('60px "Mochiy Pop One"'),document.fonts.load('900 40px "Zen Maru Gothic"')]); }catch(e){}
+  const g=c.createLinearGradient(0,0,0,1350); g.addColorStop(0,"#fff7f0"); g.addColorStop(1,"#ffe6ee"); c.fillStyle=g; c.fillRect(0,0,1080,1350);
+  const px=60, py=60, pw=960, ph=1000;
+  c.save(); c.beginPath(); c.roundRect(px,py,pw,ph,36); c.clip();
+  const r=Math.max(pw/img.naturalWidth, ph/img.naturalHeight), iw=img.naturalWidth*r, ih=img.naturalHeight*r;
+  c.drawImage(img, px+(pw-iw)/2, py+(ph-ih)/2, iw, ih); c.restore();
+  c.lineWidth=8; c.strokeStyle="#ff8fb0"; c.beginPath(); c.roundRect(px,py,pw,ph,36); c.stroke();
+  [[px+40,py-6,-.35],[px+pw-40,py-6,.35]].forEach(([x,y,a])=>{ c.save(); c.translate(x,y); c.rotate(a); c.fillStyle="rgba(255,143,176,.75)"; c.fillRect(-80,-22,160,44); c.fillStyle="rgba(255,255,255,.55)"; for(let i=-70;i<80;i+=28) c.fillRect(i,-22,12,44); c.restore(); });
+  c.fillStyle="#fff"; c.font='70px "Zen Maru Gothic", sans-serif'; c.textAlign="center"; [[px+70,py+130],[px+pw-80,py+200],[px+90,py+ph-90]].forEach(([x,y])=>{ c.shadowColor="rgba(255,61,127,.6)"; c.shadowBlur=14; c.fillText("✦",x,y); }); c.shadowBlur=0;
+  try{ const dog=await svgImg($("dog"),true); c.save(); c.shadowColor="rgba(58,26,18,.3)"; c.shadowBlur=24; c.shadowOffsetY=8; c.drawImage(dog,735,850,310,269); c.restore(); }catch(e){}
+  c.fillStyle="#fff"; c.beginPath(); c.roundRect(640,800,170,74,37); c.fill(); c.beginPath(); c.moveTo(770,866); c.lineTo(800,900); c.lineTo(790,862); c.fill();
+  c.fillStyle="#ff3d7f"; c.font='38px "Mochiy Pop One", sans-serif'; c.fillText(t.wan,725,850);
+  c.textAlign="left"; c.fillStyle="#3a1a12"; c.font='54px "Mochiy Pop One", sans-serif'; c.fillText(t.met,90,1150);
+  c.fillStyle="#ff3d7f"; c.font='900 46px "Zen Maru Gothic", sans-serif'; c.fillText(today(),90,1222);
+  c.fillStyle="#3a1a12"; c.font='900 34px "Zen Maru Gothic", sans-serif'; c.fillText("@"+IG.dog+"  ・  @"+IG.dad,90,1292);
+  drawPaw(c,960,1200,2,"rgba(255,61,127,.35)"); drawPaw(c,1010,1285,1.4,"rgba(255,61,127,.25)");
+  return new Promise(r=>C.toBlob(r,"image/png"));
+}
+$("photoBtn").addEventListener("click",()=>{ sfx.tap(); $("photoIn").click(); });
+$("photoIn").addEventListener("change", async e=>{
+  const f=e.target.files&&e.target.files[0]; if(!f) return; const b=$("photoBtn"), t=T[lang]; b.disabled=true; b.textContent=t.making;
+  const u=URL.createObjectURL(f), im=new Image();
+  im.onload=async ()=>{ try{ const blob=await makeFrame(im); showOv(blob,t.frameTip,"tequila-photo.png"); sfx.sparkle(); }finally{ URL.revokeObjectURL(u); b.disabled=false; b.textContent=t.photoBtn; e.target.value=""; } };
+  im.onerror=()=>{ b.disabled=false; b.textContent=t.photoBtn; };
+  im.src=u;
+});
 $("ovClose").addEventListener("click",()=>{ $("ov").classList.remove("on"); sfx.tap(); });
 $("shareBtn").addEventListener("click", async ()=>{
   const b=$("shareBtn"), t=T[lang]; sfx.tap(); b.disabled=true; b.textContent=t.making;
@@ -488,24 +558,36 @@ $("lang").addEventListener("click", ()=>{ sfx.tap(); lang = lang==="ja"?"en":"ja
 const W=$("walker"), WS=$("wsay"); let wx=-140, wbusy=false;
 function wSay(txt,ms){ WS.textContent=txt; WS.classList.add("on"); clearTimeout(wSay.t); wSay.t=setTimeout(()=>WS.classList.remove("on"),ms); }
 async function walkTo(x,speed=80){ const d=Math.abs(x-wx); W.classList.add("walking"); const pt=setInterval(()=>sfx.patter(),150); setTimeout(()=>clearInterval(pt),d/speed*1000); W.style.transition=`transform ${d/speed}s linear`; W.style.transform=`translateX(${x}px)`; await sleep(d/speed*1000); W.classList.remove("walking"); wx=x; }
-async function stroll(){
-  if(wbusy || document.hidden) return; wbusy=true;
-  const vw=Math.min(innerWidth,1400), t=()=>T[lang];
-  wx=-140; W.style.transition="none"; W.style.transform=`translateX(${wx}px)`; void W.offsetWidth;
-  await walkTo(vw*.15);
-  wSay(t().woof,900); sfx.bark(); W.classList.add("hopw"); await sleep(900); W.classList.remove("hopw");
-  await walkTo(vw*.5-48);
-  wSay(t().sniff,1300); sfx.sniff(); await sleep(1400);
-  W.classList.add("pee"); wSay(t().pee,1600); sfx.pee();
+const PK=$("peek"); { const c=$("dog").cloneNode(true); c.removeAttribute("id"); c.removeAttribute("class"); c.querySelectorAll("[id]").forEach(n=>{ if(!["plaid","g1"].includes(n.id)) n.removeAttribute("id"); }); PK.appendChild(c); }
+const rand=(a,b)=>a+Math.random()*(b-a), pick=a=>a[Math.floor(Math.random()*a.length)], DW=96;
+async function bark(){ const w=pick(T[lang].woof); wSay(w,1200); sfx.bark(w.length>4?2:1); W.classList.remove("hopw"); void W.offsetWidth; W.classList.add("hopw"); await sleep(1300); W.classList.remove("hopw"); }
+async function pee(){ wSay(T[lang].sniff,1000); sfx.sniff(); await sleep(1100); W.classList.add("pee"); wSay(T[lang].pee,1500); sfx.pee();
   const pd=document.createElement("div"); pd.className="puddle"; pd.style.left=(wx+6)+"px"; document.body.appendChild(pd); setTimeout(()=>pd.remove(),6200);
-  await sleep(1700); W.classList.remove("pee");
-  wSay(t().oops,1400); await sleep(1300);
-  wSay(t().woof,700); sfx.bark(); await sleep(500);
-  await walkTo(innerWidth+40,140);
-  wbusy=false;
+  await sleep(1600); W.classList.remove("pee"); wSay(T[lang].oops,1300); await sleep(1400); }
+async function peekIn(){
+  const Wd=innerWidth, H=innerHeight, S=120, K=Math.round(S*.42), edge=pick(["left","right","top"]); let L,Tp,r,hid,vis;
+  if(edge==="left"){ L=0; Tp=rand(H*.25,H*.6); r=90; hid=[-S,0]; vis=[-S+K,0]; }
+  else if(edge==="right"){ L=Wd-S; Tp=rand(H*.25,H*.6); r=-90; hid=[S,0]; vis=[S-K,0]; }
+  else { L=rand(Wd*.1,Wd*.9-S); Tp=0; r=180; hid=[0,-S*1.2]; vis=[0,-S*1.2+K]; }
+  const tf=q=>`translate(${L+q[0]}px,${Tp+q[1]}px) rotate(${r}deg)`;
+  PK.style.transition="none"; PK.style.transform=tf(hid); void PK.offsetWidth;
+  PK.style.transition="transform .7s cubic-bezier(.3,1.4,.5,1)"; PK.style.transform=tf(vis);
+  await sleep(1000); if(Math.random()<.6) sfx.bark(1); await sleep(1400);
+  PK.style.transition="transform .5s ease-in"; PK.style.transform=tf(hid); await sleep(600); }
+async function life(){
+  await sleep(2500); wx=-140; W.style.transition="none"; W.style.transform=`translateX(${wx}px)`; void W.offsetWidth;
+  await walkTo(rand(20,Math.max(30,innerWidth-DW-10)));
+  for(;;){
+    if(document.hidden){ await sleep(1000); continue; }
+    const r=Math.random();
+    if(r<.25) await bark();
+    else if(r<.4) await pee();
+    else if(r<.58){ await walkTo(innerWidth+40,140); await sleep(rand(500,1500)); await peekIn(); await sleep(rand(800,2000)); wx=-140; W.style.transition="none"; W.style.transform=`translateX(${wx}px)`; void W.offsetWidth; await walkTo(rand(20,Math.max(30,innerWidth-DW-10))); }
+    else { const tx=rand(0,Math.max(10,innerWidth-DW)); W.querySelector("svg").style.transform=tx<wx?"scaleX(-1)":""; await walkTo(tx); W.querySelector("svg").style.transform=""; }
+    await sleep(rand(1500,3500));
+  }
 }
-W.addEventListener("click", ()=>{ unlock(); sfx.bark(); wSay(T[lang].woof,800); W.classList.remove("hopw"); void W.offsetWidth; W.classList.add("hopw"); });
-setTimeout(stroll,3500); setInterval(stroll,24000);
+life();
 
 paintText(); paintMus();
 }
