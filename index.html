@@ -3,7 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tequila Janken</title>
+<title>テキーラとじゃんけん</title>
+<meta name="description" content="豆柴CEOテキーラと3本勝負！">
+<meta property="og:title" content="テキーラとじゃんけん">
+<meta property="og:description" content="豆柴CEOテキーラと3本勝負！勝てる？">
+<meta property="og:image" content="https://teekim.github.io/tequila/og.png">
+<meta property="og:url" content="https://teekim.github.io/tequila/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffbe8a">
+<link rel="icon" type="image/png" sizes="64x64" href="icon-64.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -43,19 +54,59 @@ h1{font:400 clamp(30px,9vw,44px)/1.05 "Mochiy Pop One",sans-serif;margin:14px 0 
 @keyframes callpop{0%{opacity:0;transform:scale(.4) rotate(-8deg)}60%{opacity:1;transform:scale(1.15) rotate(3deg)}100%{opacity:1;transform:scale(1)}}
 .squish{animation:squish .35s ease-out}
 @keyframes squish{30%{transform:scale(1.08,.9)}60%{transform:scale(.96,1.05)}}
-.cert{display:none;background:light-dark(#fffaf0,#33221a);border:2px dashed var(--pink);border-radius:18px;padding:14px 16px 16px;margin:0 0 6px;text-align:start;position:relative}
+
+.cert{display:none;margin:14px 0 4px;text-align:start}
 .cert.on{display:block}
-.certT{font:400 19px "Mochiy Pop One",sans-serif;margin:4px 60px 10px 0;text-align:start;color:var(--pink)}
-.cert ul{margin:0;padding:0;list-style:none;font-size:15px;font-weight:700}
-.cert li{padding:3px 0;border-bottom:1px dotted var(--line)}
-.stamp{position:absolute;right:10px;top:8px;width:54px;height:54px;transform:rotate(-14deg);opacity:.85}
+.certOpen{background:#fffdf6;color:#3a1a12;border:3px double #3a1a12;font:400 16px "Mochiy Pop One",sans-serif}
+.certOpen svg{width:22px;height:22px}
+.cert.open .certOpen{display:none}
+.doc{display:none;position:relative;background:#fffdf6;color:#3a1a12;border:5px double #3a1a12;border-radius:6px;padding:18px 16px 16px;box-shadow:0 6px 0 rgba(58,26,18,.18)}
+.cert.open .doc{display:block;animation:pop .35s ease-out}
+.docHead{text-align:center;border-bottom:2px solid #3a1a12;padding-bottom:8px;margin-bottom:10px}
+.docKind{margin:0;font-size:12px;font-weight:900;letter-spacing:.3em;opacity:.6}
+.docT{margin:2px 0 0;font:400 26px/1.2 "Mochiy Pop One",sans-serif;letter-spacing:.08em}
+.stamp{position:absolute;right:-6px;top:-30px;width:58px;height:58px;transform:rotate(-14deg);opacity:.9}
+.ri{width:24px;height:24px;flex:none}
+.parties{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;gap:6px;margin:4px 0 12px}
+.pty{display:grid;justify-items:center;gap:6px}
+.av{width:78px;height:78px;border-radius:50%;background:#ffe3ec;border:3px solid #3a1a12;display:grid;place-items:center;overflow:hidden;font:400 34px "Mochiy Pop One",sans-serif;color:#e8336b}
+.av svg{width:120%;height:auto;margin-top:18%}
+.av.her svg{width:60%;margin:0}
+.pty input{width:100%;max-width:130px;text-align:center;font:700 16px "Zen Maru Gothic",sans-serif;padding:8px;border:2px dashed #e8336b;border-radius:12px;background:#fff;color:#3a1a12;min-height:44px}
+.pty input:focus-visible{outline:3px solid var(--pink);outline-offset:1px}
+.ptyN{font:400 15px "Mochiy Pop One",sans-serif;min-height:44px;line-height:44px}
+.pact{align-self:center;margin-top:-30px}
+.pact svg{width:36px;height:36px;animation:beat 1s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.18)}}
+.row{display:flex;align-items:center;gap:8px;margin:6px 0}
+.rowL{font:400 15px "Mochiy Pop One",sans-serif}
+.badge{flex:none;width:26px;height:26px;border-radius:50%;background:#e8336b;color:#fff;display:grid;place-items:center;font:900 14px "Zen Maru Gothic",sans-serif}
+.docHead{position:relative}
+.b1{position:absolute;left:0;top:0;display:none}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 6px}
+.rule{display:flex;align-items:center;gap:6px;background:#fff2f6;border-radius:12px;padding:8px;font-size:13px}
+.rule svg{width:30px;height:30px;flex:none}
+.sigRow{margin-top:12px}.sigRow .sigClr{margin-left:auto}
+
+
+
+
+
+.stepL{font:400 15px "Mochiy Pop One",sans-serif;display:block;margin:0 0 6px}
+.fill .dq,.fill .sigHead{margin-top:12px}
+.docFoot{margin:12px 0 0;font-size:13px;font-weight:900;text-align:end}
+
+
+
+
 .verdict.cheat{color:var(--pink)}
-.nm{display:block;margin:0 0 10px;font-weight:900;font-size:14px}
-.nm input{display:block;width:100%;margin-top:4px;font:700 16px "Zen Maru Gothic",sans-serif;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:44px}
+.nm{display:block;margin:0;font-weight:900;font-size:14px}
+.nm input{display:block;width:100%;font:700 16px "Zen Maru Gothic",sans-serif;padding:10px 12px;border:2px solid #ffd3e0;border-radius:12px;background:#fff;color:#3a1a12;min-height:44px}
 .nm input:focus-visible{outline:3px solid var(--pink);outline-offset:1px}
-.sigHead{display:flex;justify-content:space-between;align-items:center;margin:14px 0 6px;font:400 15px "Mochiy Pop One",sans-serif}
+.sigHead{display:flex;justify-content:space-between;align-items:center;margin:12px 0 0}
+.sigHead .stepL{margin:0}
 .sigClr{font:900 13px "Zen Maru Gothic",sans-serif;background:none;border:0;color:var(--pink);min-height:40px;cursor:pointer;text-decoration:underline}
-.sig{display:block;width:100%;height:110px;background:light-dark(#fff,#24170f);border:2px solid var(--line);border-radius:12px;touch-action:none;cursor:crosshair}
+.sig{display:block;width:100%;height:110px;background:#fff;border:2px solid var(--line);border-radius:12px;touch-action:none;cursor:crosshair}
 .share{background:light-dark(#ffe3ec,#4a1f2b);color:var(--pink);border:3px solid var(--pink)}
 .ov{position:fixed;inset:0;background:rgba(20,8,12,.82);z-index:50;display:none;place-items:center;padding:20px}
 .ov.on{display:grid}
@@ -91,7 +142,7 @@ h1{font:400 clamp(30px,9vw,44px)/1.05 "Mochiy Pop One",sans-serif;margin:14px 0 
 @keyframes fl{50%{transform:translateY(-10px) rotate(8deg)}}
 .dq{font:400 15px "Mochiy Pop One",sans-serif;margin:14px 0 8px}
 .dopts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.dopt{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;min-height:66px;font:900 13px "Zen Maru Gothic",sans-serif;display:grid;justify-items:center;align-content:center;gap:3px;padding:8px 2px;cursor:pointer;transition:transform .12s}
+.dopt{border:2px solid #ffd3e0;background:#fff;color:#3a1a12;border-radius:14px;min-height:66px;font:900 13px "Zen Maru Gothic",sans-serif;display:grid;justify-items:center;align-content:center;gap:3px;padding:8px 2px;cursor:pointer;transition:transform .12s}
 .dopt svg{width:26px;height:26px}
 .dopt:active{transform:scale(.95)}
 .dopt:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
@@ -218,11 +269,6 @@ footer{text-align:center;font-size:13px;opacity:.6;padding:8px 20px 22px}
       <div class="vsrow" id="vsrow"></div>
       <p class="verdict" id="verdict"></p>
       <p class="msg" id="msg"></p>
-      <div class="cert" id="cert"><p class="certT" id="certT"></p><label class="nm"><span id="nmL"></span><input id="nm" type="text" maxlength="20" autocomplete="given-name"></label>
-        <ul id="certL"></ul><p class="dq" id="dq"></p><div class="dopts" id="dopts"></div><p class="dhint" id="dhint" aria-live="polite"></p>
-        <div class="sigHead"><span id="sigL"></span><button class="sigClr" id="sigClr" type="button"></button></div>
-        <canvas class="sig" id="sig" aria-label="signature"></canvas>
-        <svg class="stamp" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="none" stroke="#e8243f" stroke-width="3"/><g fill="#e8243f"><ellipse cx="30" cy="36" rx="11" ry="9"/><circle cx="18" cy="23" r="5"/><circle cx="30" cy="17" r="5"/><circle cx="42" cy="23" r="5"/></g></svg></div>
       <button class="btn treatBtn" id="treatBtn" type="button"></button>
       <div class="treats" id="treatCount"></div>
       <a class="btn ig" id="igBtn" href="#" target="_blank" rel="noopener">
@@ -230,6 +276,27 @@ footer{text-align:center;font-size:13px;opacity:.6;padding:8px 20px 22px}
         <span id="igLabel"></span>
       </a>
       <div class="handle" id="handle"></div>
+      <div class="cert" id="cert">
+        <button class="btn certOpen" id="certOpen" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/><path d="M4 21h3"/></svg><span id="certOpenL"></span></button>
+        <div class="doc" id="doc">
+          <div class="docHead"><p class="docKind" id="docKind"></p><p class="docT" id="certT"></p>
+            <svg class="stamp" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="none" stroke="#e8243f" stroke-width="3"/><g fill="#e8243f"><ellipse cx="30" cy="36" rx="11" ry="9"/><circle cx="18" cy="23" r="5"/><circle cx="30" cy="17" r="5"/><circle cx="42" cy="23" r="5"/></g></svg></div>
+          <div class="parties">
+            <div class="pty"><div class="av her" id="avHer"></div><input id="nm" type="text" maxlength="12" autocomplete="given-name" aria-label="name"></div>
+            <div class="pact" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 34C8 26 4 19 6 13c2-6 10-7 14-1 4-6 12-5 14 1 2 6-2 13-14 21z" fill="#ff5c8a"/></svg></div>
+            <div class="pty"><div class="av" id="avDog"></div><span class="ptyN" id="dogN"></span></div>
+          </div>
+          <div class="row"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z" fill="#e8336b"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></svg><span class="rowL" id="dq"></span></div>
+          <div class="dopts" id="dopts"></div><p class="dhint" id="dhint" aria-live="polite"></p>
+          <div class="rules">
+            <span class="rule"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="#e9b26a" stroke="#8a5a2b" stroke-width="2"/><circle cx="11" cy="13" r="2" fill="#8a5a2b"/><circle cx="19" cy="11" r="1.8" fill="#8a5a2b"/><circle cx="20" cy="19" r="2.2" fill="#8a5a2b"/><circle cx="12" cy="21" r="1.6" fill="#8a5a2b"/></svg><b id="rule1"></b></span>
+            <span class="rule"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 20c0-5 4-9 10-9s10 4 10 9v3H6z" fill="#e9822f"/><path d="M9 11l3-6 4 5M23 11l-3-6-4 5" fill="#d86f22"/><path d="M8 4c3 3 6 2 9 0" stroke="#ff5c8a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M4 26h24" stroke="#3a1a12" stroke-width="2" stroke-linecap="round"/></svg><b id="rule2"></b></span>
+          </div>
+          <div class="row sigRow"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z" fill="#e8336b"/><path d="M14 6l4 4" stroke="#fff" stroke-width="1.6"/><path d="M3 22h18" stroke="#3a1a12" stroke-width="1.6" stroke-linecap="round"/></svg><span class="rowL" id="sigL"></span><button class="sigClr" id="sigClr" type="button"></button></div>
+          <canvas class="sig" id="sig" aria-label="signature"></canvas>
+          <p class="docFoot" id="docFoot"></p>
+        </div>
+      </div>
       <a class="dogLink" id="dogLink" href="https://www.instagram.com/uvxteki/" target="_blank" rel="noopener"></a>
       <button class="btn share" id="shareBtn" type="button"></button>
       <button class="btn ghost" id="again" type="button"></button>
@@ -294,9 +361,10 @@ const T = {
     sayStart:"勝負だワン！", sayNext:"次いくワン", call:["じゃん","けん","ぽん！"], boop:"ぷにっ♡", you:"あなた", dog:"テキーラ",
     win:"勝ち！", lose:"負け…", draw:"あいこ", champ:"テキーラの優勝！", champCheat:"肉球で優勝！",
     sayWin:["ありえないワン…","本気出すワン"], sayLose:["ここからだワン","CEOなめるなワン"], sayChamp:"ちょろいワン", sayCheat:"肉球は最強ワン", sayDraw:"マネしないで",
-    winMsg:["",""], loseMsg:"", drawMsg:"", champMsg:"罰ゲーム：テキーラとおでかけ", cheatMsg:"肉球はぜんぶに勝つ。",
-    certT:"お散歩契約書", certL:["甲：あなた","乙：テキーラ（パパ付き）","行き先：？","キャンセル料：なでなで"], term:"行き先：",
-    dq:"どこ行く？", dates:[["カフェ","カフェ"],["ごはん","ごはん"],["ピクニック","ピクニック"]],
+    winMsg:["",""], loseMsg:"", drawMsg:"", champMsg:"罰ゲーム：テキーラとおでかけ", cheatMsg:"",
+    certT:"お散歩契約書", docKind:"契 約 書", rule1:"おやつ代はパパ", rule2:"解約はなでなで", certOpen:"お散歩契約書を書く", term:"行き先：", where0:"（下で選んでね）", docFoot:d=>"締結日 "+d,
+    arts:(n,w)=>[["第1条（当事者）","甲："+n+"　乙：テキーラ"],["第2条（内容）","甲は乙と1回おでかけする。行き先：",w],["第3条（費用）","おやつ代は乙のパパが払う。"],["第4条（解約）","解約したい時は乙をなでること。"]],
+    dq:"行き先", dates:[["カフェ","カフェ"],["ごはん","ごはん"],["ピクニック","ピクニック"]],
     dmTpl:l=>"テキーラにじゃんけんで負けました。罰ゲームの"+l+"、いつにしますか？", copied:"DM文コピーしたよ", picked:l=>l+"に決定！",
     treat:"おやつをあげる", treatN:n=>"おやつ ×"+n, treatFull:"おなかいっぱい", treatSay:["許すワン","採用だワン","好きだワン","パパ、この人だワン","zzz…"],
     igLose:"パパにDM", igDog:"@uvxteki", next:"次へ", again:"もう一回",
@@ -310,9 +378,10 @@ const T = {
     sayStart:"Let's go!", sayNext:"Next!", call:["Rock…","Paper…","Shoot!"], boop:"boop♡", you:"You", dog:"Tequila",
     win:"You win!", lose:"You lose…", draw:"Tie", champ:"Tequila wins!", champCheat:"Paw wins it all!",
     sayWin:["Impossible…","Getting serious"], sayLose:["Here we go","Respect the CEO"], sayChamp:"Too easy", sayCheat:"Paw beats all", sayDraw:"Copycat",
-    winMsg:["",""], loseMsg:"", drawMsg:"", champMsg:"Penalty: an outing with Tequila", cheatMsg:"Paw beats everything.",
-    certT:"Walk Contract", certL:["A: You","B: Tequila (+ dad)","Where: ?","Cancel fee: pets"], term:"Where: ",
-    dq:"Where to?", dates:[["Café","café"],["Food","food"],["Picnic","picnic"]],
+    winMsg:["",""], loseMsg:"", drawMsg:"", champMsg:"Penalty: an outing with Tequila", cheatMsg:"",
+    certT:"Walk Contract", docKind:"C O N T R A C T", rule1:"Dad pays snacks", rule2:"Cancel = pet him", certOpen:"Fill in the walk contract", term:"Where: ", where0:"(choose below)", docFoot:d=>"Signed "+d,
+    arts:(n,w)=>[["Art. 1","A: "+n+" · B: Tequila"],["Art. 2","A goes on one outing with B. Where: ",w],["Art. 3","B's dad pays for snacks."],["Art. 4","To cancel, A must pet B."]],
+    dq:"Where", dates:[["Café","café"],["Food","food"],["Picnic","picnic"]],
     dmTpl:l=>"I lost to Tequila at janken. When's our "+l.toLowerCase()+" outing?", copied:"DM text copied", picked:l=>l+" it is!",
     treat:"Give a treat", treatN:n=>"Treats ×"+n, treatFull:"Full!", treatSay:["Forgiven","Hired","Love you","Dad, it's her","zzz…"],
     igLose:"DM his dad", igDog:"@uvxteki", next:"Next", again:"Again",
@@ -335,7 +404,7 @@ function newMatch(){
   let seq = (yw===2 && Math.random()<.5) ? ["win","lose","win","lose"] : [...Array(yw).fill("win"),"lose","lose"];
   seq.push(Math.random()<.45 ? "cheat" : "lose");
   if(Math.random()<.4) seq.splice(Math.floor(Math.random()*(seq.length-1)),0,"draw");
-  M = {you:0, dog:0, seq, step:0}; dateChoice = null; signed = false; if(window.clearSig) clearSig();
+  M = {you:0, dog:0, seq, step:0}; dateChoice = null; signed = false; { const ce=document.getElementById("cert"); if(ce) ce.classList.remove("open"); } if(window.clearSig) clearSig();
 }
 newMatch();
 const isFinal = () => M.dog>=3;
@@ -409,6 +478,20 @@ function paintText(){
   $("lang").textContent=t.lang; renderHands(); renderPips(); sayNow();
   if(last) showResult(last,false);
 }
+const HEART='<svg viewBox="0 0 40 40"><path d="M20 34C8 26 4 19 6 13c2-6 10-7 14-1 4-6 12-5 14 1 2 6-2 13-14 21z" fill="#ff8fb0"/></svg>';
+function renderDoc(){
+  const t=T[lang];
+  $("certOpenL").textContent=t.certOpen; $("docKind").textContent=t.docKind; $("certT").textContent=t.certT;
+  const av=$("avHer"); if(herName){ av.textContent=[...herName][0]; } else av.innerHTML=HEART;
+  if(!$("avDog").firstChild){ const c=$("dog").cloneNode(true); c.removeAttribute("id"); c.removeAttribute("class"); c.setAttribute("viewBox","50 10 200 200"); c.querySelectorAll("[id]").forEach(n=>{ const id=n.id; if(["eyes","eyesSad"].includes(id)) n.style.display="none"; if(["eyesHappy","tongue"].includes(id)) n.style.display=""; if(!["plaid","g1"].includes(id)) n.removeAttribute("id"); }); $("avDog").appendChild(c); }
+  $("dogN").textContent=t.dog; $("nm").placeholder=t.nmPh; $("dq").textContent=t.dq; $("sigL").textContent=t.sigL; $("sigClr").textContent=t.sigClr;
+  $("rule1").textContent=t.rule1; $("rule2").textContent=t.rule2;
+  $("dopts").innerHTML=t.dates.map((d,i)=>`<button class="dopt${i===dateChoice?" sel":""}" type="button" data-i="${i}" aria-pressed="${i===dateChoice}">${DICON[i]}<span>${d[0]}</span></button>`).join("");
+  if(dateChoice===null) $("dhint").textContent="";
+  $("docFoot").textContent=t.docFoot(today());
+  requestAnimationFrame(sizeSig);
+}
+function openDoc(){ $("cert").classList.add("open"); renderDoc(); sfx.tap(); setTimeout(()=>$("cert").scrollIntoView({behavior:"smooth",block:"start"}),60); }
 function showResult(r,fresh){
   const t=T[lang], fin=isFinal();
   if(lastMe){ const sl=(m,c,n)=>`<span class="sd"><span class="sl ${c}">${ICON[m]}</span>${n}</span>`; const yw=r==="win", dw=r==="lose"||r==="cheat"; $("vsrow").innerHTML=sl(lastMe,yw?"w":dw?"l":"",t.you)+"<b>VS</b>"+sl(lastDog,dw?"w":yw?"l":"",t.dog); }
@@ -416,16 +499,8 @@ function showResult(r,fresh){
   $("verdict").className = "verdict "+(r==="cheat"?"cheat":r);
   $("msg").textContent = r==="win" ? t.winMsg[Math.max(0,Math.min(M.you,2)-1)] : r==="draw" ? t.drawMsg : fin ? (r==="cheat"?t.cheatMsg+" "+t.champMsg:t.champMsg) : t.loseMsg;
   $("cert").classList.toggle("on",fin);
-  if(fin){
-    $("certT").textContent=t.certT;
-    const lines=t.certL.slice(); lines[0]=t.pa+(herName||t.youDef); if(dateChoice!==null) lines[2]=t.term+t.dates[dateChoice][0];
-    $("certL").replaceChildren(...lines.map(x=>{ const li=document.createElement("li"); li.textContent=x; return li; }));
-    $("nmL").textContent=t.nmL; $("nm").placeholder=t.nmPh; $("sigL").textContent=t.sigL; $("sigClr").textContent=t.sigClr;
-    requestAnimationFrame(sizeSig);
-    $("dq").textContent=t.dq;
-    $("dopts").innerHTML=t.dates.map((d,i)=>`<button class="dopt${i===dateChoice?" sel":""}" type="button" data-i="${i}" aria-pressed="${i===dateChoice}">${DICON[i]}<span>${d[0]}</span></button>`).join("");
-    if(dateChoice===null) $("dhint").textContent="";
-  }
+  if(fin) renderDoc();
+
   const tb=$("treatBtn"); tb.style.display=r==="win"?"":"none"; $("treatCount").style.display=r==="win"&&treats?"":"none";
   tb.textContent=treats>=5?t.treatFull:t.treat; tb.disabled=treats>=5; $("treatCount").textContent=t.treatN(treats);
   for(const id of ["igBtn","handle","dogLink","shareBtn"]) $(id).style.display=fin?"":"none";
@@ -487,7 +562,8 @@ $("dopts").addEventListener("click", e=>{
   try{ navigator.clipboard.writeText(msg).then(()=>{ $("dhint").textContent=t.picked(l)+" "+t.copied; }).catch(()=>{}); }catch(err){}
   const s=document.querySelector(".stamp"); s.style.transform="rotate(-14deg) scale(1.5)"; setTimeout(()=>s.style.transform="",250);
 });
-$("nm").addEventListener("input", e=>{ herName=e.target.value.trim(); const li=$("certL").firstElementChild; if(li) li.textContent=T[lang].pa+(herName||T[lang].youDef); });
+$("nm").addEventListener("input", e=>{ herName=e.target.value.trim(); const av=$("avHer"); if(herName) av.textContent=[...herName][0]; else av.innerHTML=HEART; });
+$("certOpen").addEventListener("click", openDoc);
 
 /* signature pad */
 const SG=$("sig"), sx=SG.getContext("2d"); let drawing=false, sigW=0;
@@ -582,7 +658,7 @@ function showAsk(){
   $("askYes").href="https://ig.me/m/"+encodeURIComponent(IG.dad);
   $("ask").classList.add("on"); sfx.sparkle(); }
 $("askYes").addEventListener("click",()=>{ sfx.tap(); try{ navigator.clipboard.writeText(T[lang].dmTpl(dateChoice!==null?T[lang].dates[dateChoice][0]:(lang==="ja"?"おでかけ":"outing"))).catch(()=>{}); }catch(e){} setTimeout(()=>$("ask").classList.remove("on"),400); });
-$("askNo").addEventListener("click",()=>{ sfx.tap(); $("ask").classList.remove("on"); });
+$("askNo").addEventListener("click",()=>{ $("ask").classList.remove("on"); openDoc(); });
 const PK=$("peek"); { const c=$("dog").cloneNode(true); c.removeAttribute("id"); c.removeAttribute("class"); c.querySelectorAll("[id]").forEach(n=>{ if(!["plaid","g1"].includes(n.id)) n.removeAttribute("id"); }); PK.appendChild(c); }
 const rand=(a,b)=>a+Math.random()*(b-a), pick=a=>a[Math.floor(Math.random()*a.length)], DW=96;
 async function bark(){ const w=pick(T[lang].woof); wSay(w,1200); sfx.bark(w.length>4?2:1); W.classList.remove("hopw"); void W.offsetWidth; W.classList.add("hopw"); await sleep(1300); W.classList.remove("hopw"); }
