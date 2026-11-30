@@ -50,6 +50,17 @@ h1{font:400 clamp(30px,9vw,44px)/1.05 "Mochiy Pop One",sans-serif;margin:14px 0 
 .cert li{padding:3px 0;border-bottom:1px dotted var(--line)}
 .stamp{position:absolute;right:10px;top:8px;width:54px;height:54px;transform:rotate(-14deg);opacity:.85}
 .verdict.cheat{color:var(--pink)}
+.nm{display:block;margin:0 0 10px;font-weight:900;font-size:14px}
+.nm input{display:block;width:100%;margin-top:4px;font:700 16px "Zen Maru Gothic",sans-serif;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:44px}
+.nm input:focus-visible{outline:3px solid var(--pink);outline-offset:1px}
+.sigHead{display:flex;justify-content:space-between;align-items:center;margin:14px 0 6px;font:400 15px "Mochiy Pop One",sans-serif}
+.sigClr{font:900 13px "Zen Maru Gothic",sans-serif;background:none;border:0;color:var(--pink);min-height:40px;cursor:pointer;text-decoration:underline}
+.sig{display:block;width:100%;height:110px;background:light-dark(#fff,#24170f);border:2px solid var(--line);border-radius:12px;touch-action:none;cursor:crosshair}
+.share{background:var(--card);color:var(--pink);border:3px solid var(--pink)}
+.ov{position:fixed;inset:0;background:rgba(20,8,12,.82);z-index:50;display:none;place-items:center;padding:20px}
+.ov.on{display:grid}
+.ovIn{max-width:360px;width:100%;text-align:center;color:#fff;font-weight:900}
+.ovIn img{width:100%;max-height:68vh;object-fit:contain;border-radius:18px;-webkit-touch-callout:default}
 .dq{font:400 15px "Mochiy Pop One",sans-serif;margin:14px 0 8px}
 .dopts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .dopt{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;min-height:66px;font:900 13px "Zen Maru Gothic",sans-serif;display:grid;justify-items:center;align-content:center;gap:3px;padding:8px 2px;cursor:pointer;transition:transform .12s}
@@ -116,6 +127,7 @@ h1{font:400 clamp(30px,9vw,44px)/1.05 "Mochiy Pop One",sans-serif;margin:14px 0 
 .ig{background:linear-gradient(90deg,#ff3d7f,#ff7a3d);color:#fff;box-shadow:0 5px 0 #c4245c}
 .ig svg{width:22px;height:22px}
 .ghost{background:transparent;color:var(--ink);border:3px solid var(--line)}
+.handle a{color:inherit;display:inline-block;min-height:40px;line-height:40px}
 .handle{font-weight:800;font-size:15px;opacity:.75;margin-top:8px}
 .score{display:flex;justify-content:center;gap:18px;margin:18px 0 0;font-weight:800;font-size:14px;opacity:.75}
 footer{text-align:center;font-size:13px;opacity:.6;padding:8px 20px 22px}
@@ -177,7 +189,10 @@ footer{text-align:center;font-size:13px;opacity:.6;padding:8px 20px 22px}
     <div class="result" id="result" aria-live="polite">
       <p class="verdict" id="verdict"></p>
       <p class="msg" id="msg"></p>
-      <div class="cert" id="cert"><p class="certT" id="certT"></p><ul id="certL"></ul><p class="dq" id="dq"></p><div class="dopts" id="dopts"></div><p class="dhint" id="dhint" aria-live="polite"></p>
+      <div class="cert" id="cert"><p class="certT" id="certT"></p><label class="nm"><span id="nmL"></span><input id="nm" type="text" maxlength="20" autocomplete="given-name"></label>
+        <ul id="certL"></ul><p class="dq" id="dq"></p><div class="dopts" id="dopts"></div><p class="dhint" id="dhint" aria-live="polite"></p>
+        <div class="sigHead"><span id="sigL"></span><button class="sigClr" id="sigClr" type="button"></button></div>
+        <canvas class="sig" id="sig" aria-label="signature"></canvas>
         <svg class="stamp" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="none" stroke="#e8243f" stroke-width="3"/><g fill="#e8243f"><ellipse cx="30" cy="36" rx="11" ry="9"/><circle cx="18" cy="23" r="5"/><circle cx="30" cy="17" r="5"/><circle cx="42" cy="23" r="5"/></g></svg></div>
       <button class="btn treatBtn" id="treatBtn" type="button"></button>
       <div class="treats" id="treatCount"></div>
@@ -187,12 +202,14 @@ footer{text-align:center;font-size:13px;opacity:.6;padding:8px 20px 22px}
       </a>
       <div class="handle" id="handle"></div>
       <a class="dogLink" id="dogLink" href="https://www.instagram.com/uvxteki/" target="_blank" rel="noopener"></a>
+      <button class="btn share" id="shareBtn" type="button"></button>
       <button class="btn ghost" id="again" type="button"></button>
     </div>
   </section>
   <footer id="foot"></footer>
 </div>
 
+<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="ovIn"><img id="ovImg" alt=""><p id="ovTxt"></p><button class="btn ig" id="ovClose" type="button"></button></div></div>
 <div class="walker" id="walker" aria-hidden="true"><div class="wsay" id="wsay"></div>
 <svg viewBox="0 0 120 90"><g class="wb">
 <path d="M30 44c-14-4-18-20-8-26 8-4 16 2 12 9-2 4-8 3-7-1" fill="none" stroke="#d86f22" stroke-width="9" stroke-linecap="round"/>
@@ -241,6 +258,7 @@ const T = {
     champMsg:"判決：パパと1回デートの刑。たぶんシンセの話を延々される。監視役としてぼくも同行するワン。日程はパパにDMで。",
     cheatMsg:"最後は肉球。肉球はグーにもチョキにもパーにも勝つ。テキーラ家のルールです。異議は認めません。",
     certT:"デート契約書", certL:["甲：あなた","乙：テキーラのパパ","内容：デート1回（おやつ代はパパ持ち）","立会人：豆柴CEO テキーラ","キャンセル料：テキーラをなでる"],
+    orProfile:"開かない時はプロフィールから →", pa:"甲：", youDef:"あなた", sigWord:"署名：", nmL:"お名前（ニックネームでOK）", sigL:"ここにサインしてね", sigClr:"書き直す", share:"ストーリーでシェアする", making:"作成中…", saveTip:"長押しで保存して、ストーリーに載せてね", close:"閉じる", cardT:[DOG_NAME.ja+"に","じゃんけんで負けました"], cardScore:(y,d)=>"あなた "+y+" - "+d+" "+DOG_NAME.ja, cardDate:"デート：", cardNoDate:"デート：未定（パパにDMで決定）",
     term:"内容：", dq:"デートの種類を選んでね", dates:[["カフェ","カフェデート（ケーキはパパ持ち）"],["レストラン","ディナーデート（お会計はパパ持ち）"],["ピクニック","公園ピクニック（テキーラも参加）"]],
     dmTpl:l=>DOG_NAME.ja+"にじゃんけんで負けました。罰ゲームは「"+l+"」デートでお願いします。", copied:"DMの文章をコピーしたよ。パパのDMに貼ってね。", picked:l=>"「"+l+"」で契約成立！",
     treat:"おやつをあげる", treatN:n=>"支払われた賄賂："+n+"個", treatFull:"食べすぎて寝た",
@@ -259,6 +277,7 @@ const T = {
     champMsg:"Verdict: one (1) date with "+DOG_NAME.en+"'s dad. He will talk about synths. I'm coming as chaperone. DM him to pick the day.",
     cheatMsg:"The final move was a paw. Paw beats rock, paper and scissors. Tequila house rules. No appeals.",
     certT:"Official Date Contract", certL:["Party A: You","Party B: Tequila's dad","Terms: one (1) date, dad pays for snacks","Witness: Tequila, CEO","Cancellation fee: pet Tequila"],
+    orProfile:"Doesn't open? Go to his profile →", pa:"Party A: ", youDef:"You", sigWord:"Signed: ", nmL:"Your name (nickname is fine)", sigL:"Sign here", sigClr:"Clear", share:"Share to your story", making:"Making…", saveTip:"Long-press to save, then post it to your story", close:"Close", cardT:["I lost to "+DOG_NAME.en,"at rock paper scissors"], cardScore:(y,d)=>"You "+y+" - "+d+" "+DOG_NAME.en, cardDate:"Date: ", cardNoDate:"Date: TBD (DM his dad)",
     term:"Terms: ", dq:"Choose your date", dates:[["Café","café date (dad pays for cake)"],["Restaurant","dinner date (dad pays the bill)"],["Picnic","picnic in the park (Tequila joins)"]],
     dmTpl:l=>"I lost to "+DOG_NAME.en+" at janken. My penalty: a "+l.toLowerCase()+" date, please.", copied:"Message copied. Paste it in your DM to his dad.", picked:l=>"Contract signed: "+l+"!",
     treat:"Give him a treat", treatN:n=>"Bribes paid: "+n, treatFull:"Food coma. He's asleep.",
@@ -270,7 +289,7 @@ const T = {
 const $ = id => document.getElementById(id);
 const sleep = ms => new Promise(r=>setTimeout(r,ms));
 let lang = (navigator.language||"ja").toLowerCase().startsWith("ja") ? "ja" : "en";
-let busy = false, last = null, treats = 0, M, dateChoice = null;
+let busy = false, last = null, treats = 0, M, dateChoice = null, herName = "", signed = false;
 const DICON=['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h12v6a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5z"/><path d="M17 11h2a2 2 0 0 1 0 4h-2"/><path d="M9 3c-1 2 1 3 0 5M13 3c-1 2 1 3 0 5"/></svg>','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v5a2 2 0 0 0 4 0V3M7 10v11M7 3v5"/><path d="M17 3c-2.5 2-2.5 7 0 9v9"/></svg>','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18l-2 10H5z"/><path d="M7 10a5 5 0 0 1 10 0"/><path d="M8 14v3M12 14v3M16 14v3"/></svg>'];
 
 /* ---- rigged match: she takes 1 or 2 rounds, Tequila always takes 3 ---- */
@@ -279,7 +298,7 @@ function newMatch(){
   let seq = (yw===2 && Math.random()<.5) ? ["win","lose","win","lose"] : [...Array(yw).fill("win"),"lose","lose"];
   seq.push(Math.random()<.45 ? "cheat" : "lose");
   if(Math.random()<.4) seq.splice(Math.floor(Math.random()*(seq.length-1)),0,"draw");
-  M = {you:0, dog:0, seq, step:0}; dateChoice = null;
+  M = {you:0, dog:0, seq, step:0}; dateChoice = null; signed = false; if(window.clearSig) clearSig();
 }
 newMatch();
 const isFinal = () => M.dog>=3;
@@ -344,16 +363,19 @@ function showResult(r,fresh){
   $("cert").classList.toggle("on",fin);
   if(fin){
     $("certT").textContent=t.certT;
-    const lines=t.certL.slice(); if(dateChoice!==null) lines[2]=t.term+t.dates[dateChoice][1];
-    $("certL").innerHTML=lines.map(x=>"<li>"+x+"</li>").join("");
+    const lines=t.certL.slice(); lines[0]=t.pa+(herName||t.youDef); if(dateChoice!==null) lines[2]=t.term+t.dates[dateChoice][1];
+    $("certL").replaceChildren(...lines.map(x=>{ const li=document.createElement("li"); li.textContent=x; return li; }));
+    $("nmL").textContent=t.nmL; $("sigL").textContent=t.sigL; $("sigClr").textContent=t.sigClr;
+    requestAnimationFrame(sizeSig);
     $("dq").textContent=t.dq;
     $("dopts").innerHTML=t.dates.map((d,i)=>`<button class="dopt${i===dateChoice?" sel":""}" type="button" data-i="${i}" aria-pressed="${i===dateChoice}">${DICON[i]}<span>${d[0]}</span></button>`).join("");
     if(dateChoice===null) $("dhint").textContent="";
   }
   const tb=$("treatBtn"); tb.style.display=r==="win"?"":"none"; $("treatCount").style.display=r==="win"&&treats?"":"none";
   tb.textContent=treats>=5?t.treatFull:t.treat; tb.disabled=treats>=5; $("treatCount").textContent=t.treatN(treats);
-  for(const id of ["igBtn","handle","dogLink"]) $(id).style.display=fin?"":"none";
-  $("igLabel").textContent=t.igLose+(fin&&dateChoice!==null?(lang==="ja"?"（"+t.dates[dateChoice][0]+"）":" ("+t.dates[dateChoice][0]+")"):""); $("handle").textContent="@"+IG.dad; $("igBtn").href="https://ig.me/m/"+encodeURIComponent(IG.dad);
+  for(const id of ["igBtn","handle","dogLink","shareBtn"]) $(id).style.display=fin?"":"none";
+  $("shareBtn").textContent=t.share;
+  $("igLabel").textContent=t.igLose+(fin&&dateChoice!==null?(lang==="ja"?"（"+t.dates[dateChoice][0]+"）":" ("+t.dates[dateChoice][0]+")"):""); { const a=document.createElement("a"); a.href="https://www.instagram.com/"+encodeURIComponent(IG.dad)+"/"; a.target="_blank"; a.rel="noopener"; a.textContent=t.orProfile+" @"+IG.dad; $("handle").replaceChildren(a); } $("igBtn").href="https://ig.me/m/"+encodeURIComponent(IG.dad);
   $("dogLink").textContent=t.igDog+" @"+IG.dog; $("dogLink").href="https://www.instagram.com/"+encodeURIComponent(IG.dog)+"/";
   $("again").textContent = fin ? t.again : t.next;
   $("result").classList.add("on");
@@ -410,6 +432,56 @@ $("dopts").addEventListener("click", e=>{
   try{ navigator.clipboard.writeText(msg).then(()=>{ $("dhint").textContent=t.picked(l)+" "+t.copied; }).catch(()=>{}); }catch(err){}
   const s=document.querySelector(".stamp"); s.style.transform="rotate(-14deg) scale(1.5)"; setTimeout(()=>s.style.transform="",250);
 });
+$("nm").addEventListener("input", e=>{ herName=e.target.value.trim(); const li=$("certL").firstElementChild; if(li) li.textContent=T[lang].pa+(herName||T[lang].youDef); });
+
+/* signature pad */
+const SG=$("sig"), sx=SG.getContext("2d"); let drawing=false, sigW=0;
+function sizeSig(){ const r=SG.getBoundingClientRect(); if(!r.width || Math.round(r.width)===sigW) return; const keep=signed?SG.toDataURL():null; sigW=Math.round(r.width); const dpr=window.devicePixelRatio||1; SG.width=r.width*dpr; SG.height=r.height*dpr; sx.setTransform(dpr,0,0,dpr,0,0); sx.lineCap="round"; sx.lineJoin="round"; sx.lineWidth=3; sx.strokeStyle="#e8336b"; if(keep){ const im=new Image(); im.onload=()=>sx.drawImage(im,0,0,r.width,r.height); im.src=keep; } }
+window.clearSig=()=>{ sx.save(); sx.setTransform(1,0,0,1,0,0); sx.clearRect(0,0,SG.width,SG.height); sx.restore(); signed=false; };
+const pos=e=>{ const r=SG.getBoundingClientRect(); return [e.clientX-r.left,e.clientY-r.top]; };
+SG.addEventListener("pointerdown",e=>{ sizeSig(); drawing=true; SG.setPointerCapture(e.pointerId); const [x,y]=pos(e); sx.beginPath(); sx.moveTo(x,y); sx.lineTo(x+.1,y+.1); sx.stroke(); });
+SG.addEventListener("pointermove",e=>{ if(!drawing) return; const [x,y]=pos(e); sx.lineTo(x,y); sx.stroke(); });
+const endSig=()=>{ if(drawing && !signed){ signed=true; sfx.sparkle(); } drawing=false; };
+SG.addEventListener("pointerup",endSig); SG.addEventListener("pointercancel",endSig);
+$("sigClr").addEventListener("click",()=>{ clearSig(); sfx.tap(); });
+addEventListener("resize",()=>{ sigW=0; sizeSig(); });
+
+/* story card */
+function svgImg(el){ return new Promise((ok,no)=>{ const c=el.cloneNode(true); c.setAttribute("xmlns","http://www.w3.org/2000/svg"); c.setAttribute("width","600"); c.setAttribute("height","520"); c.removeAttribute("class"); c.removeAttribute("style"); const u=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(c)],{type:"image/svg+xml"})); const im=new Image(); im.onload=()=>{ ok(im); URL.revokeObjectURL(u); }; im.onerror=no; im.src=u; }); }
+function wrap(ctx,text,x,y,maxW,lh){ let line=""; for(const ch of text){ if(ctx.measureText(line+ch).width>maxW && line){ ctx.fillText(line,x,y); y+=lh; line=ch; } else line+=ch; } ctx.fillText(line,x,y); return y+lh; }
+async function makeCard(){
+  const t=T[lang], C=document.createElement("canvas"); C.width=1080; C.height=1920; const c=C.getContext("2d");
+  try{ await Promise.all([document.fonts.load('80px "Mochiy Pop One"'),document.fonts.load('900 40px "Zen Maru Gothic"')]); }catch(e){}
+  const g=c.createLinearGradient(0,0,0,1920); g.addColorStop(0,"#ffbe8a"); g.addColorStop(1,"#ffa3bd"); c.fillStyle=g; c.fillRect(0,0,1080,1920);
+  c.fillStyle="rgba(255,255,255,.85)"; c.font='60px "Zen Maru Gothic"'; [[120,180],[930,330],[160,900],[960,1000],[90,1450]].forEach(([x,y])=>c.fillText("✦",x,y));
+  c.textAlign="center"; c.fillStyle="#3a1a12"; c.font='86px "Mochiy Pop One", sans-serif';
+  c.fillText(t.cardT[0],540,250); c.font='64px "Mochiy Pop One", sans-serif'; c.fillText(t.cardT[1],540,345);
+  try{ const im=await svgImg($("dog")); c.drawImage(im,190,400,700,607); }catch(e){}
+  c.fillStyle="#fff"; c.beginPath(); c.roundRect(170,1040,740,110,55); c.fill();
+  c.fillStyle="#3a1a12"; c.font='900 56px "Zen Maru Gothic", sans-serif'; c.fillText(t.cardScore(M.you,M.dog),540,1115);
+  c.fillStyle="#e8336b"; c.font='64px "Mochiy Pop One", sans-serif'; c.fillText(last==="cheat"?t.champCheat:t.champ,540,1240);
+  c.fillStyle="#fffaf0"; c.beginPath(); c.roundRect(110,1290,860,400,40); c.fill(); c.setLineDash([14,10]); c.lineWidth=5; c.strokeStyle="#ff3d7f"; c.stroke(); c.setLineDash([]);
+  c.textAlign="left"; c.fillStyle="#ff3d7f"; c.font='54px "Mochiy Pop One", sans-serif'; c.fillText(t.certT,160,1375);
+  c.fillStyle="#3a1a12"; c.font='900 42px "Zen Maru Gothic", sans-serif'; c.fillText(t.pa+(herName||t.youDef),160,1450);
+  wrap(c,dateChoice!==null?t.cardDate+t.dates[dateChoice][1]:t.cardNoDate,160,1515,740,54);
+  c.fillText(t.sigWord,160,1650); if(signed){ const sw=330, sh=Math.round(sw*SG.height/SG.width); c.drawImage(SG,c.measureText(t.sigWord).width+170,1650-sh*.72,sw,sh); }
+  c.save(); c.translate(860,1360); c.rotate(-.25); c.strokeStyle="#e8243f"; c.fillStyle="#e8243f"; c.lineWidth=6; c.beginPath(); c.arc(0,0,58,0,7); c.stroke(); c.beginPath(); c.ellipse(0,14,22,18,0,0,7); c.fill(); [[-24,-12],[0,-26],[24,-12]].forEach(([x,y])=>{ c.beginPath(); c.arc(x,y,10,0,7); c.fill(); }); c.restore();
+  c.textAlign="center"; c.fillStyle="#3a1a12"; c.font='80px "Mochiy Pop One", sans-serif'; c.fillText("@"+IG.dog,540,1800);
+  c.font='900 38px "Zen Maru Gothic", sans-serif'; c.fillText("teekim.github.io/tequila",540,1868);
+  return new Promise(r=>C.toBlob(r,"image/png"));
+}
+function showOv(blob){ const t=T[lang]; $("ovImg").src=URL.createObjectURL(blob); $("ovTxt").textContent=t.saveTip; $("ovClose").textContent=t.close; $("ov").classList.add("on"); }
+$("ovClose").addEventListener("click",()=>{ $("ov").classList.remove("on"); sfx.tap(); });
+$("shareBtn").addEventListener("click", async ()=>{
+  const b=$("shareBtn"), t=T[lang]; sfx.tap(); b.disabled=true; b.textContent=t.making;
+  try{
+    const blob=await makeCard(), file=new File([blob],"tequila-janken.png",{type:"image/png"});
+    if(navigator.canShare && navigator.canShare({files:[file]})){
+      try{ await navigator.share({files:[file]}); } catch(err){ if(err.name!=="AbortError") showOv(blob); }
+    } else showOv(blob);
+  } finally { b.disabled=false; b.textContent=t.share; }
+});
+
 $("lang").addEventListener("click", ()=>{ sfx.tap(); lang = lang==="ja"?"en":"ja"; paintText(); });
 
 /* ---- mini Tequila strolling across the screen ---- */
