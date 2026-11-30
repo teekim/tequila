@@ -50,6 +50,14 @@ h1{font:400 clamp(30px,9vw,44px)/1.05 "Mochiy Pop One",sans-serif;margin:14px 0 
 .cert li{padding:3px 0;border-bottom:1px dotted var(--line)}
 .stamp{position:absolute;right:10px;top:8px;width:54px;height:54px;transform:rotate(-14deg);opacity:.85}
 .verdict.cheat{color:var(--pink)}
+.dq{font:400 15px "Mochiy Pop One",sans-serif;margin:14px 0 8px}
+.dopts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.dopt{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;min-height:66px;font:900 13px "Zen Maru Gothic",sans-serif;display:grid;justify-items:center;align-content:center;gap:3px;padding:8px 2px;cursor:pointer;transition:transform .12s}
+.dopt svg{width:26px;height:26px}
+.dopt:active{transform:scale(.95)}
+.dopt:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.dopt.sel{border-color:var(--pink);background:var(--pink);color:#fff}
+.dhint{font-size:13px;font-weight:700;margin:8px 0 0;color:var(--pink);min-height:1em}
 .sub{margin-top:8px!important}
 .played h1,.played .sub,.played .q,.played .hands{display:none}
 .played .dogbox{height:min(52vw,230px)}.played #dog{width:min(52vw,220px)}
@@ -169,7 +177,7 @@ footer{text-align:center;font-size:13px;opacity:.6;padding:8px 20px 22px}
     <div class="result" id="result" aria-live="polite">
       <p class="verdict" id="verdict"></p>
       <p class="msg" id="msg"></p>
-      <div class="cert" id="cert"><p class="certT" id="certT"></p><ul id="certL"></ul>
+      <div class="cert" id="cert"><p class="certT" id="certT"></p><ul id="certL"></ul><p class="dq" id="dq"></p><div class="dopts" id="dopts"></div><p class="dhint" id="dhint" aria-live="polite"></p>
         <svg class="stamp" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="none" stroke="#e8243f" stroke-width="3"/><g fill="#e8243f"><ellipse cx="30" cy="36" rx="11" ry="9"/><circle cx="18" cy="23" r="5"/><circle cx="30" cy="17" r="5"/><circle cx="42" cy="23" r="5"/></g></svg></div>
       <button class="btn treatBtn" id="treatBtn" type="button"></button>
       <div class="treats" id="treatCount"></div>
@@ -233,6 +241,8 @@ const T = {
     champMsg:"判決：パパと1回デートの刑。たぶんシンセの話を延々される。監視役としてぼくも同行するワン。日程はパパにDMで。",
     cheatMsg:"最後は肉球。肉球はグーにもチョキにもパーにも勝つ。テキーラ家のルールです。異議は認めません。",
     certT:"デート契約書", certL:["甲：あなた","乙：テキーラのパパ","内容：デート1回（おやつ代はパパ持ち）","立会人：豆柴CEO テキーラ","キャンセル料：テキーラをなでる"],
+    term:"内容：", dq:"デートの種類を選んでね", dates:[["カフェ","カフェデート（ケーキはパパ持ち）"],["レストラン","ディナーデート（お会計はパパ持ち）"],["ピクニック","公園ピクニック（テキーラも参加）"]],
+    dmTpl:l=>DOG_NAME.ja+"にじゃんけんで負けました。罰ゲームは「"+l+"」デートでお願いします。", copied:"DMの文章をコピーしたよ。パパのDMに貼ってね。", picked:l=>"「"+l+"」で契約成立！",
     treat:"おやつをあげる", treatN:n=>"支払われた賄賂："+n+"個", treatFull:"食べすぎて寝た",
     treatSay:["…まあ、許してやるワン。","採用。今日からテキーレード社員です。","この人のためなら散歩ガチる。","パパ、この人だワン。","zzz…（満腹）"],
     igLose:"パパにDMする", igDog:DOG_NAME.ja+"のインスタも見る", next:"次のラウンドへ", again:"もう一回勝負する",
@@ -249,6 +259,8 @@ const T = {
     champMsg:"Verdict: one (1) date with "+DOG_NAME.en+"'s dad. He will talk about synths. I'm coming as chaperone. DM him to pick the day.",
     cheatMsg:"The final move was a paw. Paw beats rock, paper and scissors. Tequila house rules. No appeals.",
     certT:"Official Date Contract", certL:["Party A: You","Party B: Tequila's dad","Terms: one (1) date, dad pays for snacks","Witness: Tequila, CEO","Cancellation fee: pet Tequila"],
+    term:"Terms: ", dq:"Choose your date", dates:[["Café","café date (dad pays for cake)"],["Restaurant","dinner date (dad pays the bill)"],["Picnic","picnic in the park (Tequila joins)"]],
+    dmTpl:l=>"I lost to "+DOG_NAME.en+" at janken. My penalty: a "+l.toLowerCase()+" date, please.", copied:"Message copied. Paste it in your DM to his dad.", picked:l=>"Contract signed: "+l+"!",
     treat:"Give him a treat", treatN:n=>"Bribes paid: "+n, treatFull:"Food coma. He's asleep.",
     treatSay:["...Fine. You're forgiven.","Hired. Welcome to Tequil-ade.","I would walk extra far for you.","Dad, she's the one.","zzz... (full)"],
     igLose:"DM his dad", igDog:"Also see "+DOG_NAME.en+"'s Instagram", next:"Next round", again:"New match",
@@ -258,7 +270,8 @@ const T = {
 const $ = id => document.getElementById(id);
 const sleep = ms => new Promise(r=>setTimeout(r,ms));
 let lang = (navigator.language||"ja").toLowerCase().startsWith("ja") ? "ja" : "en";
-let busy = false, last = null, treats = 0, M;
+let busy = false, last = null, treats = 0, M, dateChoice = null;
+const DICON=['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h12v6a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5z"/><path d="M17 11h2a2 2 0 0 1 0 4h-2"/><path d="M9 3c-1 2 1 3 0 5M13 3c-1 2 1 3 0 5"/></svg>','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v5a2 2 0 0 0 4 0V3M7 10v11M7 3v5"/><path d="M17 3c-2.5 2-2.5 7 0 9v9"/></svg>','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18l-2 10H5z"/><path d="M7 10a5 5 0 0 1 10 0"/><path d="M8 14v3M12 14v3M16 14v3"/></svg>'];
 
 /* ---- rigged match: she takes 1 or 2 rounds, Tequila always takes 3 ---- */
 function newMatch(){
@@ -266,7 +279,7 @@ function newMatch(){
   let seq = (yw===2 && Math.random()<.5) ? ["win","lose","win","lose"] : [...Array(yw).fill("win"),"lose","lose"];
   seq.push(Math.random()<.45 ? "cheat" : "lose");
   if(Math.random()<.4) seq.splice(Math.floor(Math.random()*(seq.length-1)),0,"draw");
-  M = {you:0, dog:0, seq, step:0};
+  M = {you:0, dog:0, seq, step:0}; dateChoice = null;
 }
 newMatch();
 const isFinal = () => M.dog>=3;
@@ -329,11 +342,18 @@ function showResult(r,fresh){
   $("verdict").className = "verdict "+(r==="cheat"?"cheat":r);
   $("msg").textContent = r==="win" ? t.winMsg[Math.max(0,Math.min(M.you,2)-1)] : r==="draw" ? t.drawMsg : fin ? (r==="cheat"?t.cheatMsg+" "+t.champMsg:t.champMsg) : t.loseMsg;
   $("cert").classList.toggle("on",fin);
-  if(fin){ $("certT").textContent=t.certT; $("certL").innerHTML=t.certL.map(x=>"<li>"+x+"</li>").join(""); }
+  if(fin){
+    $("certT").textContent=t.certT;
+    const lines=t.certL.slice(); if(dateChoice!==null) lines[2]=t.term+t.dates[dateChoice][1];
+    $("certL").innerHTML=lines.map(x=>"<li>"+x+"</li>").join("");
+    $("dq").textContent=t.dq;
+    $("dopts").innerHTML=t.dates.map((d,i)=>`<button class="dopt${i===dateChoice?" sel":""}" type="button" data-i="${i}" aria-pressed="${i===dateChoice}">${DICON[i]}<span>${d[0]}</span></button>`).join("");
+    if(dateChoice===null) $("dhint").textContent="";
+  }
   const tb=$("treatBtn"); tb.style.display=r==="win"?"":"none"; $("treatCount").style.display=r==="win"&&treats?"":"none";
   tb.textContent=treats>=5?t.treatFull:t.treat; tb.disabled=treats>=5; $("treatCount").textContent=t.treatN(treats);
   for(const id of ["igBtn","handle","dogLink"]) $(id).style.display=fin?"":"none";
-  $("igLabel").textContent=t.igLose; $("handle").textContent="@"+IG.dad; $("igBtn").href="https://ig.me/m/"+encodeURIComponent(IG.dad);
+  $("igLabel").textContent=t.igLose+(fin&&dateChoice!==null?(lang==="ja"?"（"+t.dates[dateChoice][0]+"）":" ("+t.dates[dateChoice][0]+")"):""); $("handle").textContent="@"+IG.dad; $("igBtn").href="https://ig.me/m/"+encodeURIComponent(IG.dad);
   $("dogLink").textContent=t.igDog+" @"+IG.dog; $("dogLink").href="https://www.instagram.com/"+encodeURIComponent(IG.dog)+"/";
   $("again").textContent = fin ? t.again : t.next;
   $("result").classList.add("on");
@@ -379,6 +399,16 @@ $("treatBtn").addEventListener("click", ()=>{
     for(let i=0;i<4;i++){ const s=document.createElement("span"); s.textContent="♥"; s.style.left=(30+Math.random()*40)+"%"; s.style.animationDelay=(i*.12)+"s"; h.appendChild(s); setTimeout(()=>s.remove(),1700); }
     showResult("win",false);
   },650);
+});
+$("dopts").addEventListener("click", e=>{
+  const b=e.target.closest(".dopt"); if(!b) return;
+  dateChoice=+b.dataset.i; const t=T[lang], l=t.dates[dateChoice][0];
+  sfx.stamp(); setTimeout(()=>sfx.sparkle(),200);
+  showResult(last,false);
+  $("dhint").textContent=t.picked(l);
+  const msg=t.dmTpl(l);
+  try{ navigator.clipboard.writeText(msg).then(()=>{ $("dhint").textContent=t.picked(l)+" "+t.copied; }).catch(()=>{}); }catch(err){}
+  const s=document.querySelector(".stamp"); s.style.transform="rotate(-14deg) scale(1.5)"; setTimeout(()=>s.style.transform="",250);
 });
 $("lang").addEventListener("click", ()=>{ sfx.tap(); lang = lang==="ja"?"en":"ja"; paintText(); });
 
