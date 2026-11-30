@@ -284,6 +284,17 @@ const sfx = {
   pon(){ if(!live()) return; tone(mtof(84),AC.currentTime,.12,"square",.05); },
   win(){ if(!live()) return; [72,76,79,84].forEach((m,i)=>tone(mtof(m),AC.currentTime+i*.08,.22,"square",.05)); },
   sad(){ if(!live()) return; [67,63,60].forEach((m,i)=>tone(mtof(m),AC.currentTime+i*.16,.3,"triangle",.09)); },
+  noise(dur,type,f0,f1,vol,t0){ const t=t0??AC.currentTime, n=Math.ceil(AC.sampleRate*dur), b=AC.createBuffer(1,n,AC.sampleRate), d=b.getChannelData(0); for(let i=0;i<n;i++) d[i]=Math.random()*2-1; const s=AC.createBufferSource(), f=AC.createBiquadFilter(), g=AC.createGain(); s.buffer=b; f.type=type; f.frequency.setValueAtTime(f0,t); f.frequency.exponentialRampToValueAtTime(f1,t+dur); g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(.001,t+dur); s.connect(f).connect(g).connect(AC.destination); s.start(t); },
+  tap(){ if(!live()) return; const t=AC.currentTime, o=AC.createOscillator(), g=AC.createGain(); o.type="sine"; o.frequency.setValueAtTime(520,t); o.frequency.exponentialRampToValueAtTime(980,t+.05); g.gain.setValueAtTime(.2,t); g.gain.exponentialRampToValueAtTime(.001,t+.08); o.connect(g).connect(AC.destination); o.start(t); o.stop(t+.09); },
+  tick(){ if(!live()) return; tone(1800+Math.random()*600,AC.currentTime,.03,"square",.025); },
+  crunch(){ if(!live()) return; const t=AC.currentTime; [0,.09,.2,.29].forEach(d=>sfx.noise(.05,"highpass",2500,4000,.25,t+d)); },
+  sparkle(){ if(!live()) return; [88,91,95,100].forEach((m,i)=>tone(mtof(m),AC.currentTime+i*.06,.35,"sine",.06)); },
+  whoosh(){ if(!live()) return; sfx.noise(.32,"bandpass",400,3200,.18); },
+  boing(){ if(!live()) return; const t=AC.currentTime, o=AC.createOscillator(), g=AC.createGain(); o.type="sine"; o.frequency.setValueAtTime(180,t); o.frequency.exponentialRampToValueAtTime(720,t+.12); o.frequency.exponentialRampToValueAtTime(260,t+.45); g.gain.setValueAtTime(.25,t); g.gain.exponentialRampToValueAtTime(.001,t+.5); o.connect(g).connect(AC.destination); o.start(t); o.stop(t+.52); },
+  stamp(){ if(!live()) return; const t=AC.currentTime, o=AC.createOscillator(), g=AC.createGain(); o.type="sine"; o.frequency.setValueAtTime(160,t); o.frequency.exponentialRampToValueAtTime(45,t+.18); g.gain.setValueAtTime(.6,t); g.gain.exponentialRampToValueAtTime(.001,t+.25); o.connect(g).connect(AC.destination); o.start(t); o.stop(t+.26); sfx.noise(.08,"lowpass",1800,300,.3); },
+  sniff(){ if(!live()) return; const t=AC.currentTime; [0,.16,.32].forEach(d=>sfx.noise(.09,"bandpass",1400,2200,.16,t+d)); },
+  patter(){ if(!live()) return; tone(260+Math.random()*60,AC.currentTime,.04,"triangle",.05); },
+  wah(){ if(!live()) return; const t=AC.currentTime; [[62,0],[61,.28],[60,.56]].forEach(([m,d])=>tone(mtof(m),t+d,.3,"sawtooth",.05)); const o=AC.createOscillator(), f=AC.createBiquadFilter(), g=AC.createGain(); o.type="sawtooth"; o.frequency.setValueAtTime(mtof(59),t+.84); o.frequency.linearRampToValueAtTime(mtof(57),t+1.5); f.type="lowpass"; f.frequency.value=1200; g.gain.setValueAtTime(.05,t+.84); g.gain.linearRampToValueAtTime(0,t+1.6); o.connect(f).connect(g).connect(AC.destination); o.start(t+.84); o.stop(t+1.62); },
   fanfare(){ if(!live()) return; [72,72,72,76,79,84].forEach((m,i)=>tone(mtof(m),AC.currentTime+[0,.1,.2,.32,.46,.62][i],.3,"square",.05)); }
 };
 const MEL=[76,79,81,79,76,0,72,74, 76,79,81,84,81,0,79,0, 81,79,76,74,72,0,74,76, 79,76,74,72,74,0,0,0];
@@ -295,7 +306,7 @@ function paintMus(){ $("mus").classList.toggle("off",!musicOn); }
 let unlocked=false;
 function unlock(){ if(unlocked) return; if(!ac()) return; unlocked=true; if(musicOn) startMusic(); }
 ["pointerdown","touchend","click"].forEach(ev=>document.addEventListener(ev,unlock,{passive:true}));
-$("mus").addEventListener("click", e=>{ e.stopPropagation(); ac(); unlocked=true; musicOn=!musicOn; musicOn?startMusic():stopMusic(); paintMus(); });
+$("mus").addEventListener("click", e=>{ e.stopPropagation(); ac(); unlocked=true; musicOn=!musicOn; musicOn?startMusic():stopMusic(); paintMus(); sfx.tap(); });
 
 /* ---- UI ---- */
 function renderHands(){ $("hands").innerHTML = ORDER.map(k=>`<button class="hand" type="button" data-k="${k}">${ICON[k]}<span>${T[lang][k]}</span></button>`).join(""); }
@@ -333,7 +344,7 @@ function play(k){
   document.querySelectorAll(".hand").forEach(b=>{ b.disabled=true; b.classList.toggle("pick",b.dataset.k===k); });
   $("result").classList.remove("on"); face("idle"); anim("shake");
   const bub=$("bubble"); bub.classList.remove("on");
-  let i=0; const spin=setInterval(()=>{ bub.innerHTML=ICON[ORDER[i++%3]]; bub.classList.add("on"); },110);
+  sfx.tap(); let i=0; const spin=setInterval(()=>{ bub.innerHTML=ICON[ORDER[i++%3]]; bub.classList.add("on"); sfx.tick(); },110);
   const call=$("call");
   T[lang].call.forEach((w,j)=>setTimeout(()=>{ call.textContent=w; call.classList.remove("on"); void call.offsetWidth; call.classList.add("on"); sfx.pon(); },j*380));
   setTimeout(()=>{
@@ -342,9 +353,9 @@ function play(k){
     const dog = r==="cheat" ? "paw" : r==="win" ? BEATS[k] : r==="draw" ? k : LOSES_TO(k);
     bub.innerHTML=ICON[dog];
     if(r==="win") M.you++; else if(r!=="draw") M.dog++;
-    if(r==="win"){ face("sad"); anim("droop"); setSay("sayWin",Math.min(M.you,2)-1); sfx.win(); }
-    else if(r==="draw"){ face("happy"); anim("shake"); setSay("sayDraw"); }
-    else { face("happy"); anim("hop"); if(isFinal()){ setSay(r==="cheat"?"sayCheat":"sayChamp"); sfx.fanfare(); setTimeout(()=>sfx.bark(),700); } else { setSay("sayLose",(M.dog-1)%2); sfx.bark(); } }
+    if(r==="win"){ face("sad"); anim("droop"); setSay("sayWin",Math.min(M.you,2)-1); sfx.win(); setTimeout(()=>sfx.wah(),450); }
+    else if(r==="draw"){ face("happy"); anim("shake"); setSay("sayDraw"); sfx.boing(); }
+    else { face("happy"); anim("hop"); if(isFinal()){ setSay(r==="cheat"?"sayCheat":"sayChamp"); if(r==="cheat") sfx.boing(); setTimeout(()=>sfx.fanfare(),r==="cheat"?450:0); setTimeout(()=>sfx.bark(),1150); setTimeout(()=>sfx.stamp(),1700); } else { setSay("sayLose",(M.dog-1)%2); sfx.bark(); } }
     last=r; paintText(); showResult(r,true);
     document.querySelectorAll(".hand").forEach(b=>{ b.disabled=true; });
     busy=false;
@@ -354,27 +365,27 @@ $("hands").addEventListener("click", e=>{ const b=e.target.closest(".hand"); if(
 $("dog").addEventListener("click", ()=>{ if(busy) return; let i; do{ i=Math.floor(Math.random()*T[lang].taunts.length); }while(i===sayIdx&&sayKey==="taunts"); setSay("taunts",i); anim("squish"); sfx.boop();
   const h=$("hearts"), b=document.createElement("span"); b.textContent=T[lang].boop; b.style.left=(35+Math.random()*25)+"%"; b.style.fontSize="22px"; h.appendChild(b); setTimeout(()=>b.remove(),1300); });
 $("again").addEventListener("click", ()=>{
-  if(isFinal()) newMatch();
+  sfx.whoosh(); if(isFinal()) newMatch();
   last=null; document.body.classList.remove("played");
   $("result").classList.remove("on"); $("bubble").classList.remove("on"); face("idle"); anim(null);
   setSay(M.step? "sayNext" : "sayStart"); renderHands(); renderPips(); window.scrollTo({top:0,behavior:"smooth"});
 });
 $("treatBtn").addEventListener("click", ()=>{
-  if(treats>=5) return; treats++; sfx.boop();
+  if(treats>=5) return; treats++; sfx.tap();
   const tr=$("treat"); tr.classList.remove("drop"); void tr.getBoundingClientRect(); tr.classList.add("drop");
   setTimeout(()=>{
-    face("happy"); anim("hop"); setSay("treatSay",treats-1);
+    face("happy"); anim("hop"); setSay("treatSay",treats-1); sfx.crunch(); setTimeout(()=>sfx.sparkle(),380);
     const h=$("hearts");
     for(let i=0;i<4;i++){ const s=document.createElement("span"); s.textContent="♥"; s.style.left=(30+Math.random()*40)+"%"; s.style.animationDelay=(i*.12)+"s"; h.appendChild(s); setTimeout(()=>s.remove(),1700); }
     showResult("win",false);
   },650);
 });
-$("lang").addEventListener("click", ()=>{ lang = lang==="ja"?"en":"ja"; paintText(); });
+$("lang").addEventListener("click", ()=>{ sfx.tap(); lang = lang==="ja"?"en":"ja"; paintText(); });
 
 /* ---- mini Tequila strolling across the screen ---- */
 const W=$("walker"), WS=$("wsay"); let wx=-140, wbusy=false;
 function wSay(txt,ms){ WS.textContent=txt; WS.classList.add("on"); clearTimeout(wSay.t); wSay.t=setTimeout(()=>WS.classList.remove("on"),ms); }
-async function walkTo(x,speed=80){ const d=Math.abs(x-wx); W.classList.add("walking"); W.style.transition=`transform ${d/speed}s linear`; W.style.transform=`translateX(${x}px)`; await sleep(d/speed*1000); W.classList.remove("walking"); wx=x; }
+async function walkTo(x,speed=80){ const d=Math.abs(x-wx); W.classList.add("walking"); const pt=setInterval(()=>sfx.patter(),150); setTimeout(()=>clearInterval(pt),d/speed*1000); W.style.transition=`transform ${d/speed}s linear`; W.style.transform=`translateX(${x}px)`; await sleep(d/speed*1000); W.classList.remove("walking"); wx=x; }
 async function stroll(){
   if(wbusy || document.hidden) return; wbusy=true;
   const vw=Math.min(innerWidth,1400), t=()=>T[lang];
@@ -382,7 +393,7 @@ async function stroll(){
   await walkTo(vw*.15);
   wSay(t().woof,900); sfx.bark(); W.classList.add("hopw"); await sleep(900); W.classList.remove("hopw");
   await walkTo(vw*.5-48);
-  wSay(t().sniff,1300); await sleep(1400);
+  wSay(t().sniff,1300); sfx.sniff(); await sleep(1400);
   W.classList.add("pee"); wSay(t().pee,1600); sfx.pee();
   const pd=document.createElement("div"); pd.className="puddle"; pd.style.left=(wx+6)+"px"; document.body.appendChild(pd); setTimeout(()=>pd.remove(),6200);
   await sleep(1700); W.classList.remove("pee");
@@ -391,7 +402,7 @@ async function stroll(){
   await walkTo(innerWidth+40,140);
   wbusy=false;
 }
-W.addEventListener("click", ()=>{ sfx.bark(); wSay(T[lang].woof,800); W.classList.remove("hopw"); void W.offsetWidth; W.classList.add("hopw"); });
+W.addEventListener("click", ()=>{ unlock(); sfx.bark(); wSay(T[lang].woof,800); W.classList.remove("hopw"); void W.offsetWidth; W.classList.add("hopw"); });
 setTimeout(stroll,3500); setInterval(stroll,24000);
 
 paintText(); paintMus();
