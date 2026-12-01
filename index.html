@@ -107,7 +107,8 @@ h1{font:400 clamp(30px,9vw,44px)/1.05 "Mochiy Pop One",sans-serif;margin:14px 0 
 .sigHead .stepL{margin:0}
 .sigClr{font:900 13px "Zen Maru Gothic",sans-serif;background:none;border:0;color:var(--pink);min-height:40px;cursor:pointer;text-decoration:underline}
 .sig{display:block;width:100%;height:110px;background:#fff;border:2px solid var(--line);border-radius:12px;touch-action:none;cursor:crosshair}
-.share{background:light-dark(#ffe3ec,#4a1f2b);color:var(--pink);border:3px solid var(--pink)}
+.share{background:linear-gradient(90deg,#833ab4,#fd1d1d 55%,#fcb045);color:#fff;border:0;box-shadow:0 5px 0 #7a2a6a}
+.share svg{width:22px;height:22px}
 .ov{position:fixed;inset:0;background:rgba(20,8,12,.82);z-index:50;display:none;place-items:center;padding:20px}
 .ov.on{display:grid}
 .ovIn{max-width:360px;width:100%;text-align:center;color:#fff;font-weight:900}
@@ -639,7 +640,7 @@ const T = {
     igLose:"テキーラをフォロー", dadT:"パパにDM（おでかけの日程）", dadMini:"パパへの連絡はこちら → @r.b3ll0t", igDog:"@uvxteki", next:"次へ", again:"もう一回",
     woof:["ワン！","ワンワン！","ワン？"], sniff:"くんくん", pee:"しー…", oops:"見てないよね？", foot:"",
     orProfile:"DMが開かない時 →", pbT:"テキーラと写真撮った？", pbS:"", photoBtn:"フレームをつける", met:"テキーラに会った日 ♡", wan:"ワン♡", frameTip:"長押しで保存", shareImg:"シェア",
-    phL:"テキーラと写真撮る？（なくてもOK）", phCamL:"撮る", phLibL:"写真を選ぶ", go1:"次へ", go3:"スキップ", go4:"契約する", pa:"甲：", youDef:"あなた", sigWord:"サイン：", nmL:"", nmPh:"お名前", sigL:"サイン", sigClr:"消す", share:"ストーリーにシェア", making:"…", saveTip:"長押しで保存", close:"閉じる",
+    phL:"テキーラと写真撮る？（なくてもOK）", phCamL:"撮る", phLibL:"写真を選ぶ", go1:"次へ", go3:"スキップ", go4:"契約する", pa:"甲：", youDef:"あなた", sigWord:"サイン：", nmL:"", nmPh:"お名前", sigL:"サイン", sigClr:"消す", share:"インスタのストーリーに載せる", igTip:"画像を長押しで保存 → インスタでストーリーに追加してね", making:"…", saveTip:"長押しで保存", close:"閉じる",
     cardT:["テキーラに","じゃんけんで負けました"], cardScore:(y,d)=>"あなた "+y+" - "+d+" テキーラ", cardDate:"行き先：", cardNoDate:"行き先：？",
     musNeed:"♪ タップで音", realTag:"本物のテキーラ", galT:"テキーラのアルバム📷", galMore:"もっと見る", cpTag:"プレビュー・タップで拡大", danceTag:"優勝ダンス", askH:"インスタ交換しよ🐶", askYes:"いいよ！ @uvxteki", askNo:"契約書を見る"},
   en:{tag:"CEO", title:"Janken with Tequila", sub:"Best of 3", q:"Your move?", rock:"Rock", scissors:"Scissors", paper:"Paper", lang:"日本語",
@@ -656,7 +657,7 @@ const T = {
     igLose:"Follow Tequila", dadT:"DM his dad (to plan the outing)", dadMini:"Dad's DM → @r.b3ll0t", igDog:"@uvxteki", next:"Next", again:"Again",
     woof:["Woof!","Woof woof!","Woof?"], sniff:"sniff", pee:"psss…", oops:"You saw nothing", foot:"",
     orProfile:"Not opening? →", pbT:"Photo with Tequila?", pbS:"", photoBtn:"Add a frame", met:"The day I met Tequila ♡", wan:"Woof♡", frameTip:"Long-press to save", shareImg:"Share",
-    phL:"Photo with Tequila? (optional)", phCamL:"Take one", phLibL:"Choose", go1:"Next", go3:"Skip", go4:"Sign it", pa:"A: ", youDef:"You", sigWord:"Signed: ", nmL:"", nmPh:"Your name", sigL:"Sign", sigClr:"Clear", share:"Share to story", making:"…", saveTip:"Long-press to save", close:"Close",
+    phL:"Photo with Tequila? (optional)", phCamL:"Take one", phLibL:"Choose", go1:"Next", go3:"Skip", go4:"Sign it", pa:"A: ", youDef:"You", sigWord:"Signed: ", nmL:"", nmPh:"Your name", sigL:"Sign", sigClr:"Clear", share:"Share to Instagram Story", igTip:"Long-press to save, then add it to your Instagram Story", making:"…", saveTip:"Long-press to save", close:"Close",
     cardT:["I lost to Tequila","at janken"], cardScore:(y,d)=>"You "+y+" - "+d+" Tequila", cardDate:"Where: ", cardNoDate:"Where: ?",
     musNeed:"♪ Tap for sound", realTag:"The real Tequila", galT:"Tequila's album📷", galMore:"See more", cpTag:"Preview · tap to enlarge", danceTag:"Victory dance", askH:"Let's swap Instagrams 🐶", askYes:"Sure! @uvxteki", askNo:"See the contract"}
 };
@@ -784,7 +785,7 @@ function showResult(r,fresh){
   const tb=$("treatBtn"); tb.style.display=r==="win"?"":"none"; $("treatCount").style.display=r==="win"&&treats?"":"none";
   tb.textContent=treats>=5?t.treatFull:t.treat; tb.disabled=treats>=5; $("treatCount").textContent=t.treatN(treats);
   for(const id of ["igBtn","handle","dogLink","shareBtn"]) $(id).style.display=fin?"":"none";
-  $("shareBtn").textContent=t.share;
+  $("shareBtn").innerHTML=IGI+"<span></span>"; $("shareBtn").lastChild.textContent=t.share;
   $("igLabel").textContent=t.igLose; $("dadCard").classList.toggle("on",fin); $("dadT").textContent=t.dadT; $("dadH").textContent="@"+IG.dad+(dateChoice!==null?" ・ "+t.dates[dateChoice][0]:""); $("dadCard").href="https://ig.me/m/"+encodeURIComponent(IG.dad); { const mk=(h,txt)=>{ const a=document.createElement("a"); a.href="https://www.instagram.com/"+encodeURIComponent(h)+"/"; a.target="_blank"; a.rel="noopener"; a.textContent=txt; return a; }; $("handle").replaceChildren(mk(IG.dad,t.orProfile+" @"+IG.dad)); } $("igBtn").href="https://www.instagram.com/"+encodeURIComponent(IG.dog)+"/";
   $("dogLink").textContent=t.igDog; $("dogLink").href="https://www.instagram.com/"+encodeURIComponent(IG.dog)+"/";
   $("again").textContent = fin ? t.again : t.next;
@@ -945,7 +946,18 @@ async function refreshPrev(){
 function schedPrev(){ clearTimeout(prevT); prevT=setTimeout(refreshPrev,450); }
 async function openPreview(){ sfx.tap(); clearTimeout(prevT); await refreshPrev(); if(prevBlob) showOv(prevBlob,T[lang].saveTip,"tequila-janken.png"); }
 $("cardPrev").addEventListener("click", openPreview);
-$("shareBtn").addEventListener("click", openPreview);
+$("shareBtn").addEventListener("click", ()=>{
+  sfx.tap();
+  if(prevBlob){
+    const file=new File([prevBlob],"tequila-janken.png",{type:"image/png"});
+    if(navigator.canShare && navigator.canShare({files:[file]})){
+      navigator.share({files:[file]}).catch(err=>{ if(err && err.name!=="AbortError") showOv(prevBlob,T[lang].igTip,"tequila-janken.png"); });
+      return;
+    }
+    showOv(prevBlob,T[lang].igTip,"tequila-janken.png"); return;
+  }
+  openPreview();
+});
 
 $("wardBtn").addEventListener("click", e=>{ e.stopPropagation(); const o=$("styleBar").classList.toggle("open"); $("wardBtn").setAttribute("aria-expanded",o); sfx.tap(); if(o) $("styleBar").scrollIntoView({behavior:"smooth",block:"nearest"}); });
 $("styleBar").addEventListener("click", e=>{
