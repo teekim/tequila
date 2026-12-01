@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<script>(function(){var B="20261201230349";fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=(v||"").trim();if(!v||v===B)return;try{if(sessionStorage.getItem("tq-reload")===v)return;sessionStorage.setItem("tq-reload",v)}catch(e){}location.replace(location.pathname+"?v="+v+location.hash)}).catch(function(){})})();</script>
+<script>(function(){var B="20261201230956";fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=(v||"").trim();if(!v||v===B)return;try{if(sessionStorage.getItem("tq-reload")===v)return;sessionStorage.setItem("tq-reload",v)}catch(e){}location.replace(location.pathname+"?v="+v+location.hash)}).catch(function(){})})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>テキーラとじゃんけん</title>
 <meta name="description" content="豆柴CEOテキーラと3本勝負！">
@@ -184,6 +184,25 @@ body.fin .gal{display:block}
 @keyframes stampIn{0%{transform:rotate(-14deg) scale(2.4);opacity:0}100%{transform:rotate(-14deg) scale(1);opacity:.9}}
 .askX{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#3a1a12;font:900 24px/1 sans-serif;cursor:pointer;box-shadow:0 2px 6px rgba(58,26,18,.18);z-index:2}
 .askRe{display:block;margin:10px auto 0;background:none;border:0;color:#3a1a12;opacity:.7;font:900 14px "Zen Maru Gothic",sans-serif;text-decoration:underline;min-height:40px;cursor:pointer}
+.ask .askIn{position:relative;width:min(370px,100%);background:#fff;color:#4a2a35;border:5px solid #4a2a35;border-radius:28px;padding:22px 18px 18px;text-align:center;box-shadow:0 9px 0 #4a2a35;animation:pop .45s cubic-bezier(.3,1.5,.5,1);max-height:92vh;overflow-y:auto}
+.tape{position:absolute;top:-16px;left:50%;width:120px;height:30px;transform:translateX(-50%) rotate(-3deg);background:repeating-linear-gradient(90deg,#bdf0dd 0 12px,#e8fbf4 12px 24px);opacity:.92;border-radius:3px}
+.askPanel{position:relative;border:4px solid #4a2a35;border-radius:20px;background:repeating-conic-gradient(#ffd3e2 0 25%,#ffeef4 0 50%) 0 0/30px 30px;height:230px;overflow:hidden}
+.askPanel .askDog{position:absolute;left:50%;bottom:-6px;width:230px;transform:translateX(-50%);animation:askBob 1.6s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes askBob{0%,100%{transform:translateX(-50%) rotate(-2deg)}50%{transform:translateX(-50%) translateY(-6px) rotate(2deg)}}
+.askPanel .askDog svg{width:100%;height:auto;display:block;filter:drop-shadow(0 0 0 #fff) drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff)}
+.dk{position:absolute;animation:fl 2.4s ease-in-out infinite}
+.dk1{left:12px;top:12px;width:46px}.dk2{right:12px;top:14px;width:56px;animation-delay:-.7s}.dk3{right:16px;top:96px;width:40px;animation-delay:-1.4s}.dk4{left:22px;top:110px;width:24px;animation-delay:-1s}
+.ask .askReal{position:absolute;left:10px;bottom:10px;width:74px;height:74px;margin:0;border:3px solid #fff;box-shadow:0 0 0 3px #4a2a35;border-radius:50%;overflow:hidden;z-index:2}
+.ask .realTag{display:none}
+.ask h2{font:400 clamp(20px,6vw,25px)/1.4 "Mochiy Pop One",sans-serif;margin:16px 0 4px;white-space:pre-line;word-break:keep-all;color:#4a2a35}
+.askSub{margin:0 0 14px;font-weight:700;font-size:14px;opacity:.75}
+.yesBtn{display:grid;place-items:center;gap:0;margin:0 auto;width:100%;min-height:62px;padding:8px;border-radius:18px;background:linear-gradient(#ffa3c4,#ff7fae);color:#fff;border:4px solid #4a2a35;box-shadow:0 6px 0 #4a2a35,inset 0 4px 0 rgba(255,255,255,.45);font:400 26px "Mochiy Pop One",sans-serif;text-decoration:none;-webkit-text-stroke:1px #4a2a35;paint-order:stroke}
+.yesBtn small{font:900 12px "Zen Maru Gothic",sans-serif;-webkit-text-stroke:0;opacity:.95}
+.yesBtn:active,.reBtn:active{transform:translateY(4px);box-shadow:0 2px 0 #4a2a35}
+.reBtn{display:block;margin:14px auto 0;padding:10px 22px;min-height:48px;border-radius:16px;background:#fff5e6;color:#4a2a35;border:3px solid #4a2a35;box-shadow:0 5px 0 #4a2a35;font:400 15px "Mochiy Pop One",sans-serif;cursor:pointer}
+.askNoLink{display:block;margin:10px auto 0;background:none;border:0;color:#4a2a35;opacity:.6;font:900 13px "Zen Maru Gothic",sans-serif;text-decoration:underline;min-height:36px;cursor:pointer}
+.ask .dadMini{margin-top:14px}
+.ask .askX{top:12px;right:12px;border:3px solid #4a2a35;box-shadow:0 3px 0 #4a2a35;z-index:3}
 .askReal{position:relative;width:190px;height:190px;margin:4px auto 0;border-radius:50%;overflow:hidden;border:5px solid #fff;box-shadow:0 0 0 4px #ff8fb0,0 8px 18px rgba(58,26,18,.25)}
 .askReal video{width:100%;height:100%;object-fit:cover;display:block}
 .realTag{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:#ff3d7f;color:#fff;font:900 12px "Zen Maru Gothic",sans-serif;padding:3px 10px;border-radius:99px;white-space:nowrap}
@@ -536,14 +555,18 @@ footer{text-align:center;font-size:13px;opacity:.6;padding:8px 20px 22px}
 <div class="lb" id="lb" role="dialog" aria-modal="true"><div class="lbIn" id="lbIn"></div><button class="lbX" id="lbX" type="button" aria-label="close">×</button></div>
 <div class="ov" id="ov" role="dialog" aria-modal="true"><div class="ovIn"><img id="ovImg" alt=""><p id="ovTxt"></p><button class="btn ig" id="ovShare" type="button"></button><button class="btn ghost ovX" id="ovClose" type="button"></button></div></div>
 <div class="ask" id="ask" role="dialog" aria-modal="true" aria-labelledby="askH"><div class="askIn">
-  <span class="ah" style="left:22px;top:20px">♥</span><span class="ah" style="right:26px;top:54px;animation-delay:-.8s">♥</span><span class="ah" style="left:34px;top:150px;animation-delay:-1.5s;font-size:18px">♥</span>
-  <div class="askReal"><video id="askVid" src="media/real-clip.mp4" poster="media/real-vest.jpg" muted loop playsinline autoplay preload="metadata"></video><span class="realTag" id="realTag"></span></div><div class="askDog" id="askDog" hidden></div>
-  <h2 id="askH"></h2>
-  <a class="btn ig" id="askYes" href="#" target="_blank" rel="noopener"></a>
-  <a class="dadMini" id="askDad" href="#" target="_blank" rel="noopener"><span class="dadIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="2.5" y="14" width="5" height="7" rx="2"/><rect x="16.5" y="14" width="5" height="7" rx="2"/></svg></span><span id="askDadT"></span></a>
-  <button class="btn ghost" id="askNo" type="button"></button>
-  <button class="askRe" id="askRe" type="button"></button>
+  <span class="tape" aria-hidden="true"></span>
   <button class="askX" id="askX" type="button" aria-label="close">×</button>
+  <div class="askPanel"><svg class="dk dk1" viewBox="0 0 40 36"><path d="M20 34C6 24 2 16 4 10 6 3 15 1 20 8c5-7 14-5 16 2 2 6-2 14-16 24z" fill="#ff7aa5" stroke="#4a2a35" stroke-width="3"/><path d="M10 10q2-3 5-2" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg><svg class="dk dk2" viewBox="0 0 50 34"><path d="M25 17C14 4 2 6 3 16s14 12 22 1zM25 17c11-13 23-11 22-1s-14 12-22 1z" fill="#ffb3cc" stroke="#4a2a35" stroke-width="2.6"/><path d="M22 18l-6 14M28 18l6 14" stroke="#4a2a35" stroke-width="2.6" stroke-linecap="round"/><circle cx="25" cy="17" r="5" fill="#ff8fb3" stroke="#4a2a35" stroke-width="2.6"/></svg><svg class="dk dk3" viewBox="0 0 40 40"><g fill="#ffb3cc" stroke="#4a2a35" stroke-width="2.4"><ellipse cx="20" cy="9" rx="7" ry="9" transform="rotate(0 20 20)"/><ellipse cx="20" cy="9" rx="7" ry="9" transform="rotate(72 20 20)"/><ellipse cx="20" cy="9" rx="7" ry="9" transform="rotate(144 20 20)"/><ellipse cx="20" cy="9" rx="7" ry="9" transform="rotate(216 20 20)"/><ellipse cx="20" cy="9" rx="7" ry="9" transform="rotate(288 20 20)"/></g><circle cx="20" cy="20" r="4" fill="#ffd24a"/></svg><svg class="dk dk4" viewBox="0 0 24 24"><path d="M12 1l2.5 8.5L23 12l-8.5 2.5L12 23l-2.5-8.5L1 12l8.5-2.5z" fill="#bfe8ff" stroke="#4a2a35" stroke-width="1.6"/></svg>
+    <div class="askDog" id="askDog"></div>
+    <div class="askReal"><video id="askVid" src="media/real-clip.mp4" poster="media/real-vest.jpg" muted loop playsinline autoplay preload="metadata"></video><span class="realTag" id="realTag"></span></div>
+  </div>
+  <h2 id="askH"></h2>
+  <p class="askSub" id="askSub"></p>
+  <a class="yesBtn" id="askYes" href="#" target="_blank" rel="noopener"><span id="askYesT"></span><small>@uvxteki</small></a>
+  <button class="reBtn" id="askRe" type="button"></button>
+  <a class="dadMini" id="askDad" href="#" target="_blank" rel="noopener"><span class="dadIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="2.5" y="14" width="5" height="7" rx="2"/><rect x="16.5" y="14" width="5" height="7" rx="2"/></svg></span><span id="askDadT"></span></a>
+  <button class="askNoLink" id="askNo" type="button"></button>
 </div></div>
 <div class="bunny" id="bunny" aria-hidden="true"><svg viewBox="0 0 60 52"><g class="bh">
   <ellipse cx="30" cy="50" rx="18" ry="2.5" fill="#3a1a12" opacity=".15"/>
@@ -579,15 +602,15 @@ footer{text-align:center;font-size:13px;opacity:.6;padding:8px 20px 22px}
 <g class="leg la"><rect x="68" y="54" width="9" height="24" rx="4.5" fill="#e9822f" stroke="#b8561a" stroke-width="1"/><ellipse cx="73" cy="77.5" rx="6" ry="3.6" fill="#fff4e4" stroke="#b8561a" stroke-width="1"/></g>
 <ellipse cx="57" cy="52" rx="30" ry="17" fill="#e9822f" stroke="#b8561a" stroke-width="1.2"/><ellipse cx="60" cy="61" rx="20" ry="6" fill="#fff4e4"/>
 <defs><pattern id="buffw" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#d8343a"/><rect width="4" height="8" fill="#2a1010" opacity=".55"/><rect width="8" height="4" fill="#2a1010" opacity=".55"/></pattern></defs><pattern id="nordw" width="10" height="14" patternUnits="userSpaceOnUse"><rect width="10" height="14" fill="#f6f3ee"/><rect width="10" height="3" fill="#e23a44"/><path d="M0 6l2.5 2 2.5-2 2.5 2 2.5-2" stroke="#2f62d6" stroke-width="1.2" fill="none"/><circle cx="5" cy="10" r="1" fill="#f2b632"/></pattern><g data-of="sweater" style="display:none"><path d="M36 46q4-12 22-12h18q8 4 8 14l-2 14q-24 8-44 0z" fill="url(#nordw)" stroke="#2f62d6" stroke-width="1.4"/><rect x="67" y="56" width="11" height="10" rx="3" fill="url(#nordw)" stroke="#2f62d6" stroke-width="1.2"/><path d="M62 36v26" stroke="#e5782a" stroke-width="3.5"/><path d="M70 40q6 2 10 10" stroke="#e5782a" stroke-width="3" fill="none"/></g><g data-of="vest santa" style="display:none"><path d="M36 46q4-12 22-12h18q8 4 8 14l-2 14q-24 8-44 0z" fill="url(#buffw)" stroke="#2a1010" stroke-width="1.6"/><path d="M60 36v26" stroke="#1b1310" stroke-width="3.5"/></g><g data-of="bandana"><path d="M72 36q10 10 4 24l-9-6z" fill="#d3222f" stroke="#7a0f18" stroke-width="1.5"/></g><g data-of="scarf" style="display:none"><path d="M70 34q12 12 7 28l-9-5z" fill="#fff6ea" stroke="#a32a33" stroke-width="1.6"/><path d="M71 40l8 4M72 48l7 3" stroke="#e8434f" stroke-width="3"/><path d="M68 52l-6 16h7l4-14z" fill="#e8434f" stroke="#a32a33" stroke-width="1.4"/></g><g data-of="bow" style="display:none"><path d="M72 38q6 10 4 20" stroke="#ff6f9c" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="77" cy="60" r="4" fill="#ffd24a" stroke="#b8860b" stroke-width="1.4"/></g><g data-of="dj" style="display:none"><path d="M73 38q7 10 3 22" stroke="#e6b422" stroke-width="3" fill="none" stroke-dasharray="4 2"/></g><g data-of="party" style="display:none"><path d="M73 38q7 10 3 22" stroke="#7cc8ff" stroke-width="5" fill="none" stroke-dasharray="1 7" stroke-linecap="round"/></g>
-<g class="whd"><path d="M88 20l9-17 9 18z" fill="#b8561a"/><path d="M78 22 84 4l12 14z" fill="#d86f22"/><path d="M82 18l3-9 6 8z" fill="#ffc2a6"/>
-<circle cx="88" cy="34" r="18" fill="#e9822f" stroke="#b8561a" stroke-width="1.2"/>
-<ellipse cx="100" cy="42" rx="13" ry="8.5" fill="#fff4e4"/>
-<circle cx="92" cy="22" r="2.6" fill="#fff4e4"/>
-<g class="weye"><ellipse cx="94" cy="31" rx="3.4" ry="4" fill="#2a1608"/><circle cx="95.3" cy="29.6" r="1.3" fill="#fff"/></g>
-<ellipse cx="89" cy="41" rx="5" ry="3" fill="#ff8fa3" opacity=".7"/>
-<circle cx="111.5" cy="38.5" r="3.4" fill="#2a1608"/>
-<path class="wtg" d="M103 46q3 7 6 0z" fill="#ff5a7a"/><path d="M108 45q-3 3-7 1" stroke="#2a1608" stroke-width="2" fill="none" stroke-linecap="round"/>
-<g data-of="dj" style="display:none"><rect x="88" y="26" width="15" height="10" rx="4" fill="#1b1310"/><path d="M80 29h10" stroke="#1b1310" stroke-width="2"/><path d="M91 30l5-2" stroke="#ff6fb0" stroke-width="2" stroke-linecap="round"/></g>
+<g class="whd"><path d="M90 17l10-17 9 18z" fill="#b8561a"/><path d="M75 21 81 0l15 14z" fill="#d86f22" stroke="#b8561a" stroke-width="1"/><path d="M79 17l3-11 8 9z" fill="#ffc2a6"/>
+<circle cx="89" cy="31" r="21" fill="#e9822f" stroke="#b8561a" stroke-width="1.2"/>
+<ellipse cx="102" cy="40" rx="11" ry="8" fill="#fff4e4"/><ellipse cx="86" cy="42" rx="10" ry="7" fill="#fff4e4"/>
+<ellipse cx="94" cy="18" rx="3" ry="2.2" fill="#fff4e4"/>
+<g class="weye"><ellipse cx="96" cy="29" rx="4.8" ry="5.8" fill="#2a1608"/><circle cx="97.8" cy="26.8" r="1.9" fill="#fff"/><circle cx="94.4" cy="31.6" r=".9" fill="#fff"/></g>
+<ellipse cx="90" cy="38" rx="6.5" ry="3.8" fill="#ff8fa3" opacity=".8"/>
+<ellipse cx="111.5" cy="36.5" rx="3.2" ry="2.8" fill="#2a1608"/>
+<path class="wtg" d="M104.5 44.5q2.5 6 5 0z" fill="#ff5a7a"/><path d="M103 42.5q2 3 4 0q2 3 4 0" stroke="#2a1608" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+<g data-of="dj" style="display:none"><rect x="89" y="23" width="16" height="11" rx="4" fill="#1b1310"/><path d="M80 29h10" stroke="#1b1310" stroke-width="2"/><path d="M91 30l5-2" stroke="#ff6fb0" stroke-width="2" stroke-linecap="round"/></g>
 <g data-of="santa" style="display:none"><path d="M76 18l16-22 10 20z" fill="#e8343b" stroke="#a51e24" stroke-width="1.4"/><path d="M74 18q14-6 29-1l1 5q-15-5-30 1z" fill="#fff"/><circle cx="92" cy="-4" r="4.5" fill="#fff"/></g><g data-of="party" style="display:none"><path d="M78 18l9-24 11 20z" fill="#7cc8ff" stroke="#2f6fa0" stroke-width="1.6" stroke-linejoin="round"/><circle cx="87" cy="-6" r="4" fill="#ff6f9c"/></g>
 <g data-of="bow" style="display:none"><g transform="translate(84 8) rotate(-10)"><path d="M0 0c-9-8-15-1-13 4 2 5 8 3 13-4zM0 0c9-8 15-1 13 4-2 5-8 3-13-4z" fill="#ff6f9c" stroke="#d6336c" stroke-width="1.4"/><circle r="3" fill="#ff8fb0"/></g></g>
 </g></g></g></svg></div>
@@ -664,7 +687,7 @@ const T = {
     orProfile:"DMが開かない時 →", pbT:"テキーラと写真撮った？", pbS:"", photoBtn:"フレームをつける", met:"テキーラに会った日 ♡", wan:"ワン♡", frameTip:"長押しで保存", shareImg:"シェア",
     phL:"テキーラと写真撮る？（なくてもOK）", phCamL:"撮る", phLibL:"写真を選ぶ", go1:"次へ", go3:"スキップ", go4:"契約する", pa:"甲：", youDef:"あなた", sigWord:"サイン：", nmL:"", nmPh:"お名前", sigL:"サイン", sigClr:"消す", share:"インスタのストーリーに載せる", igTip:"画像を長押しで保存 → インスタでストーリーに追加してね", making:"…", saveTip:"長押しで保存", close:"閉じる",
     cardT:["テキーラに","じゃんけんで負けました"], cardScore:(y,d)=>"あなた "+y+" - "+d+" テキーラ", cardDate:"行き先：", cardNoDate:"行き先：？",
-    musNeed:"♪ タップで音", realTag:"本物のテキーラ", galT:"テキーラのアルバム📷", galMore:"もっと見る", cpTag:"プレビュー・タップで拡大", danceTag:"優勝ダンス", askH:"インスタ交換しよ🐶", askYes:"いいよ！ @uvxteki", askNo:"契約書を見る", askRe:"もう一回勝負する"},
+    musNeed:"♪ タップで音", realTag:"本物のテキーラ", galT:"テキーラのアルバム📷", galMore:"もっと見る", cpTag:"プレビュー・タップで拡大", danceTag:"優勝ダンス", askH:"ねぇねぇ…\nインスタ交換しよ🐶", askSub:"しょうぶしてくれて ありがとうワン♡", askYes:"いいよ♡", askNo:"お散歩契約書を見る", askRe:"もういっかい あそぶ"},
   en:{tag:"CEO", title:"Janken with Tequila", sub:"Best of 3", q:"Your move?", rock:"Rock", scissors:"Scissors", paper:"Paper", lang:"日本語",
     taunts:["Hehe♡ more pets","That tickles♡","Who's a good boy? Me!","Right there♡","Look, my tail! wag wag♪","You touched my ear! Eep♡","I'm extra cute today, right?","Wanna squish my paw beans?","Do you smell like treats…?","Love you♡"],
     sayStart:"Let's go!", fake1:"No way… I lost…", fakeWin:"You win!", fake2:"…just kidding♪", fakeSwap:"Paw swap!", nap:"zzz…", wake:"Huh?! I wasn't sleeping!", back:n=>n?n+", you're back!":"You're back!", xmas:"Merry Christmas!", sayNext:"Next!", call:["Rock…","Paper…","Shoot!"], boop:["boop♡","fluff♡","lick♡","nuzzle♡"], you:"You", dog:"Tequila",
@@ -681,7 +704,7 @@ const T = {
     orProfile:"Not opening? →", pbT:"Photo with Tequila?", pbS:"", photoBtn:"Add a frame", met:"The day I met Tequila ♡", wan:"Woof♡", frameTip:"Long-press to save", shareImg:"Share",
     phL:"Photo with Tequila? (optional)", phCamL:"Take one", phLibL:"Choose", go1:"Next", go3:"Skip", go4:"Sign it", pa:"A: ", youDef:"You", sigWord:"Signed: ", nmL:"", nmPh:"Your name", sigL:"Sign", sigClr:"Clear", share:"Share to Instagram Story", igTip:"Long-press to save, then add it to your Instagram Story", making:"…", saveTip:"Long-press to save", close:"Close",
     cardT:["I lost to Tequila","at janken"], cardScore:(y,d)=>"You "+y+" - "+d+" Tequila", cardDate:"Where: ", cardNoDate:"Where: ?",
-    musNeed:"♪ Tap for sound", realTag:"The real Tequila", galT:"Tequila's album📷", galMore:"See more", cpTag:"Preview · tap to enlarge", danceTag:"Victory dance", askH:"Let's swap Instagrams 🐶", askYes:"Sure! @uvxteki", askNo:"See the contract", askRe:"Play again"}
+    musNeed:"♪ Tap for sound", realTag:"The real Tequila", galT:"Tequila's album📷", galMore:"See more", cpTag:"Preview · tap to enlarge", danceTag:"Victory dance", askH:"Hey hey…\nlet's swap Instagrams 🐶", askSub:"Thanks for playing with me, woof♡", askYes:"Sure♡", askNo:"See the contract", askRe:"Play again"}
 };
 
 const $ = id => document.getElementById(id);
@@ -1020,10 +1043,10 @@ async function walkTo(x,speed=80){ const d=Math.abs(x-wx); if(d<2) return; const
   const pf=setInterval(()=>{ const m=new DOMMatrix(getComputedStyle(W).transform), ww=W.offsetWidth||120, el=document.createElement("div"); el.className="puff"; el.style.left=(m.m41+(left?ww*.75:ww*.22))+"px"; el.style.setProperty("--px",(left?12:-12)+"px"); document.body.appendChild(el); setTimeout(()=>el.remove(),700); },260); setTimeout(()=>clearInterval(pf),d/speed*1000); const pt=setInterval(()=>sfx.patter(),150); setTimeout(()=>clearInterval(pt),d/speed*1000); W.style.transition=`transform ${d/speed}s linear`; W.style.transform=`translateX(${x}px)`; await sleep(d/speed*1000); W.classList.remove("walking"); wx=x; }
 function showAsk(){
   const t=T[lang], box=$("askDog");
-  if(!box.firstChild){ const c=$("dog").cloneNode(true); c.removeAttribute("id"); c.removeAttribute("class"); c.querySelectorAll("[id]").forEach(n=>{ const id=n.id; if(["eyes","eyesSad"].includes(id)) n.style.display="none"; if(["eyesHappy","tongue"].includes(id)) n.style.display=""; if(!KEEPIDS.includes(id)) n.removeAttribute("id"); }); box.appendChild(c); }
+  if(!box.firstChild){ const c=$("dog").cloneNode(true); c.removeAttribute("id"); c.removeAttribute("class"); c.insertAdjacentHTML("beforeend",'<g><rect x="104" y="168" width="92" height="64" rx="8" fill="#ffd0de" stroke="#4a2a35" stroke-width="4"/><path d="M106 172l44 32 44-32" fill="none" stroke="#4a2a35" stroke-width="4" stroke-linejoin="round"/><path d="M150 218c-9-6-13-11-11-15 2-4 8-4 11 1 3-5 9-5 11-1 2 4-2 9-11 15z" fill="#ff5c8a" stroke="#4a2a35" stroke-width="2.5"/><g fill="#fff4e4" stroke="#c9651c" stroke-width="3"><ellipse cx="106" cy="206" rx="16" ry="14"/><ellipse cx="194" cy="206" rx="16" ry="14"/></g><path d="M100 199v8M107 198v9M187 198v9M194 199v8" stroke="#c9651c" stroke-width="2.2" stroke-linecap="round"/></g>'); c.querySelectorAll("[id]").forEach(n=>{ const id=n.id; if(["eyesSad","eyesHappy"].includes(id)) n.style.display="none"; if(["eyes","tongue"].includes(id)) n.style.display=""; if(!KEEPIDS.includes(id)) n.removeAttribute("id"); }); box.appendChild(c); }
   $("realTag").textContent=t.realTag; const v=$("askVid"); if(XMAS) v.poster="media/real-santa.jpg"; try{ v.currentTime=0; const pp=v.play(); if(pp&&pp.catch) pp.catch(()=>{}); }catch(e){}
   $("askRe").textContent=t.askRe;
-  $("askH").textContent=t.askH; $("askYes").textContent=t.askYes; $("askNo").textContent=t.askNo;
+  $("askH").textContent=t.askH; $("askSub").textContent=t.askSub; $("askYesT").textContent=t.askYes; $("askNo").textContent=t.askNo;
   $("askYes").href="https://www.instagram.com/"+encodeURIComponent(IG.dog)+"/"; $("askDad").href="https://ig.me/m/"+encodeURIComponent(IG.dad); $("askDadT").textContent=t.dadMini;
   $("ask").classList.add("on"); sfx.sparkle(); }
 const GALLERY=[{img:"media/real-blanket.jpg"},{vid:"media/real-clip.mp4",poster:"media/real-vest.jpg"},{img:"media/real-santa.jpg"},{vid:"media/real-dance.mp4",poster:"media/real-vest.jpg"},{img:"media/real-vest.jpg"},{img:"media/real-sweater.jpg"}];
