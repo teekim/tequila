@@ -181,6 +181,8 @@ body.fin .gal{display:block}
 .phThumb img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
 .cert.done .stamp{animation:stampIn .5s cubic-bezier(.3,1.6,.5,1)}
 @keyframes stampIn{0%{transform:rotate(-14deg) scale(2.4);opacity:0}100%{transform:rotate(-14deg) scale(1);opacity:.9}}
+.askX{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;color:#3a1a12;font:900 24px/1 sans-serif;cursor:pointer;box-shadow:0 2px 6px rgba(58,26,18,.18);z-index:2}
+.askRe{display:block;margin:10px auto 0;background:none;border:0;color:#3a1a12;opacity:.7;font:900 14px "Zen Maru Gothic",sans-serif;text-decoration:underline;min-height:40px;cursor:pointer}
 .askReal{position:relative;width:190px;height:190px;margin:4px auto 0;border-radius:50%;overflow:hidden;border:5px solid #fff;box-shadow:0 0 0 4px #ff8fb0,0 8px 18px rgba(58,26,18,.25)}
 .askReal video{width:100%;height:100%;object-fit:cover;display:block}
 .realTag{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:#ff3d7f;color:#fff;font:900 12px "Zen Maru Gothic",sans-serif;padding:3px 10px;border-radius:99px;white-space:nowrap}
@@ -522,6 +524,8 @@ footer{text-align:center;font-size:13px;opacity:.6;padding:8px 20px 22px}
   <a class="btn ig" id="askYes" href="#" target="_blank" rel="noopener"></a>
   <a class="dadMini" id="askDad" href="#" target="_blank" rel="noopener"><span class="dadIc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="2.5" y="14" width="5" height="7" rx="2"/><rect x="16.5" y="14" width="5" height="7" rx="2"/></svg></span><span id="askDadT"></span></a>
   <button class="btn ghost" id="askNo" type="button"></button>
+  <button class="askRe" id="askRe" type="button"></button>
+  <button class="askX" id="askX" type="button" aria-label="close">×</button>
 </div></div>
 <div class="bunny" id="bunny" aria-hidden="true"><svg viewBox="0 0 60 52"><g class="bh">
   <ellipse cx="30" cy="50" rx="18" ry="2.5" fill="#3a1a12" opacity=".15"/>
@@ -642,7 +646,7 @@ const T = {
     orProfile:"DMが開かない時 →", pbT:"テキーラと写真撮った？", pbS:"", photoBtn:"フレームをつける", met:"テキーラに会った日 ♡", wan:"ワン♡", frameTip:"長押しで保存", shareImg:"シェア",
     phL:"テキーラと写真撮る？（なくてもOK）", phCamL:"撮る", phLibL:"写真を選ぶ", go1:"次へ", go3:"スキップ", go4:"契約する", pa:"甲：", youDef:"あなた", sigWord:"サイン：", nmL:"", nmPh:"お名前", sigL:"サイン", sigClr:"消す", share:"インスタのストーリーに載せる", igTip:"画像を長押しで保存 → インスタでストーリーに追加してね", making:"…", saveTip:"長押しで保存", close:"閉じる",
     cardT:["テキーラに","じゃんけんで負けました"], cardScore:(y,d)=>"あなた "+y+" - "+d+" テキーラ", cardDate:"行き先：", cardNoDate:"行き先：？",
-    musNeed:"♪ タップで音", realTag:"本物のテキーラ", galT:"テキーラのアルバム📷", galMore:"もっと見る", cpTag:"プレビュー・タップで拡大", danceTag:"優勝ダンス", askH:"インスタ交換しよ🐶", askYes:"いいよ！ @uvxteki", askNo:"契約書を見る"},
+    musNeed:"♪ タップで音", realTag:"本物のテキーラ", galT:"テキーラのアルバム📷", galMore:"もっと見る", cpTag:"プレビュー・タップで拡大", danceTag:"優勝ダンス", askH:"インスタ交換しよ🐶", askYes:"いいよ！ @uvxteki", askNo:"契約書を見る", askRe:"もう一回勝負する"},
   en:{tag:"CEO", title:"Janken with Tequila", sub:"Best of 3", q:"Your move?", rock:"Rock", scissors:"Scissors", paper:"Paper", lang:"日本語",
     taunts:["Hehe♡ more pets","That tickles♡","Who's a good boy? Me!","Right there♡","Look, my tail! wag wag♪","You touched my ear! Eep♡","I'm extra cute today, right?","Wanna squish my paw beans?","Do you smell like treats…?","Love you♡"],
     sayStart:"Let's go!", fake1:"No way… I lost…", fakeWin:"You win!", fake2:"…just kidding♪", fakeSwap:"Paw swap!", nap:"zzz…", wake:"Huh?! I wasn't sleeping!", back:n=>n?n+", you're back!":"You're back!", xmas:"Merry Christmas!", sayNext:"Next!", call:["Rock…","Paper…","Shoot!"], boop:["boop♡","fluff♡","lick♡","nuzzle♡"], you:"You", dog:"Tequila",
@@ -659,7 +663,7 @@ const T = {
     orProfile:"Not opening? →", pbT:"Photo with Tequila?", pbS:"", photoBtn:"Add a frame", met:"The day I met Tequila ♡", wan:"Woof♡", frameTip:"Long-press to save", shareImg:"Share",
     phL:"Photo with Tequila? (optional)", phCamL:"Take one", phLibL:"Choose", go1:"Next", go3:"Skip", go4:"Sign it", pa:"A: ", youDef:"You", sigWord:"Signed: ", nmL:"", nmPh:"Your name", sigL:"Sign", sigClr:"Clear", share:"Share to Instagram Story", igTip:"Long-press to save, then add it to your Instagram Story", making:"…", saveTip:"Long-press to save", close:"Close",
     cardT:["I lost to Tequila","at janken"], cardScore:(y,d)=>"You "+y+" - "+d+" Tequila", cardDate:"Where: ", cardNoDate:"Where: ?",
-    musNeed:"♪ Tap for sound", realTag:"The real Tequila", galT:"Tequila's album📷", galMore:"See more", cpTag:"Preview · tap to enlarge", danceTag:"Victory dance", askH:"Let's swap Instagrams 🐶", askYes:"Sure! @uvxteki", askNo:"See the contract"}
+    musNeed:"♪ Tap for sound", realTag:"The real Tequila", galT:"Tequila's album📷", galMore:"See more", cpTag:"Preview · tap to enlarge", danceTag:"Victory dance", askH:"Let's swap Instagrams 🐶", askYes:"Sure! @uvxteki", askNo:"See the contract", askRe:"Play again"}
 };
 
 const $ = id => document.getElementById(id);
@@ -993,6 +997,7 @@ function showAsk(){
   const t=T[lang], box=$("askDog");
   if(!box.firstChild){ const c=$("dog").cloneNode(true); c.removeAttribute("id"); c.removeAttribute("class"); c.querySelectorAll("[id]").forEach(n=>{ const id=n.id; if(["eyes","eyesSad"].includes(id)) n.style.display="none"; if(["eyesHappy","tongue"].includes(id)) n.style.display=""; if(!KEEPIDS.includes(id)) n.removeAttribute("id"); }); box.appendChild(c); }
   $("realTag").textContent=t.realTag; const v=$("askVid"); if(XMAS) v.poster="media/real-santa.jpg"; try{ v.currentTime=0; const pp=v.play(); if(pp&&pp.catch) pp.catch(()=>{}); }catch(e){}
+  $("askRe").textContent=t.askRe;
   $("askH").textContent=t.askH; $("askYes").textContent=t.askYes; $("askNo").textContent=t.askNo;
   $("askYes").href="https://www.instagram.com/"+encodeURIComponent(IG.dog)+"/"; $("askDad").href="https://ig.me/m/"+encodeURIComponent(IG.dad); $("askDadT").textContent=t.dadMini;
   $("ask").classList.add("on"); sfx.sparkle(); }
@@ -1011,6 +1016,11 @@ function copyDM(){ try{ navigator.clipboard.writeText(T[lang].dmTpl(dateChoice!=
 $("askYes").addEventListener("click",()=>{ sfx.tap(); setTimeout(()=>$("ask").classList.remove("on"),400); });
 $("askDad").addEventListener("click",()=>{ sfx.tap(); copyDM(); setTimeout(()=>$("ask").classList.remove("on"),400); });
 $("dadCard").addEventListener("click",()=>{ sfx.tap(); copyDM(); });
+function closeAsk(){ $("ask").classList.remove("on"); try{ $("askVid").pause(); }catch(e){} }
+$("askX").addEventListener("click",()=>{ sfx.tap(); closeAsk(); });
+$("ask").addEventListener("click",e=>{ if(e.target.id==="ask"){ sfx.tap(); closeAsk(); } });
+$("askRe").addEventListener("click",()=>{ closeAsk(); $("again").click(); });
+addEventListener("keydown",e=>{ if(e.key==="Escape"&&$("ask").classList.contains("on")) closeAsk(); });
 $("askNo").addEventListener("click",()=>{ $("ask").classList.remove("on"); openDoc(); });
 const PK=$("peek"); function clonePeek(){ const c=$("dog").cloneNode(true); c.removeAttribute("id"); c.removeAttribute("class"); c.querySelectorAll("[id]").forEach(n=>{ if(!KEEPIDS.includes(n.id)) n.removeAttribute("id"); }); PK.appendChild(c); } clonePeek();
 const rand=(a,b)=>a+Math.random()*(b-a), pick=a=>a[Math.floor(Math.random()*a.length)], DW=96;
