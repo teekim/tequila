@@ -604,8 +604,8 @@ const LOSES_TO = k => ORDER.find(h=>BEATS[h]===k);
 
 const T = {
   ja:{tag:"豆柴CEO", title:"テキーラとじゃんけん", sub:"3本勝負", q:"どれ出す？", rock:"グー", scissors:"チョキ", paper:"パー", lang:"EN",
-    taunts:["靴下にしか負けたことないワン","CEOだワン","手加減しないワン","なでてもいいワン","パパはシャイだワン"],
-    sayStart:"勝負だワン！", back:n=>n?n+"、また来たワン！":"また来たワン！", xmas:"メリークリスマスだワン！", sayNext:"次いくワン", call:["じゃん","けん","ぽん！"], boop:"ぷにっ♡", you:"あなた", dog:"テキーラ",
+    taunts:["えへへ♡ もっとなでて","くすぐったいワン♡","いいこいいこして〜","そこ！そこがいいワン♡","しっぽ見て！ぶんぶん♪","お耳さわった？きゃっ♡","今日もかわいいでしょ？","肉球ぷにぷにする？","おやつの匂いがする…？","すき♡"],
+    sayStart:"勝負だワン！", back:n=>n?n+"、また来たワン！":"また来たワン！", xmas:"メリークリスマスだワン！", sayNext:"次いくワン", call:["じゃん","けん","ぽん！"], boop:["ぷにっ♡","もふっ♡","ぺろっ♡","すりすり♡"], you:"あなた", dog:"テキーラ",
     win:"勝ち！", lose:"負け…", draw:"あいこ", champ:"テキーラの優勝！", champCheat:"肉球で優勝！",
     sayWin:["ありえないワン…","本気出すワン"], sayLose:["ここからだワン","CEOなめるなワン"], sayChamp:"ちょろいワン", sayCheat:"肉球は最強ワン", sayDraw:"マネしないで",
     winMsg:["",""], loseMsg:"", drawMsg:"", champMsg:"罰ゲーム：テキーラとおでかけ", cheatMsg:"",
@@ -613,7 +613,7 @@ const T = {
     arts:(n,w)=>[["第1条（当事者）","甲："+n+"　乙：テキーラ"],["第2条（内容）","甲は乙と1回おでかけする。行き先：",w],["第3条（費用）","おやつ代は乙のパパが払う。"],["第4条（解約）","解約したい時は乙をなでること。"]],
     dq:"行き先", dates:[["カフェ","カフェ"],["ごはん","ごはん"],["ピクニック","ピクニック"]],
     dmTpl:l=>"テキーラにじゃんけんで負けました。罰ゲームの"+l+"、いつにしますか？", copied:"DM文コピーしたよ", picked:l=>l+"に決定！",
-    treat:"おやつをあげる", treatN:n=>"おやつ ×"+n, treatFull:"もうムリ…", treatSay:["許すワン","採用だワン","好きだワン","パパ、この人だワン","…あれ？"], rumble:"おなかが…", plop:"ぷりっ♪", relief:"スッキリ！パパ片付けて", clean:"パパ「すみません…」", petMuch:"さわりすぎワン！", petBack:"…やっぱりもっとなでて", wPetMuch:"もう！", wPoop:["ちょっと失礼","ふんばり中…"], wPoop2:"見なかったことに",
+    treat:"おやつをあげる", treatN:n=>"おやつ ×"+n, treatFull:"もうムリ…", treatSay:["許すワン","採用だワン","好きだワン","パパ、この人だワン","…あれ？"], rumble:"おなかが…", plop:"ぷりっ♪", relief:"スッキリ！パパ片付けて", clean:"パパ「すみません…」", petMuch:"なですぎワン！ぷんぷん", petBack:"…うそ。もっとなでて♡", wPetMuch:"ぷんぷん！", wPoop:["ちょっと失礼","ふんばり中…"], wPoop2:"見なかったことに",
     igLose:"テキーラをフォロー", dadT:"パパにDM（おでかけの日程）", dadMini:"パパへの連絡はこちら → @r.b3ll0t", igDog:"@uvxteki", next:"次へ", again:"もう一回",
     woof:["ワン！","ワンワン！","ワン？"], sniff:"くんくん", pee:"しー…", oops:"見てないよね？", foot:"",
     orProfile:"DMが開かない時 →", pbT:"テキーラと写真撮った？", pbS:"", photoBtn:"フレームをつける", met:"テキーラに会った日 ♡", wan:"ワン♡", frameTip:"長押しで保存", shareImg:"シェア",
@@ -621,8 +621,8 @@ const T = {
     cardT:["テキーラに","じゃんけんで負けました"], cardScore:(y,d)=>"あなた "+y+" - "+d+" テキーラ", cardDate:"行き先：", cardNoDate:"行き先：？",
     musNeed:"♪ タップで音", realTag:"本物のテキーラ", galT:"テキーラのアルバム📷", galMore:"もっと見る", cpTag:"プレビュー・タップで拡大", danceTag:"優勝ダンス", askH:"インスタ交換しよ🐶", askYes:"いいよ！ @uvxteki", askNo:"契約書を見る"},
   en:{tag:"CEO", title:"Janken with Tequila", sub:"Best of 3", q:"Your move?", rock:"Rock", scissors:"Scissors", paper:"Paper", lang:"日本語",
-    taunts:["Only ever lost to a sock","I'm the CEO","No mercy","You may pet me","Dad is shy"],
-    sayStart:"Let's go!", back:n=>n?n+", you're back!":"You're back!", xmas:"Merry Christmas!", sayNext:"Next!", call:["Rock…","Paper…","Shoot!"], boop:"boop♡", you:"You", dog:"Tequila",
+    taunts:["Hehe♡ more pets","That tickles♡","Who's a good boy? Me!","Right there♡","Look, my tail! wag wag♪","You touched my ear! Eep♡","I'm extra cute today, right?","Wanna squish my paw beans?","Do you smell like treats…?","Love you♡"],
+    sayStart:"Let's go!", back:n=>n?n+", you're back!":"You're back!", xmas:"Merry Christmas!", sayNext:"Next!", call:["Rock…","Paper…","Shoot!"], boop:["boop♡","fluff♡","lick♡","nuzzle♡"], you:"You", dog:"Tequila",
     win:"You win!", lose:"You lose…", draw:"Tie", champ:"Tequila wins!", champCheat:"Paw wins it all!",
     sayWin:["Impossible…","Getting serious"], sayLose:["Here we go","Respect the CEO"], sayChamp:"Too easy", sayCheat:"Paw beats all", sayDraw:"Copycat",
     winMsg:["",""], loseMsg:"", drawMsg:"", champMsg:"Penalty: an outing with Tequila", cheatMsg:"",
@@ -630,7 +630,7 @@ const T = {
     arts:(n,w)=>[["Art. 1","A: "+n+" · B: Tequila"],["Art. 2","A goes on one outing with B. Where: ",w],["Art. 3","B's dad pays for snacks."],["Art. 4","To cancel, A must pet B."]],
     dq:"Where", dates:[["Café","café"],["Food","food"],["Picnic","picnic"]],
     dmTpl:l=>"I lost to Tequila at janken. When's our "+l.toLowerCase()+" outing?", copied:"DM text copied", picked:l=>l+" it is!",
-    treat:"Give a treat", treatN:n=>"Treats ×"+n, treatFull:"No more…", treatSay:["Forgiven","Hired","Love you","Dad, it's her","…uh oh"], rumble:"My tummy…", plop:"plop♪", relief:"Much better! Dad, clean up", clean:"Dad: \"So sorry…\"", petMuch:"Too many pets!", petBack:"…ok, pet me more", wPetMuch:"Enough!", wPoop:["Excuse me","Working on it…"], wPoop2:"You saw nothing",
+    treat:"Give a treat", treatN:n=>"Treats ×"+n, treatFull:"No more…", treatSay:["Forgiven","Hired","Love you","Dad, it's her","…uh oh"], rumble:"My tummy…", plop:"plop♪", relief:"Much better! Dad, clean up", clean:"Dad: \"So sorry…\"", petMuch:"Too many pets! Hmph!", petBack:"…just kidding. More pets♡", wPetMuch:"Hmph!", wPoop:["Excuse me","Working on it…"], wPoop2:"You saw nothing",
     igLose:"Follow Tequila", dadT:"DM his dad (to plan the outing)", dadMini:"Dad's DM → @r.b3ll0t", igDog:"@uvxteki", next:"Next", again:"Again",
     woof:["Woof!","Woof woof!","Woof?"], sniff:"sniff", pee:"psss…", oops:"You saw nothing", foot:"",
     orProfile:"Not opening? →", pbT:"Photo with Tequila?", pbS:"", photoBtn:"Add a frame", met:"The day I met Tequila ♡", wan:"Woof♡", frameTip:"Long-press to save", shareImg:"Share",
@@ -788,7 +788,7 @@ $("dog").addEventListener("click", ()=>{ if(busy) return;
   if(boops.length>=6){ boops=[]; busy=true; const t=T[lang]; face("sad"); say(t.petMuch); $("vein").classList.add("on"); sfx.bark(2);
     setTimeout(()=>{ $("vein").classList.remove("on"); anim("run"); sfx.whoosh(); },900);
     setTimeout(()=>{ face("happy"); say(t.petBack); hearts(innerWidth/2,200,5); busy=false; anim(null); },3400); return; } let i; do{ i=Math.floor(Math.random()*T[lang].taunts.length); }while(i===sayIdx&&sayKey==="taunts"); setSay("taunts",i); anim("squish"); sfx.boop();
-  const h=$("hearts"), b=document.createElement("span"); b.textContent=T[lang].boop; b.style.left=(35+Math.random()*25)+"%"; b.style.fontSize="22px"; h.appendChild(b); setTimeout(()=>b.remove(),1300); });
+  const h=$("hearts"), b=document.createElement("span"); b.textContent=pick(T[lang].boop); b.style.left=(35+Math.random()*25)+"%"; b.style.fontSize="22px"; h.appendChild(b); setTimeout(()=>b.remove(),1300); });
 $("again").addEventListener("click", ()=>{
   sfx.whoosh(); $("poop").classList.remove("on"); document.body.classList.remove("fin"); if(isFinal()) newMatch();
   last=null; document.body.classList.remove("played");
@@ -960,8 +960,8 @@ async function peekIn(){
   await sleep(1000); if(Math.random()<.6) sfx.bark(1); await sleep(1400);
   PK.style.transition="transform .5s ease-in"; PK.style.transform=tf(hid); await sleep(600); }
 function hearts(cx,cy,n,ch){ for(let i=0;i<n;i++){ const h=document.createElement("span"); h.className="hrt"; h.textContent=ch||"♥"; h.style.left=(cx+rand(-20,20))+"px"; h.style.top=(cy+rand(-10,10))+"px"; h.style.setProperty("--dx",rand(-30,30)+"px"); h.style.animationDelay=(i*.12)+"s"; document.body.appendChild(h); setTimeout(()=>h.remove(),1500+i*120); } }
-const WOW={ja:{pet:["なでなで♡","うれしいワン！","もっと♡"],spin:["くるっ！","見て見て！"],tickle:["くすぐったいワン！","きゃはは！"],bang:"！",miss:["あれ？","まてー！"],sad:"くぅん…",food:"ごはん！",eat:"もぐもぐ",done:"ごちそうさま！",moon:["ポゥ！","♪〜"]},
-  en:{pet:["Pets♡","Happy!","More♡"],spin:["Spin!","Look!"],tickle:["Tickles!","Hehe!"],bang:"!",miss:["Huh?","Wait!"],sad:"Whimper…",food:"Food!",eat:"nom nom",done:"Yum!",moon:["Hee-hee!","♪~"]}};
+const WOW={ja:{pet:["なでなで♡","しあわせ〜♡","もっともっと♡","ごろん…お腹もどうぞ♡"],spin:["くるりん♪","見て見て〜！","ダンスするワン♪"],tickle:["くすぐったいワン〜♡","きゃははっ♡","やめて〜（やめないで）"],bang:"！",miss:["あれ？","まてー！"],sad:"くぅん…",food:"ごはん！",eat:"もぐもぐ",done:"ごちそうさま！",moon:["ポゥ！","♪〜"]},
+  en:{pet:["Pets♡","So happy~♡","More more♡","Belly rubs too?♡"],spin:["Twirl♪","Look at me~!","Dance time♪"],tickle:["That tickles~♡","Hehehe♡","Stop~ (don't stop)"],bang:"!",miss:["Huh?","Wait!"],sad:"Whimper…",food:"Food!",eat:"nom nom",done:"Yum!",moon:["Hee-hee!","♪~"]}};
 let taps=[], petT=null, petting=false; const WOWX=T;
 const PETCLS=["joy","spin","tickle"];
 W.querySelector(".wp").addEventListener("pointerdown", e=>{
