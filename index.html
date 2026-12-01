@@ -49,7 +49,7 @@ h1{font:400 clamp(30px,9vw,44px)/1.05 "Mochiy Pop One",sans-serif;margin:14px 0 
 #dog{cursor:pointer}
  .spark{position:absolute;color:#fff;font-size:18px;z-index:1;animation:twinkle 2.4s ease-in-out infinite;pointer-events:none}
 @keyframes twinkle{0%,100%{opacity:.2;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1.1) rotate(20deg)}}
-.call{position:absolute;inset:0;display:grid;place-items:center;font:400 clamp(44px,14vw,64px) "Mochiy Pop One",sans-serif;color:#fff;-webkit-text-stroke:3px #3a1a12;paint-order:stroke;z-index:4;pointer-events:none;opacity:0}
+.call{position:absolute;inset:0;display:grid;place-items:center;white-space:nowrap;font:400 clamp(34px,11vw,60px) "Mochiy Pop One",sans-serif;color:#fff;-webkit-text-stroke:3px #3a1a12;paint-order:stroke;z-index:4;pointer-events:none;opacity:0}
 .call.on{animation:callpop .34s cubic-bezier(.3,1.6,.5,1) forwards}
 @keyframes callpop{0%{opacity:0;transform:scale(.4) rotate(-8deg)}60%{opacity:1;transform:scale(1.15) rotate(3deg)}100%{opacity:1;transform:scale(1)}}
 .squish{animation:squish .35s ease-out}
@@ -628,7 +628,7 @@ const LOSES_TO = k => ORDER.find(h=>BEATS[h]===k);
 const T = {
   ja:{tag:"豆柴CEO", title:"テキーラとじゃんけん", sub:"3本勝負", q:"どれ出す？", rock:"グー", scissors:"チョキ", paper:"パー", lang:"EN",
     taunts:["えへへ♡ もっとなでて","くすぐったいワン♡","いいこいいこして〜","そこ！そこがいいワン♡","しっぽ見て！ぶんぶん♪","お耳さわった？きゃっ♡","今日もかわいいでしょ？","肉球ぷにぷにする？","おやつの匂いがする…？","すき♡"],
-    sayStart:"勝負だワン！", back:n=>n?n+"、また来たワン！":"また来たワン！", xmas:"メリークリスマスだワン！", sayNext:"次いくワン", call:["じゃん","けん","ぽん！"], boop:["ぷにっ♡","もふっ♡","ぺろっ♡","すりすり♡"], you:"あなた", dog:"テキーラ",
+    sayStart:"勝負だワン！", fake1:"う、うそ…負けたワン…", fakeWin:"勝ち！", fake2:"…なーんてね♪", fakeSwap:"肉球チェンジ！", nap:"zzz…", wake:"はっ！寝てないワン！", back:n=>n?n+"、また来たワン！":"また来たワン！", xmas:"メリークリスマスだワン！", sayNext:"次いくワン", call:["じゃん","けん","ぽん！"], boop:["ぷにっ♡","もふっ♡","ぺろっ♡","すりすり♡"], you:"あなた", dog:"テキーラ",
     win:"勝ち！", lose:"負け…", draw:"あいこ", champ:"テキーラの優勝！", champCheat:"肉球で優勝！",
     sayWin:["ありえないワン…","本気出すワン"], sayLose:["ここからだワン","CEOなめるなワン"], sayChamp:"ちょろいワン", sayCheat:"肉球は最強ワン", sayDraw:"マネしないで",
     winMsg:["",""], loseMsg:"", drawMsg:"", champMsg:"罰ゲーム：テキーラとおでかけ", cheatMsg:"",
@@ -645,7 +645,7 @@ const T = {
     musNeed:"♪ タップで音", realTag:"本物のテキーラ", galT:"テキーラのアルバム📷", galMore:"もっと見る", cpTag:"プレビュー・タップで拡大", danceTag:"優勝ダンス", askH:"インスタ交換しよ🐶", askYes:"いいよ！ @uvxteki", askNo:"契約書を見る"},
   en:{tag:"CEO", title:"Janken with Tequila", sub:"Best of 3", q:"Your move?", rock:"Rock", scissors:"Scissors", paper:"Paper", lang:"日本語",
     taunts:["Hehe♡ more pets","That tickles♡","Who's a good boy? Me!","Right there♡","Look, my tail! wag wag♪","You touched my ear! Eep♡","I'm extra cute today, right?","Wanna squish my paw beans?","Do you smell like treats…?","Love you♡"],
-    sayStart:"Let's go!", back:n=>n?n+", you're back!":"You're back!", xmas:"Merry Christmas!", sayNext:"Next!", call:["Rock…","Paper…","Shoot!"], boop:["boop♡","fluff♡","lick♡","nuzzle♡"], you:"You", dog:"Tequila",
+    sayStart:"Let's go!", fake1:"No way… I lost…", fakeWin:"You win!", fake2:"…just kidding♪", fakeSwap:"Paw swap!", nap:"zzz…", wake:"Huh?! I wasn't sleeping!", back:n=>n?n+", you're back!":"You're back!", xmas:"Merry Christmas!", sayNext:"Next!", call:["Rock…","Paper…","Shoot!"], boop:["boop♡","fluff♡","lick♡","nuzzle♡"], you:"You", dog:"Tequila",
     win:"You win!", lose:"You lose…", draw:"Tie", champ:"Tequila wins!", champCheat:"Paw wins it all!",
     sayWin:["Impossible…","Getting serious"], sayLose:["Here we go","Respect the CEO"], sayChamp:"Too easy", sayCheat:"Paw beats all", sayDraw:"Copycat",
     winMsg:["",""], loseMsg:"", drawMsg:"", champMsg:"Penalty: an outing with Tequila", cheatMsg:"",
@@ -804,6 +804,19 @@ function play(k){
     clearInterval(spin); setTimeout(()=>call.classList.remove("on"),500);
     const r = M.seq[M.step++] || "lose";
     const dog = r==="cheat" ? "paw" : r==="win" ? BEATS[k] : r==="draw" ? k : LOSES_TO(k);
+    if(r==="cheat" && Math.random()<.65){
+      const t=T[lang]; bub.innerHTML=PAW[BEATS[k]]; face("sad"); anim("droop"); say(t.fake1); sfx.win();
+      call.textContent=t.fakeWin; call.classList.remove("on"); void call.offsetWidth; call.classList.add("on");
+      setTimeout(()=>{ face("happy"); anim("hop"); say(t.fake2); sfx.boing(); call.textContent=t.fakeSwap; call.classList.remove("on"); void call.offsetWidth; call.classList.add("on");
+        bub.classList.remove("on"); setTimeout(()=>{ bub.innerHTML=PAW.paw; bub.classList.add("on"); sfx.sparkle(); },220); },1700);
+      setTimeout(()=>{ call.classList.remove("on"); resolveRound(r,k,dog); },2800);
+      return;
+    }
+    resolveRound(r,k,dog);
+  },1180);
+}
+function resolveRound(r,k,dog){
+    const bub=$("bubble");
     bub.innerHTML=PAW[dog]; lastMe=k; lastDog=dog;
     if(r==="win") M.you++; else if(r!=="draw") M.dog++;
     if(r==="win"){ face("sad"); anim("droop"); setSay("sayWin",Math.min(M.you,2)-1); sfx.win(); setTimeout(()=>sfx.wah(),450); }
@@ -812,8 +825,11 @@ function play(k){
     last=r; paintText(); showResult(r,true);
     document.querySelectorAll(".hand").forEach(b=>{ b.disabled=true; });
     busy=false;
-  },1180);
 }
+let napT=null, napping=false;
+function armNap(){ clearTimeout(napT); napT=setTimeout(()=>{ if(busy||document.body.classList.contains("played")) return armNap(); napping=true; $("eyes").style.display="none"; $("eyesHappy").style.display=""; say(T[lang].nap); anim("droop"); },14000); }
+addEventListener("pointerdown",()=>{ if(napping){ napping=false; face("idle"); anim("hop"); say(T[lang].wake); sfx.bark(1); } armNap(); },true);
+armNap();
 $("hands").addEventListener("click", e=>{ const b=e.target.closest(".hand"); if(b&&!b.disabled) play(b.dataset.k); });
 let boops=[];
 $("dog").addEventListener("click", ()=>{ if(busy) return;
