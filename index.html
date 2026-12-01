@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<script>(function(){var B="20261201223229";fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=(v||"").trim();if(!v||v===B)return;try{if(sessionStorage.getItem("tq-reload")===v)return;sessionStorage.setItem("tq-reload",v)}catch(e){}location.replace(location.pathname+"?v="+v+location.hash)}).catch(function(){})})();</script>
+<script>(function(){var B="20261201223733";fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=(v||"").trim();if(!v||v===B)return;try{if(sessionStorage.getItem("tq-reload")===v)return;sessionStorage.setItem("tq-reload",v)}catch(e){}location.replace(location.pathname+"?v="+v+location.hash)}).catch(function(){})})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>テキーラとじゃんけん</title>
 <meta name="description" content="豆柴CEOテキーラと3本勝負！">
@@ -685,6 +685,10 @@ const isFinal = () => M.dog>=2;
 
 /* ---- sound ---- */
 let AC=null, MG=null, musicOn=true, musicTimer=null, mStep=0, mNext=0;
+let barkBufs=[], dblBuf=null, barksLoading=false;
+async function loadBarks(){ if(barksLoading||!AC) return; barksLoading=true;
+  const dec=u=>fetch(u).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>AC.decodeAudioData(b,ok,no)));
+  try{ const all=await Promise.all(["media/bark1.mp3","media/bark2.mp3","media/bark3.mp3","media/bark4.mp3","media/bark-double.mp3"].map(dec)); dblBuf=all.pop(); barkBufs=all; }catch(e){ barksLoading=false; } }
 let silentEl=null;
 function silentURL(){ const n=4410, b=new ArrayBuffer(44+n*2), v=new DataView(b), w=(o,x)=>{ for(let i=0;i<x.length;i++) v.setUint8(o+i,x.charCodeAt(i)); };
   w(0,"RIFF"); v.setUint32(4,36+n*2,true); w(8,"WAVE"); w(12,"fmt "); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true); v.setUint32(24,44100,true); v.setUint32(28,88200,true); v.setUint16(32,2,true); v.setUint16(34,16,true); w(36,"data"); v.setUint32(40,n*2,true);
@@ -706,7 +710,9 @@ const sfx = {
     [[650,1300,550,4,1.3],[2000,2800,1700,6,.45]].forEach(([f0,f1,f2,q,gv])=>{ const f=AC.createBiquadFilter(); f.type="bandpass"; f.Q.value=q; f.frequency.setValueAtTime(f0,t); f.frequency.linearRampToValueAtTime(f1,t+.03); f.frequency.linearRampToValueAtTime(f2,t+len); const g=AC.createGain(); g.gain.value=gv; o.connect(f); f.connect(g); g.connect(env); });
     env.connect(out); o.start(t); o.stop(t+len+.03);
     sfx.noise(.07,"bandpass",1500,1700,.35,t); },
-  bark(n){ if(!live()) return; n=n||(Math.random()<.5?1:2); const base=470+Math.random()*90; let t=AC.currentTime+.02; for(let i=0;i<n;i++){ sfx.woof(t,base*(i?.92:1)); t+=.25+Math.random()*.05; } },
+  bark(n){ if(!live()) return;
+    if(barkBufs.length){ const play=buf=>{ const src=AC.createBufferSource(), g=AC.createGain(); src.buffer=buf; src.playbackRate.value=.95+Math.random()*.11; g.gain.value=.95; src.connect(g).connect(AC.destination); src.start(AC.currentTime+.01); };
+      n=n||(Math.random()<.5?1:2); if(n>=2&&dblBuf) play(dblBuf); else play(barkBufs[Math.floor(Math.random()*barkBufs.length)]); return; } n=n||(Math.random()<.5?1:2); const base=470+Math.random()*90; let t=AC.currentTime+.02; for(let i=0;i<n;i++){ sfx.woof(t,base*(i?.92:1)); t+=.25+Math.random()*.05; } },
   pee(){ if(!live()) return; const t=AC.currentTime, n=AC.sampleRate*1.5, b=AC.createBuffer(1,n,AC.sampleRate), d=b.getChannelData(0); for(let i=0;i<n;i++) d[i]=Math.random()*2-1; const s=AC.createBufferSource(), f=AC.createBiquadFilter(), g=AC.createGain(); s.buffer=b; f.type="bandpass"; f.frequency.value=2600; f.Q.value=.9; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.07,t+.1); g.gain.setValueAtTime(.07,t+1.2); g.gain.linearRampToValueAtTime(0,t+1.5); s.connect(f).connect(g).connect(AC.destination); s.start(t); },
   boop(){ if(!live()) return; const t=AC.currentTime, o=AC.createOscillator(), g=AC.createGain(); o.type="sine"; o.frequency.setValueAtTime(650,t); o.frequency.exponentialRampToValueAtTime(1400,t+.09); g.gain.setValueAtTime(.18,t); g.gain.exponentialRampToValueAtTime(.001,t+.14); o.connect(g).connect(AC.destination); o.start(t); o.stop(t+.15); },
   pon(){ if(!live()) return; tone(mtof(84),AC.currentTime,.12,"square",.05); },
@@ -732,7 +738,7 @@ function startMusic(){ if(!ac() || musicTimer) return; if(!MG){ MG=AC.createGain
 function stopMusic(){ clearInterval(musicTimer); musicTimer=null; if(silentEl) silentEl.pause(); }
 function paintMus(){ const m=$("mus"); if(!m) return; const need=musicOn&&(!AC||AC.state!=="running"); m.classList.toggle("off",!musicOn); m.classList.toggle("need",need); m.textContent=need?T[lang].musNeed:"♪"; }
 let unlocked=false;
-function unlock(e){ if(e&&e.target&&e.target.id==="mus") return; if(!musicOn&&unlocked) return; if(!ac()) return; unlocked=true; if(musicOn) startMusic(); paintMus(); }
+function unlock(e){ if(e&&e.target&&e.target.id==="mus") return; if(!musicOn&&unlocked){ loadBarks(); return; } if(!ac()) return; unlocked=true; loadBarks(); if(musicOn) startMusic(); paintMus(); }
 ["touchend","click","keydown"].forEach(ev=>addEventListener(ev,unlock,true));
 document.addEventListener("visibilitychange",()=>{ if(document.hidden){ if(silentEl) silentEl.pause(); } else paintMus(); });
 $("mus").addEventListener("click", e=>{ e.stopPropagation(); ac(); unlocked=true; musicOn=!musicOn; musicOn?startMusic():stopMusic(); paintMus(); sfx.tap(); });
