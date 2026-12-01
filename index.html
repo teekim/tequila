@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<script>(function(){var B="20261201230956";fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=(v||"").trim();if(!v||v===B)return;try{if(sessionStorage.getItem("tq-reload")===v)return;sessionStorage.setItem("tq-reload",v)}catch(e){}location.replace(location.pathname+"?v="+v+location.hash)}).catch(function(){})})();</script>
+<script>(function(){var B="20261201232205";fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=(v||"").trim();if(!v||v===B)return;try{if(sessionStorage.getItem("tq-reload")===v)return;sessionStorage.setItem("tq-reload",v)}catch(e){}location.replace(location.pathname+"?v="+v+location.hash)}).catch(function(){})})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>テキーラとじゃんけん</title>
 <meta name="description" content="豆柴CEOテキーラと3本勝負！">
@@ -238,7 +238,6 @@ body.fin .gal{display:block}
 .style.open{display:flex}
 body.fin .photoBox{display:none}
 .wardBtn{width:44px;padding:0;display:grid;place-items:center}.wardBtn svg{width:22px;height:22px}.wardBtn[aria-expanded=true]{background:#ff3d7f;color:#fff}
-.played .walker .wp{pointer-events:none}
 .walker .wp{pointer-events:visiblePainted;cursor:pointer;transform-box:fill-box;transform-origin:50% 100%}
 .walker.joy .wp{animation:wjoy .5s ease-out 2}
 @keyframes wjoy{40%{transform:translateY(-26px)}}
@@ -1092,6 +1091,8 @@ const WOW={ja:{pet:["なでなで♡","しあわせ〜♡","もっともっと�
 let taps=[], petT=null, petting=false; const WOWX=T;
 const PETCLS=["joy","spin","tickle"];
 W.querySelector(".wp").addEventListener("pointerdown", e=>{
+  const under=document.elementsFromPoint(e.clientX,e.clientY).find(n=>!W.contains(n)&&n.closest&&n.closest("a,button,input,label"));
+  if(under){ e.preventDefault(); under.closest("a,button,input,label").click(); return; }
   e.preventDefault(); unlock(); const now=Date.now(); taps=taps.filter(t=>now-t<4000); taps.push(now);
   PETCLS.forEach(c=>W.classList.remove(c)); void W.offsetWidth; const w=WOW[lang]; let cls,line;
   if(taps.length>=3){ cls="tickle"; line=pick(w.tickle); hearts(e.clientX,e.clientY,4,"♪"); }
@@ -1141,9 +1142,9 @@ async function life(){
     if(document.hidden){ await sleep(1000); continue; }
     const r=Math.random();
     while(petting) await sleep(200);
-    if(r<.08) await wPoop();
-    else if(r<.18) await bark();
-    else if(r<.27) await pee();
+    if(r<.11) await wPoop();
+    else if(r<.2) await bark();
+    else if(r<.32) await pee();
     else if(r<.4) await moonwalk();
     else if(r<.53) await hunt();
     else if(r<.66) await eat();
