@@ -150,6 +150,23 @@ h1{font:400 clamp(30px,9vw,44px)/1.05 "Mochiy Pop One",sans-serif;margin:14px 0 
 .dadGo{font-size:26px;font-weight:900;opacity:.5}
 .dadMini{display:inline-flex;align-items:center;gap:8px;margin:12px auto 2px;padding:6px 14px 6px 6px;border-radius:99px;background:#fff;color:#3a1a12;text-decoration:none;font-weight:900;font-size:13px;border:2px solid #f3dccb}
 .dadMini .dadIc{width:28px;height:28px}.dadMini .dadIc svg{width:16px;height:16px}
+.gal{display:none;margin:22px -16px 0}
+body.fin .gal{display:block}
+.galT{font:400 18px "Mochiy Pop One",sans-serif;margin:0 16px 10px;text-align:center}
+.galRow{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 20px 18px;scrollbar-width:none}
+.galRow::-webkit-scrollbar{display:none}
+.gt{flex:none;width:132px;scroll-snap-align:center;background:#fff;padding:7px 7px 22px;border-radius:6px;box-shadow:0 6px 14px rgba(58,26,18,.18);border:0;cursor:pointer;position:relative;transition:transform .15s}
+.gt:nth-child(odd){transform:rotate(-3deg)}.gt:nth-child(even){transform:rotate(2.5deg)}
+.gt:active{transform:scale(.95)}
+.gt img,.gt video{display:block;width:118px;height:118px;object-fit:cover;border-radius:3px;background:#f3e3d3}
+.gt .play{position:absolute;right:12px;top:12px;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.45);display:grid;place-items:center}
+.gt .play::after{content:"";border-left:8px solid #fff;border-top:5px solid transparent;border-bottom:5px solid transparent;margin-left:2px}
+.gt.more{background:linear-gradient(135deg,#ff3d7f,#ff8a3d);color:#fff;display:grid;place-items:center;text-decoration:none;min-height:147px;padding:10px;text-align:center;font:900 14px "Zen Maru Gothic",sans-serif}
+.gt.more svg{width:40px;height:40px;margin:0 auto 6px;display:block}
+.lb{position:fixed;inset:0;z-index:60;background:rgba(20,8,12,.88);display:none;place-items:center;padding:20px}
+.lb.on{display:grid}
+.lbIn img,.lbIn video{max-width:min(92vw,520px);max-height:78vh;border-radius:14px;display:block}
+.lbX{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#3a1a12;font:900 26px sans-serif;cursor:pointer}
 .askReal{position:relative;width:190px;height:190px;margin:4px auto 0;border-radius:50%;overflow:hidden;border:5px solid #fff;box-shadow:0 0 0 4px #ff8fb0,0 8px 18px rgba(58,26,18,.25)}
 .askReal video{width:100%;height:100%;object-fit:cover;display:block}
 .realTag{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:#ff3d7f;color:#fff;font:900 12px "Zen Maru Gothic",sans-serif;padding:3px 10px;border-radius:99px;white-space:nowrap}
@@ -452,6 +469,7 @@ footer{text-align:center;font-size:13px;opacity:.6;padding:8px 20px 22px}
       <button class="btn share" id="shareBtn" type="button"></button>
       <button class="btn ghost" id="again" type="button"></button>
     </div>
+    <div class="gal" id="gal"><p class="galT" id="galT"></p><div class="galRow" id="galRow"></div></div>
     <div class="photoBox">
       <svg class="pbIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
       <p class="pbT" id="pbT"></p><p class="pbS" id="pbS"></p>
@@ -462,6 +480,7 @@ footer{text-align:center;font-size:13px;opacity:.6;padding:8px 20px 22px}
   <footer id="foot"></footer>
 </div>
 
+<div class="lb" id="lb" role="dialog" aria-modal="true"><div class="lbIn" id="lbIn"></div><button class="lbX" id="lbX" type="button" aria-label="close">×</button></div>
 <div class="ov" id="ov" role="dialog" aria-modal="true"><div class="ovIn"><img id="ovImg" alt=""><p id="ovTxt"></p><button class="btn ig" id="ovShare" type="button"></button><button class="btn ghost ovX" id="ovClose" type="button"></button></div></div>
 <div class="ask" id="ask" role="dialog" aria-modal="true" aria-labelledby="askH"><div class="askIn">
   <span class="ah" style="left:22px;top:20px">♥</span><span class="ah" style="right:26px;top:54px;animation-delay:-.8s">♥</span><span class="ah" style="left:34px;top:150px;animation-delay:-1.5s;font-size:18px">♥</span>
@@ -589,7 +608,7 @@ const T = {
     orProfile:"DMが開かない時 →", pbT:"テキーラと写真撮った？", pbS:"", photoBtn:"フレームをつける", met:"テキーラに会った日 ♡", wan:"ワン♡", frameTip:"長押しで保存", shareImg:"シェア",
     pa:"甲：", youDef:"あなた", sigWord:"サイン：", nmL:"", nmPh:"お名前", sigL:"サイン", sigClr:"消す", share:"ストーリーにシェア", making:"…", saveTip:"長押しで保存", close:"閉じる",
     cardT:["テキーラに","じゃんけんで負けました"], cardScore:(y,d)=>"あなた "+y+" - "+d+" テキーラ", cardDate:"行き先：", cardNoDate:"行き先：？",
-    musNeed:"♪ タップで音", realTag:"本物のテキーラ", cpTag:"プレビュー・タップで拡大", danceTag:"優勝ダンス", askH:"インスタ交換しよ🐶", askYes:"いいよ！ @uvxteki", askNo:"契約書を見る"},
+    musNeed:"♪ タップで音", realTag:"本物のテキーラ", galT:"テキーラのアルバム📷", galMore:"もっと見る", cpTag:"プレビュー・タップで拡大", danceTag:"優勝ダンス", askH:"インスタ交換しよ🐶", askYes:"いいよ！ @uvxteki", askNo:"契約書を見る"},
   en:{tag:"CEO", title:"Janken with Tequila", sub:"Best of 3", q:"Your move?", rock:"Rock", scissors:"Scissors", paper:"Paper", lang:"日本語",
     taunts:["Only ever lost to a sock","I'm the CEO","No mercy","You may pet me","Dad is shy"],
     sayStart:"Let's go!", back:n=>n?n+", you're back!":"You're back!", xmas:"Merry Christmas!", sayNext:"Next!", call:["Rock…","Paper…","Shoot!"], boop:"boop♡", you:"You", dog:"Tequila",
@@ -606,7 +625,7 @@ const T = {
     orProfile:"Not opening? →", pbT:"Photo with Tequila?", pbS:"", photoBtn:"Add a frame", met:"The day I met Tequila ♡", wan:"Woof♡", frameTip:"Long-press to save", shareImg:"Share",
     pa:"A: ", youDef:"You", sigWord:"Signed: ", nmL:"", nmPh:"Your name", sigL:"Sign", sigClr:"Clear", share:"Share to story", making:"…", saveTip:"Long-press to save", close:"Close",
     cardT:["I lost to Tequila","at janken"], cardScore:(y,d)=>"You "+y+" - "+d+" Tequila", cardDate:"Where: ", cardNoDate:"Where: ?",
-    musNeed:"♪ Tap for sound", realTag:"The real Tequila", cpTag:"Preview · tap to enlarge", danceTag:"Victory dance", askH:"Let's swap Instagrams 🐶", askYes:"Sure! @uvxteki", askNo:"See the contract"}
+    musNeed:"♪ Tap for sound", realTag:"The real Tequila", galT:"Tequila's album📷", galMore:"See more", cpTag:"Preview · tap to enlarge", danceTag:"Victory dance", askH:"Let's swap Instagrams 🐶", askYes:"Sure! @uvxteki", askNo:"See the contract"}
 };
 
 const $ = id => document.getElementById(id);
@@ -714,7 +733,7 @@ function showResult(r,fresh){
   $("verdict").textContent = fin ? (r==="cheat"?t.champCheat:t.champ) : t[r];
   $("verdict").className = "verdict "+(r==="cheat"?"cheat":r);
   $("msg").textContent = r==="win" ? t.winMsg[Math.max(0,Math.min(M.you,2)-1)] : r==="draw" ? t.drawMsg : fin ? (r==="cheat"?t.cheatMsg+" "+t.champMsg:t.champMsg) : t.loseMsg;
-  $("cert").classList.toggle("on",fin); document.body.classList.toggle("fin",fin); if(!fin){ $("cardPrev").classList.remove("on"); } else schedPrev();
+  $("cert").classList.toggle("on",fin); document.body.classList.toggle("fin",fin); if(fin&&fresh) renderGallery(); if(!fin){ $("cardPrev").classList.remove("on"); } else schedPrev();
   { const cv=$("champVid"), dv=$("danceVid"); const was=cv.classList.contains("on"); cv.classList.toggle("on",fin); $("danceTag").textContent=t.danceTag;
     if(fin&&!was){ try{ dv.currentTime=0; const pp=dv.play(); if(pp&&pp.catch) pp.catch(()=>{}); }catch(e){} } if(!fin) try{ dv.pause(); }catch(e){} }
   if(fin) renderDoc();
@@ -897,6 +916,17 @@ function showAsk(){
   $("askH").textContent=t.askH; $("askYes").textContent=t.askYes; $("askNo").textContent=t.askNo;
   $("askYes").href="https://www.instagram.com/"+encodeURIComponent(IG.dog)+"/"; $("askDad").href="https://ig.me/m/"+encodeURIComponent(IG.dad); $("askDadT").textContent=t.dadMini;
   $("ask").classList.add("on"); sfx.sparkle(); }
+const GALLERY=[{img:"media/real-blanket.jpg"},{vid:"media/real-clip.mp4",poster:"media/real-vest.jpg"},{img:"media/real-santa.jpg"},{vid:"media/real-dance.mp4",poster:"media/real-vest.jpg"},{img:"media/real-vest.jpg"}];
+const IGI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>';
+function renderGallery(){
+  const t=T[lang]; $("galT").textContent=t.galT;
+  $("galRow").innerHTML=GALLERY.map((g,i)=>g.img?`<button class="gt" type="button" data-i="${i}"><img src="${g.img}" alt="" loading="lazy"></button>`:`<button class="gt" type="button" data-i="${i}"><video src="${g.vid}" poster="${g.poster}" muted loop playsinline preload="none"></video><span class="play"></span></button>`).join("")
+    +`<a class="gt more" href="https://www.instagram.com/${encodeURIComponent(IG.dog)}/" target="_blank" rel="noopener"><span>${IGI}${t.galMore}<br>@${IG.dog}</span></a>`;
+  $("galRow").querySelectorAll("video").forEach(v=>{ try{ const pp=v.play(); if(pp&&pp.catch) pp.catch(()=>{}); }catch(e){} });
+}
+$("galRow").addEventListener("click",e=>{ const b=e.target.closest("button.gt"); if(!b) return; const g=GALLERY[+b.dataset.i]; sfx.tap();
+  $("lbIn").innerHTML=g.img?`<img src="${g.img}" alt="">`:`<video src="${g.vid}" poster="${g.poster}" autoplay muted loop playsinline></video>`; $("lb").classList.add("on"); });
+$("lb").addEventListener("click",e=>{ if(e.target.closest(".lbIn video")) return; $("lb").classList.remove("on"); $("lbIn").innerHTML=""; });
 function copyDM(){ try{ navigator.clipboard.writeText(T[lang].dmTpl(dateChoice!==null?T[lang].dates[dateChoice][0]:(lang==="ja"?"おでかけ":"outing"))).catch(()=>{}); }catch(e){} }
 $("askYes").addEventListener("click",()=>{ sfx.tap(); setTimeout(()=>$("ask").classList.remove("on"),400); });
 $("askDad").addEventListener("click",()=>{ sfx.tap(); copyDM(); setTimeout(()=>$("ask").classList.remove("on"),400); });
