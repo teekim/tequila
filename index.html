@@ -136,9 +136,9 @@ h1{font:400 clamp(30px,9vw,44px)/1.05 "Mochiy Pop One",sans-serif;margin:14px 0 
 .champVid .realTag{background:#e6b422;color:#3a1a12}
 .cardPrev{display:none;position:relative;width:min(220px,62%);margin:16px auto 4px;padding:0;border:0;background:none;cursor:pointer}
 .cardPrev.on{display:none}
-.cert.open~.cardPrev.on{display:block}
+.cert.done~.cardPrev.on{display:block}
 .share{display:none!important}
-.cert.open~.share{display:flex!important}
+.cert.done~.share{display:flex!important}
 .cardPrev img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;box-shadow:0 8px 20px rgba(58,26,18,.22),0 0 0 3px #fff;background:#ffd9c4}
 .cpTag{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:rgba(58,26,18,.75);color:#fff;font:900 12px "Zen Maru Gothic",sans-serif;padding:3px 10px;border-radius:99px;white-space:nowrap}
 .cardPrev.busy img{opacity:.6}
@@ -167,6 +167,19 @@ body.fin .gal{display:block}
 .lb.on{display:grid}
 .lbIn img,.lbIn video{max-width:min(92vw,520px);max-height:78vh;border-radius:14px;display:block}
 .lbX{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#3a1a12;font:900 26px sans-serif;cursor:pointer}
+#doc [hidden]{display:none!important}
+.steps{display:flex;justify-content:center;gap:8px;margin:2px 0 12px}
+.steps i{width:10px;height:10px;border-radius:50%;background:#ecd9c6;transition:all .2s}
+.steps i.on{background:#e8336b;width:24px;border-radius:6px}
+.dnav{margin-top:14px}
+.phBtns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:6px 0 2px}
+.phB{display:grid;justify-items:center;gap:6px;padding:16px 8px;border-radius:16px;border:2px solid #ffd3e0;background:#fff;color:#e8336b;font:900 14px "Zen Maru Gothic",sans-serif;cursor:pointer;min-height:44px}
+.phB svg{width:34px;height:34px}
+.phB:active{transform:scale(.96)}
+.phThumb{margin:12px auto 4px;width:min(200px,70%);background:#fff;padding:8px 8px 26px;box-shadow:0 6px 14px rgba(58,26,18,.18);transform:rotate(-2deg)}
+.phThumb img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.cert.done .stamp{animation:stampIn .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes stampIn{0%{transform:rotate(-14deg) scale(2.4);opacity:0}100%{transform:rotate(-14deg) scale(1);opacity:.9}}
 .askReal{position:relative;width:190px;height:190px;margin:4px auto 0;border-radius:50%;overflow:hidden;border:5px solid #fff;box-shadow:0 0 0 4px #ff8fb0,0 8px 18px rgba(58,26,18,.25)}
 .askReal video{width:100%;height:100%;object-fit:cover;display:block}
 .realTag{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:#ff3d7f;color:#fff;font:900 12px "Zen Maru Gothic",sans-serif;padding:3px 10px;border-radius:99px;white-space:nowrap}
@@ -200,8 +213,7 @@ body.fin .gal{display:block}
 .chip:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 .sep{flex:none;width:2px;height:30px;background:var(--line);border-radius:2px;margin:0 4px}
 .style.open{display:flex}
-.played .style{display:none}
-body.fin .photoBox{display:block}
+body.fin .photoBox{display:none}
 .wardBtn{width:44px;padding:0;display:grid;place-items:center}.wardBtn svg{width:22px;height:22px}.wardBtn[aria-expanded=true]{background:#ff3d7f;color:#fff}
 .played .walker .wp{pointer-events:none}
 .walker .wp{pointer-events:visiblePainted;cursor:pointer;transform-box:fill-box;transform-origin:50% 100%}
@@ -458,20 +470,30 @@ footer{text-align:center;font-size:13px;opacity:.6;padding:8px 20px 22px}
         <div class="doc" id="doc">
           <div class="docHead"><p class="docKind" id="docKind"></p><p class="docT" id="certT"></p>
             <svg class="stamp" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="none" stroke="#e8243f" stroke-width="3"/><g fill="#e8243f"><ellipse cx="30" cy="36" rx="11" ry="9"/><circle cx="18" cy="23" r="5"/><circle cx="30" cy="17" r="5"/><circle cx="42" cy="23" r="5"/></g></svg></div>
-          <div class="parties">
+          <div class="steps" id="steps" data-s="1 2 3 4"><i></i><i></i><i></i><i></i></div>
+          <div class="parties" data-s="1 5">
             <div class="pty"><div class="av her" id="avHer"></div><input id="nm" type="text" maxlength="12" autocomplete="given-name" aria-label="name"></div>
             <div class="pact" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 34C8 26 4 19 6 13c2-6 10-7 14-1 4-6 12-5 14 1 2 6-2 13-14 21z" fill="#ff5c8a"/></svg></div>
             <div class="pty"><div class="av" id="avDog"></div><span class="ptyN" id="dogN"></span></div>
           </div>
-          <div class="row"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z" fill="#e8336b"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></svg><span class="rowL" id="dq"></span></div>
-          <div class="dopts" id="dopts"></div><p class="dhint" id="dhint" aria-live="polite"></p>
-          <div class="rules">
+          <div class="row" data-s="2"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z" fill="#e8336b"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></svg><span class="rowL" id="dq"></span></div>
+          <div class="dopts" id="dopts" data-s="2 5"></div><p class="dhint" id="dhint" aria-live="polite" data-s="2 5"></p>
+          <div class="row" data-s="3"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="#e8336b"/><circle cx="12" cy="13" r="3.4" fill="#fff"/></svg><span class="rowL" id="phL"></span></div>
+          <div class="phBtns" data-s="3">
+            <label class="phB"><input type="file" id="phCam" accept="image/*" capture="environment" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span id="phCamL"></span></label>
+            <label class="phB"><input type="file" id="phLib" accept="image/*" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg><span id="phLibL"></span></label>
+          </div>
+          <div class="phThumb" id="phThumb" data-s="5"><img id="phImg" alt=""></div>
+          <div class="rules" data-s="5">
             <span class="rule"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="#e9b26a" stroke="#8a5a2b" stroke-width="2"/><circle cx="11" cy="13" r="2" fill="#8a5a2b"/><circle cx="19" cy="11" r="1.8" fill="#8a5a2b"/><circle cx="20" cy="19" r="2.2" fill="#8a5a2b"/><circle cx="12" cy="21" r="1.6" fill="#8a5a2b"/></svg><b id="rule1"></b></span>
             <span class="rule"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 20c0-5 4-9 10-9s10 4 10 9v3H6z" fill="#e9822f"/><path d="M9 11l3-6 4 5M23 11l-3-6-4 5" fill="#d86f22"/><path d="M8 4c3 3 6 2 9 0" stroke="#ff5c8a" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M4 26h24" stroke="#3a1a12" stroke-width="2" stroke-linecap="round"/></svg><b id="rule2"></b></span>
           </div>
-          <div class="row sigRow"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z" fill="#e8336b"/><path d="M14 6l4 4" stroke="#fff" stroke-width="1.6"/><path d="M3 22h18" stroke="#3a1a12" stroke-width="1.6" stroke-linecap="round"/></svg><span class="rowL" id="sigL"></span><button class="sigClr" id="sigClr" type="button"></button></div>
-          <canvas class="sig" id="sig" aria-label="signature"></canvas>
-          <p class="docFoot" id="docFoot"></p>
+          <div class="row sigRow" data-s="4"><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z" fill="#e8336b"/><path d="M14 6l4 4" stroke="#fff" stroke-width="1.6"/><path d="M3 22h18" stroke="#3a1a12" stroke-width="1.6" stroke-linecap="round"/></svg><span class="rowL" id="sigL"></span><button class="sigClr" id="sigClr" type="button"></button></div>
+          <canvas class="sig" id="sig" aria-label="signature" data-s="4 5"></canvas>
+          <div class="dnav" data-s="1"><button class="btn ig" id="go1" type="button"></button></div>
+          <div class="dnav" data-s="3"><button class="btn ghost" id="go3" type="button"></button></div>
+          <div class="dnav" data-s="4"><button class="btn ig" id="go4" type="button"></button></div>
+          <p class="docFoot" id="docFoot" data-s="5"></p>
         </div>
       </div>
       <a class="dogLink" id="dogLink" href="https://www.instagram.com/uvxteki/" target="_blank" rel="noopener"></a>
@@ -617,7 +639,7 @@ const T = {
     igLose:"テキーラをフォロー", dadT:"パパにDM（おでかけの日程）", dadMini:"パパへの連絡はこちら → @r.b3ll0t", igDog:"@uvxteki", next:"次へ", again:"もう一回",
     woof:["ワン！","ワンワン！","ワン？"], sniff:"くんくん", pee:"しー…", oops:"見てないよね？", foot:"",
     orProfile:"DMが開かない時 →", pbT:"テキーラと写真撮った？", pbS:"", photoBtn:"フレームをつける", met:"テキーラに会った日 ♡", wan:"ワン♡", frameTip:"長押しで保存", shareImg:"シェア",
-    pa:"甲：", youDef:"あなた", sigWord:"サイン：", nmL:"", nmPh:"お名前", sigL:"サイン", sigClr:"消す", share:"ストーリーにシェア", making:"…", saveTip:"長押しで保存", close:"閉じる",
+    phL:"テキーラと写真撮る？（なくてもOK）", phCamL:"撮る", phLibL:"写真を選ぶ", go1:"次へ", go3:"スキップ", go4:"契約する", pa:"甲：", youDef:"あなた", sigWord:"サイン：", nmL:"", nmPh:"お名前", sigL:"サイン", sigClr:"消す", share:"ストーリーにシェア", making:"…", saveTip:"長押しで保存", close:"閉じる",
     cardT:["テキーラに","じゃんけんで負けました"], cardScore:(y,d)=>"あなた "+y+" - "+d+" テキーラ", cardDate:"行き先：", cardNoDate:"行き先：？",
     musNeed:"♪ タップで音", realTag:"本物のテキーラ", galT:"テキーラのアルバム📷", galMore:"もっと見る", cpTag:"プレビュー・タップで拡大", danceTag:"優勝ダンス", askH:"インスタ交換しよ🐶", askYes:"いいよ！ @uvxteki", askNo:"契約書を見る"},
   en:{tag:"CEO", title:"Janken with Tequila", sub:"Best of 3", q:"Your move?", rock:"Rock", scissors:"Scissors", paper:"Paper", lang:"日本語",
@@ -634,7 +656,7 @@ const T = {
     igLose:"Follow Tequila", dadT:"DM his dad (to plan the outing)", dadMini:"Dad's DM → @r.b3ll0t", igDog:"@uvxteki", next:"Next", again:"Again",
     woof:["Woof!","Woof woof!","Woof?"], sniff:"sniff", pee:"psss…", oops:"You saw nothing", foot:"",
     orProfile:"Not opening? →", pbT:"Photo with Tequila?", pbS:"", photoBtn:"Add a frame", met:"The day I met Tequila ♡", wan:"Woof♡", frameTip:"Long-press to save", shareImg:"Share",
-    pa:"A: ", youDef:"You", sigWord:"Signed: ", nmL:"", nmPh:"Your name", sigL:"Sign", sigClr:"Clear", share:"Share to story", making:"…", saveTip:"Long-press to save", close:"Close",
+    phL:"Photo with Tequila? (optional)", phCamL:"Take one", phLibL:"Choose", go1:"Next", go3:"Skip", go4:"Sign it", pa:"A: ", youDef:"You", sigWord:"Signed: ", nmL:"", nmPh:"Your name", sigL:"Sign", sigClr:"Clear", share:"Share to story", making:"…", saveTip:"Long-press to save", close:"Close",
     cardT:["I lost to Tequila","at janken"], cardScore:(y,d)=>"You "+y+" - "+d+" Tequila", cardDate:"Where: ", cardNoDate:"Where: ?",
     musNeed:"♪ Tap for sound", realTag:"The real Tequila", galT:"Tequila's album📷", galMore:"See more", cpTag:"Preview · tap to enlarge", danceTag:"Victory dance", askH:"Let's swap Instagrams 🐶", askYes:"Sure! @uvxteki", askNo:"See the contract"}
 };
@@ -642,7 +664,7 @@ const T = {
 const $ = id => document.getElementById(id);
 const sleep = ms => new Promise(r=>setTimeout(r,ms));
 let lang = (navigator.language||"ja").toLowerCase().startsWith("ja") ? "ja" : "en";
-let lastMe = null, lastDog = null, busy = false, last = null, treats = 0, M, dateChoice = null, herName = "", signed = false, visits = 0;
+let step = 1, herPhoto = null, lastMe = null, lastDog = null, busy = false, last = null, treats = 0, M, dateChoice = null, herName = "", signed = false, visits = 0;
 try{ herName=localStorage.getItem("tq-name")||""; visits=+(localStorage.getItem("tq-visits")||0); localStorage.setItem("tq-visits",visits+1); }catch(e){}
 const DICON=['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h12v6a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5z"/><path d="M17 11h2a2 2 0 0 1 0 4h-2"/><path d="M9 3c-1 2 1 3 0 5M13 3c-1 2 1 3 0 5"/></svg>','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v5a2 2 0 0 0 4 0V3M7 10v11M7 3v5"/><path d="M17 3c-2.5 2-2.5 7 0 9v9"/></svg>','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18l-2 10H5z"/><path d="M7 10a5 5 0 0 1 10 0"/><path d="M8 14v3M12 14v3M16 14v3"/></svg>'];
 
@@ -650,7 +672,7 @@ const DICON=['<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 function newMatch(){
   let seq = Math.random()<.6 ? ["win","lose"] : ["lose","win"];
   seq.push(Math.random()<.45 ? "cheat" : "lose");
-  M = {you:0, dog:0, seq, step:0}; dateChoice = null; signed = false; { const ce=document.getElementById("cert"); if(ce) ce.classList.remove("open"); } if(window.clearSig) clearSig();
+  M = {you:0, dog:0, seq, step:0}; dateChoice = null; signed = false; step = 1; herPhoto = null; { const ce=document.getElementById("cert"); if(ce) ce.classList.remove("open"); } if(window.clearSig) clearSig();
 }
 newMatch();
 const isFinal = () => M.dog>=2;
@@ -731,13 +753,23 @@ function renderDoc(){
   const av=$("avHer"); if(herName){ av.textContent=[...herName][0]; } else av.innerHTML=HEART;
   if(!$("avDog").firstChild){ const c=$("dog").cloneNode(true); c.removeAttribute("id"); c.removeAttribute("class"); c.setAttribute("viewBox","50 10 200 200"); c.querySelectorAll("[id]").forEach(n=>{ const id=n.id; if(["eyes","eyesSad"].includes(id)) n.style.display="none"; if(["eyesHappy","tongue"].includes(id)) n.style.display=""; if(!KEEPIDS.includes(id)) n.removeAttribute("id"); }); $("avDog").appendChild(c); }
   $("dogN").textContent=t.dog; $("nm").placeholder=t.nmPh; $("dq").textContent=t.dq; $("sigL").textContent=t.sigL; $("sigClr").textContent=t.sigClr;
+  $("phL").textContent=t.phL; $("phCamL").textContent=t.phCamL; $("phLibL").textContent=t.phLibL; $("go1").textContent=t.go1; $("go3").textContent=t.go3; $("go4").textContent=t.go4;
   $("rule1").textContent=t.rule1; $("rule2").textContent=t.rule2;
   $("dopts").innerHTML=t.dates.map((d,i)=>`<button class="dopt${i===dateChoice?" sel":""}" type="button" data-i="${i}" aria-pressed="${i===dateChoice}">${DICON[i]}<span>${d[0]}</span></button>`).join("");
   if(dateChoice===null) $("dhint").textContent="";
   $("docFoot").textContent=t.docFoot(today());
   requestAnimationFrame(sizeSig);
 }
-function openDoc(){ $("cert").classList.add("open"); renderDoc(); sfx.tap(); setTimeout(()=>$("cert").scrollIntoView({behavior:"smooth",block:"start"}),60); }
+function setStep(n){
+  step=n; const doc=$("doc");
+  doc.querySelectorAll("[data-s]").forEach(el=>{ const tags=el.dataset.s.split(" "); el.hidden = n>=5 ? !tags.includes("5") || (el.id==="phThumb" && !herPhoto) : !tags.includes(String(n)); });
+  [...$("steps").children].forEach((d,i)=>d.classList.toggle("on",i<n));
+  $("cert").classList.toggle("done",n>=5);
+  if(n===4) requestAnimationFrame(sizeSig);
+  if(n>=5){ sfx.stamp(); setTimeout(()=>sfx.sparkle(),200); schedPrev(); setTimeout(()=>$("cardPrev").scrollIntoView({behavior:"smooth",block:"center"}),700); }
+}
+function useHerPhoto(f){ if(!f) return; const u=URL.createObjectURL(f), im=new Image(); im.onload=()=>{ herPhoto=im; $("phImg").src=u; sfx.sparkle(); setStep(4); }; im.src=u; }
+function openDoc(){ $("cert").classList.add("open"); renderDoc(); setStep(step); sfx.tap(); setTimeout(()=>$("cert").scrollIntoView({behavior:"smooth",block:"start"}),60); }
 function showResult(r,fresh){
   const t=T[lang], fin=isFinal();
   if(lastMe){ const sl=(m,c,n,set)=>`<span class="sd"><span class="sl ${c}">${set[m]}</span>${n}</span>`; const yw=r==="win", dw=r==="lose"||r==="cheat"; $("vsrow").innerHTML=sl(lastMe,yw?"w":dw?"l":"",t.you,ICON)+"<b>VS</b>"+sl(lastDog,dw?"w":yw?"l":"",t.dog,PAW); }
@@ -815,7 +847,7 @@ function poopTime(){
 $("poop").addEventListener("click",()=>{ const p=$("poop"); hearts(p.getBoundingClientRect().left+30,p.getBoundingClientRect().top+20,4,"✦"); sfx.whoosh(); p.classList.remove("on"); say(T[lang].clean); });
 $("dopts").addEventListener("click", e=>{
   const b=e.target.closest(".dopt"); if(!b) return;
-  dateChoice=+b.dataset.i; const t=T[lang], l=t.dates[dateChoice][0];
+  dateChoice=+b.dataset.i; const t=T[lang], l=t.dates[dateChoice][0]; if(step===2) setTimeout(()=>setStep(3),650);
   sfx.stamp(); setTimeout(()=>sfx.sparkle(),200);
   showResult(last,false);
   $("dhint").textContent=t.picked(l);
@@ -825,6 +857,10 @@ $("dopts").addEventListener("click", e=>{
 });
 $("nm").addEventListener("input", e=>{ herName=e.target.value.trim(); schedPrev(); try{ localStorage.setItem("tq-name",herName); }catch(err){} const av=$("avHer"); if(herName) av.textContent=[...herName][0]; else av.innerHTML=HEART; });
 $("certOpen").addEventListener("click", openDoc);
+$("go1").addEventListener("click",()=>{ sfx.tap(); setStep(2); });
+$("go3").addEventListener("click",()=>{ sfx.tap(); setStep(4); });
+$("go4").addEventListener("click",()=>{ setStep(5); });
+["phCam","phLib"].forEach(id=>$(id).addEventListener("change",e=>{ useHerPhoto(e.target.files&&e.target.files[0]); e.target.value=""; }));
 
 /* signature pad */
 const SG=$("sig"), sx=SG.getContext("2d"); let drawing=false, sigW=0;
@@ -848,7 +884,12 @@ async function makeCard(){
   c.fillStyle="rgba(255,255,255,.85)"; c.font='60px "Zen Maru Gothic"'; [[120,180],[930,330],[160,900],[960,1000],[90,1450]].forEach(([x,y])=>c.fillText("✦",x,y));
   c.textAlign="center"; c.fillStyle="#3a1a12"; c.font='86px "Mochiy Pop One", sans-serif';
   c.fillText(t.cardT[0],540,250); c.font='64px "Mochiy Pop One", sans-serif'; c.fillText(t.cardT[1],540,345);
-  try{ const im=await svgImg($("dog")); c.drawImage(im,190,400,700,607); }catch(e){}
+  if(herPhoto){
+    c.save(); c.translate(540,705); c.rotate(-.04); c.shadowColor="rgba(58,26,18,.3)"; c.shadowBlur=30; c.shadowOffsetY=10; c.fillStyle="#fff"; c.fillRect(-300,-300,600,640); c.shadowBlur=0; c.shadowOffsetY=0;
+    const pw=560, ph=540, r=Math.max(pw/herPhoto.naturalWidth, ph/herPhoto.naturalHeight), iw=herPhoto.naturalWidth*r, ih=herPhoto.naturalHeight*r;
+    c.save(); c.beginPath(); c.rect(-280,-280,pw,ph); c.clip(); c.drawImage(herPhoto,-280+(pw-iw)/2,-280+(ph-ih)/2,iw,ih); c.restore(); c.restore();
+    try{ const im=await svgImg($("dog"),true); c.drawImage(im,700,860,260,225); }catch(e){}
+  } else { try{ const im=await svgImg($("dog")); c.drawImage(im,190,400,700,607); }catch(e){} }
   c.fillStyle="#fff"; c.beginPath(); c.roundRect(170,1040,740,110,55); c.fill();
   c.fillStyle="#3a1a12"; c.font='900 56px "Zen Maru Gothic", sans-serif'; c.fillText(t.cardScore(M.you,M.dog),540,1115);
   c.fillStyle="#e8336b"; c.font='64px "Mochiy Pop One", sans-serif'; c.fillText(last==="cheat"?t.champCheat:t.champ,540,1240);
