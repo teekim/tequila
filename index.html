@@ -2,8 +2,13 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<script>(function(){var B="20261204231110";fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=(v||"").trim();if(!v||v===B)return;try{if(sessionStorage.getItem("tq-reload")===v)return;sessionStorage.setItem("tq-reload",v)}catch(e){}location.replace(location.pathname+"?v="+v+location.hash)}).catch(function(){})})();</script>
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>(function(){var B="20261204231444";fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=(v||"").trim();if(!v||v===B)return;try{if(sessionStorage.getItem("tq-reload")===v)return;sessionStorage.setItem("tq-reload",v)}catch(e){}location.replace(location.pathname+"?v="+v+location.hash)}).catch(function(){})})();</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="テキーラ">
+<link rel="manifest" href="manifest.webmanifest">
 <title>テキーラとじゃんけん</title>
 <meta name="description" content="豆柴CEOテキーラと3本勝負！">
 <meta property="og:title" content="テキーラとじゃんけん">
@@ -15,7 +20,7 @@
 <meta name="theme-color" content="#ffbe8a">
 <link rel="icon" type="image/png" sizes="64x64" href="icon-64.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
-<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="apple-touch-icon" href="icon-180.png?b=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -31,8 +36,10 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Zen Maru Gothic",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+html,body{overscroll-behavior-y:none}
+@media (display-mode:standalone){body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input{-webkit-user-select:text;user-select:text}}
 .wrap{max-width:480px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column}
-.stage{background:linear-gradient(165deg,#ffbe8a 0%,#ffa3bd 100%);color:#2a1608;padding:18px 20px 0;position:relative;border-radius:0 0 36px 36px;overflow:hidden}
+.stage{background:linear-gradient(165deg,#ffbe8a 0%,#ffa3bd 100%);color:#2a1608;padding:calc(18px + env(safe-area-inset-top)) 20px 0;position:relative;border-radius:0 0 36px 36px;overflow:hidden}
 .stage::before{content:"";position:absolute;inset:auto -20% -40% -20%;height:70%;background:radial-gradient(ellipse at center,#fff4e4 0,transparent 60%);opacity:.55}
 .top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}
 .tag{font-weight:800;font-size:14px;background:#2a1608;color:#fff4e4;padding:4px 12px;border-radius:99px}
@@ -222,7 +229,7 @@ body.fin .gal{display:block}
 .askReal{position:relative;width:190px;height:190px;margin:4px auto 0;border-radius:50%;overflow:hidden;border:5px solid #fff;box-shadow:0 0 0 4px #ff8fb0,0 8px 18px rgba(58,26,18,.25)}
 .askReal video{width:100%;height:100%;object-fit:cover;display:block}
 .realTag{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:#ff3d7f;color:#fff;font:900 12px "Zen Maru Gothic",sans-serif;padding:3px 10px;border-radius:99px;white-space:nowrap}
-.ask{position:fixed;inset:0;z-index:40;display:none;place-items:center;padding:20px;background:rgba(58,26,18,.55)}
+.ask{position:fixed;inset:0;z-index:40;display:none;place-items:center;padding:calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));background:rgba(58,26,18,.55)}
 .ask.on{display:grid}
 .askIn{position:relative;width:min(360px,100%);background:linear-gradient(165deg,#fff4ec,#ffe3ec);color:#3a1a12;border-radius:30px;padding:18px 20px 20px;text-align:center;box-shadow:0 10px 0 rgba(58,26,18,.25);animation:pop .4s cubic-bezier(.3,1.5,.5,1)}
 .askDog{width:180px;margin:0 auto;animation:wig 1.6s ease-in-out infinite;transform-origin:50% 90%}
@@ -296,13 +303,13 @@ body.fin .photoBox{display:none}
 @keyframes munch{from{transform:translateY(3px) rotate(3deg)}to{transform:translateY(6px) rotate(6deg)}}
 .hrt{position:fixed;z-index:30;pointer-events:none;color:#ff5c8a;font-size:24px;line-height:1;text-shadow:0 2px 0 rgba(58,26,18,.4);animation:hrt 1.1s ease-out forwards}
 @keyframes hrt{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}20%{opacity:1;transform:translate(-50%,-80%) scale(1.1)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),-260%) scale(.9)}}
-.bunny{position:fixed;left:0;bottom:6px;width:clamp(48px,13vw,60px);z-index:19;pointer-events:none;opacity:0;transition:opacity .2s}
+.bunny{position:fixed;left:0;bottom:calc(6px + env(safe-area-inset-bottom));width:clamp(48px,13vw,60px);z-index:19;pointer-events:none;opacity:0;transition:opacity .2s}
 .bunny.show{opacity:1}
 .bunny svg{width:100%;height:auto;display:block;overflow:visible}
 .bunny.flip svg{transform:scaleX(-1)}
 .bunny.hopping .bh{animation:bhop .3s ease-in-out infinite;transform-box:fill-box}
 @keyframes bhop{50%{transform:translateY(-12px)}}
-.bowl{position:fixed;left:0;bottom:4px;width:54px;z-index:18;pointer-events:none;opacity:0;transition:opacity .3s}
+.bowl{position:fixed;left:0;bottom:calc(4px + env(safe-area-inset-bottom));width:54px;z-index:18;pointer-events:none;opacity:0;transition:opacity .3s}
 .bowl.show{opacity:1}
 .bowl svg{width:100%;height:auto;display:block}
 .kib{transition:opacity .25s}
@@ -321,7 +328,7 @@ body.fin .photoBox{display:none}
 @keyframes runoff{0%{transform:none}30%{transform:translateX(130%)}70%{transform:translateX(130%)}100%{transform:none}}
 #dog.rumble{animation:rumble .1s linear 10}
 @keyframes rumble{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
-.wpoop{position:fixed;left:0;bottom:4px;width:34px;z-index:18;pointer-events:none;opacity:0;transition:opacity .4s}
+.wpoop{position:fixed;left:0;bottom:calc(4px + env(safe-area-inset-bottom));width:34px;z-index:18;pointer-events:none;opacity:0;transition:opacity .4s}
 .wpoop.on{opacity:1}
 .wpoop svg{width:100%;height:auto;overflow:visible}
 .walker.squat .wb{transform:translateY(6px) scaleY(.88)}
@@ -337,7 +344,7 @@ body.fin .photoBox{display:none}
 .sub{margin-top:8px!important}
 .played h1,.played .sub,.played .q,.played .hands{display:none}
 .played .dogbox{height:min(52vw,230px)}.played #dog{width:min(52vw,220px)}
-.played .stage{padding-top:12px}
+.played .stage{padding-top:calc(12px + env(safe-area-inset-top))}
 .played .play{padding-top:14px}
 .played .result{margin-top:0}
 .tr{display:flex;gap:8px}
@@ -346,7 +353,7 @@ body.fin .photoBox{display:none}
 .pip i{display:inline-block;width:13px;height:13px;border-radius:50%;border:2.5px solid var(--pink);margin-left:6px;vertical-align:-1px}
 .pip i.on{background:var(--pink)}
 .dogLink{display:none!important;margin-top:6px;font-weight:900;color:var(--pink);min-height:44px;line-height:44px}
-.walker{position:fixed;left:0;bottom:4px;width:clamp(112px,30vw,140px);z-index:20;transform:translateX(-160px);pointer-events:none}
+.walker{position:fixed;left:0;bottom:calc(4px + env(safe-area-inset-bottom));width:clamp(112px,30vw,140px);z-index:20;transform:translateX(-160px);pointer-events:none}
 .walker svg{width:100%;height:auto;display:block;overflow:visible}
 .walker svg{transition:transform .22s ease}
 .walker .leg{transform-box:fill-box;transform-origin:50% 8%;transition:transform .25s}
@@ -412,7 +419,7 @@ body.fin .photoBox{display:none}
 .handle a{color:inherit;display:inline-block;min-height:40px;line-height:40px}
 .handle{font-weight:800;font-size:15px;opacity:.75;margin-top:8px}
 .score{display:flex;justify-content:center;gap:18px;margin:18px 0 0;font-weight:800;font-size:14px;opacity:.75}
-.wrap{padding-bottom:120px}
+.wrap{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 footer{text-align:center;font-size:13px;opacity:.6;padding:8px 20px 22px}
 @keyframes pop{from{transform:scale(.85);opacity:0}}
 @keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
@@ -1223,6 +1230,8 @@ paintText(); paintMus();
 if(visits>0){ say(T[lang].back(herName)); face("happy"); anim("hop"); setTimeout(()=>face("idle"),1400); }
 else if(XMAS){ say(T[lang].xmas); }
 }
+
+if("serviceWorker" in navigator && (location.protocol==="https:"||location.hostname==="localhost")){ addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{})); }
 </script>
 </body>
 </html>
