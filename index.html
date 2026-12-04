@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<script>(function(){var B="20261204230758";fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=(v||"").trim();if(!v||v===B)return;try{if(sessionStorage.getItem("tq-reload")===v)return;sessionStorage.setItem("tq-reload",v)}catch(e){}location.replace(location.pathname+"?v="+v+location.hash)}).catch(function(){})})();</script>
+<script>(function(){var B="20261204231110";fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=(v||"").trim();if(!v||v===B)return;try{if(sessionStorage.getItem("tq-reload")===v)return;sessionStorage.setItem("tq-reload",v)}catch(e){}location.replace(location.pathname+"?v="+v+location.hash)}).catch(function(){})})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>テキーラとじゃんけん</title>
 <meta name="description" content="豆柴CEOテキーラと3本勝負！">
@@ -242,6 +242,31 @@ body.fin .gal{display:block}
 .twk{animation:twinkle 2.4s ease-in-out infinite}
 .wave{animation:wv 3s ease-in-out infinite alternate}
 @keyframes wv{to{transform:translateX(-18px)}}
+.setup{display:none;padding:18px 18px 8px;text-align:center}
+.setting .setup{display:block}
+.setting .play,.setting .wardBtn,.setting .style{display:none!important}
+.stp{display:flex;justify-content:center;align-items:center;gap:6px;margin:0 0 10px}
+.stp span{display:flex;align-items:center;gap:5px;font:900 12px "Zen Maru Gothic",sans-serif;color:#b9989f}
+.stp b{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2.5px solid #e3cbd2;font:400 12px "Mochiy Pop One",sans-serif}
+.stp span.on{color:#4a2a35}.stp span.on b{background:#ff7fae;border-color:#4a2a35;color:#fff}
+.stp span.done b{background:#ffd3e2;border-color:#ff7fae;color:#ff3d7f}
+.stp i{width:14px;height:3px;border-radius:2px;background:#e3cbd2}
+.setT{font:400 clamp(20px,6vw,24px) "Mochiy Pop One",sans-serif;margin:2px 0 2px;color:#4a2a35}
+.setS{margin:0 0 12px;font-weight:700;font-size:14px;opacity:.7}
+.setGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.opt{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 6px 9px;border-radius:18px;background:#fff;border:3px solid #ead7dc;cursor:pointer;font:900 13px "Zen Maru Gothic",sans-serif;color:#4a2a35;transition:transform .15s}
+.opt:active{transform:scale(.94)}
+.opt .sw{width:100%;aspect-ratio:1.25;border-radius:12px;border:2px solid rgba(74,42,53,.15)}
+.opt .ic{width:58%;aspect-ratio:1;display:grid;place-items:center}.opt .ic svg{width:100%;height:100%}
+.opt.sel{border-color:#4a2a35;background:#fff0f6;box-shadow:0 4px 0 #4a2a35;transform:translateY(-2px)}
+.opt.sel:after{content:"♡";position:absolute;top:-10px;right:-6px;width:24px;height:24px;border-radius:50%;background:#ff5c8a;color:#fff;font:900 14px/24px sans-serif;border:2px solid #4a2a35}
+.setNav{display:flex;gap:10px;margin-top:16px}
+.setBack{flex:0 0 auto;min-height:54px;padding:0 16px;border-radius:16px;background:#fff5e6;border:3px solid #4a2a35;box-shadow:0 5px 0 #4a2a35;font:400 14px "Mochiy Pop One",sans-serif;color:#4a2a35;cursor:pointer}
+.setBack[hidden]{display:none}
+.setGo{flex:1;min-height:58px;border-radius:18px;background:linear-gradient(#ffa3c4,#ff7fae);color:#fff;border:4px solid #4a2a35;box-shadow:0 6px 0 #4a2a35,inset 0 4px 0 rgba(255,255,255,.45);font:400 19px "Mochiy Pop One",sans-serif;-webkit-text-stroke:1px #4a2a35;paint-order:stroke;cursor:pointer;animation:goPulse 1.6s ease-in-out infinite}
+@keyframes goPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+.setGo:active,.setBack:active{transform:translateY(4px);box-shadow:0 2px 0 #4a2a35}
+.setSkip{margin:10px auto 0;display:block;background:none;border:0;color:#4a2a35;opacity:.5;font:900 12px "Zen Maru Gothic",sans-serif;text-decoration:underline;min-height:36px;cursor:pointer}
 .style{display:none;gap:8px;overflow-x:auto;padding:14px 16px 2px;scrollbar-width:none;align-items:center}
 .style::-webkit-scrollbar{display:none}
 .chip{flex:none;width:48px;height:48px;border-radius:50%;border:3px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;padding:0;overflow:hidden;transition:transform .12s}
@@ -503,6 +528,7 @@ footer{text-align:center;font-size:13px;opacity:.6;padding:8px 20px 22px}
   </section>
 
   <div class="style" id="styleBar" role="toolbar" aria-label="style"></div>
+  <section class="setup" id="setup" aria-live="polite"><div class="stp" id="stp"></div><h2 class="setT" id="setT"></h2><p class="setS" id="setS"></p><div class="setGrid" id="setGrid"></div><div class="setNav"><button class="setBack" id="setBack" type="button"></button><button class="setGo" id="setGo" type="button"></button></div><button class="setSkip" id="setSkip" type="button"></button></section>
   <section class="play">
     <div class="pips" id="pips"></div>
     <p class="q" id="q">どれを出す？</p>
@@ -688,7 +714,7 @@ const LOSES_TO = k => ORDER.find(h=>BEATS[h]===k);
 const T = {
   ja:{tag:"豆柴CEO", title:"テキーラとじゃんけん", sub:"3本勝負", q:"どれ出す？", rock:"グー", scissors:"チョキ", paper:"パー", lang:"EN",
     taunts:["えへへ♡ もっとなでて","くすぐったいワン♡","いいこいいこして〜","そこ！そこがいいワン♡","しっぽ見て！ぶんぶん♪","お耳さわった？きゃっ♡","今日もかわいいでしょ？","肉球ぷにぷにする？","おやつの匂いがする…？","すき♡"],
-    sayStart:"勝負だワン！", fake1:"う、うそ…負けたワン…", fakeWin:"勝ち！", fake2:"…なーんてね♪", fakeSwap:"肉球チェンジ！", nap:"zzz…", wake:"はっ！寝てないワン！", back:n=>n?n+"、また来たワン！":"また来たワン！", xmas:"メリークリスマスだワン！", sayNext:"次いくワン", call:["じゃん","けん","ぽん！"], boop:["ぷにっ♡","もふっ♡","ぺろっ♡","すりすり♡"], you:"あなた", dog:"テキーラ",
+    sayStart:"勝負だワン！", stp:["背景","おようふく","じゃんけん"], set1T:"どこで遊ぶ？", set1S:"好きな背景をえらんでね", set2T:"テキーラに着せて♡", set2S:"おようふくをえらんでね", setNext:"つぎへ ▶", setBack:"◀", setStart:"じゃんけんスタート！", setSkip:"スキップしてすぐ遊ぶ", scN:{peach:"ピーチ",park:"こうえん",sakura:"さくら",night:"よぞら",snow:"ゆき",beach:"うみ"}, ofN:{none:"なし",bandana:"バンダナ",scarf:"マフラー",bow:"リボン",dj:"DJ",vest:"ベスト",sweater:"セーター",santa:"サンタ",party:"パーティー"}, scSay:["ここ好きワン！","いい景色だワン♪","ここにするワン？"], ofSay:["にあう？♡","どうかなワン？","かわいい？♡","これ好きワン！"], noneSay:"はだかんぼワン！", fake1:"う、うそ…負けたワン…", fakeWin:"勝ち！", fake2:"…なーんてね♪", fakeSwap:"肉球チェンジ！", nap:"zzz…", wake:"はっ！寝てないワン！", back:n=>n?n+"、また来たワン！":"また来たワン！", xmas:"メリークリスマスだワン！", sayNext:"次いくワン", call:["じゃん","けん","ぽん！"], boop:["ぷにっ♡","もふっ♡","ぺろっ♡","すりすり♡"], you:"あなた", dog:"テキーラ",
     win:"勝ち！", lose:"負け…", draw:"あいこ", champ:"テキーラの優勝！", champCheat:"肉球で優勝！",
     sayWin:["ありえないワン…","本気出すワン"], sayLose:["ここからだワン","CEOなめるなワン"], sayChamp:"ちょろいワン", sayCheat:"肉球は最強ワン", sayDraw:"マネしないで",
     winMsg:["",""], loseMsg:"", drawMsg:"", champMsg:"罰ゲーム：テキーラとおでかけ", cheatMsg:"",
@@ -705,7 +731,7 @@ const T = {
     musNeed:"♪ タップで音", realTag:"本物のテキーラ", galT:"テキーラのアルバム📷", galMore:"もっと見る", cpTag:"プレビュー・タップで拡大", danceTag:"優勝ダンス", askH:"あのね…ところで…\nインスタ交換しよ？🐶", moji:"もじもじ…", askSub:"しょうぶしてくれて ありがとうワン♡", askYes:"いいよ♡", askNo:"お散歩契約書を見る", askRe:"もういっかい あそぶ"},
   en:{tag:"CEO", title:"Janken with Tequila", sub:"Best of 3", q:"Your move?", rock:"Rock", scissors:"Scissors", paper:"Paper", lang:"日本語",
     taunts:["Hehe♡ more pets","That tickles♡","Who's a good boy? Me!","Right there♡","Look, my tail! wag wag♪","You touched my ear! Eep♡","I'm extra cute today, right?","Wanna squish my paw beans?","Do you smell like treats…?","Love you♡"],
-    sayStart:"Let's go!", fake1:"No way… I lost…", fakeWin:"You win!", fake2:"…just kidding♪", fakeSwap:"Paw swap!", nap:"zzz…", wake:"Huh?! I wasn't sleeping!", back:n=>n?n+", you're back!":"You're back!", xmas:"Merry Christmas!", sayNext:"Next!", call:["Rock…","Paper…","Shoot!"], boop:["boop♡","fluff♡","lick♡","nuzzle♡"], you:"You", dog:"Tequila",
+    sayStart:"Let's go!", stp:["Place","Outfit","Janken"], set1T:"Where shall we play?", set1S:"Pick a background", set2T:"Dress me up♡", set2S:"Pick an outfit for Tequila", setNext:"Next ▶", setBack:"◀", setStart:"Start janken!", setSkip:"Skip and play now", scN:{peach:"Peach",park:"Park",sakura:"Sakura",night:"Night",snow:"Snow",beach:"Beach"}, ofN:{none:"None",bandana:"Bandana",scarf:"Scarf",bow:"Bow",dj:"DJ",vest:"Vest",sweater:"Sweater",santa:"Santa",party:"Party"}, scSay:["I love it here!","Nice view♪","This one?"], ofSay:["Do I look cute?♡","How is it?","Cute?♡","I like this one!"], noneSay:"Naked pup!", fake1:"No way… I lost…", fakeWin:"You win!", fake2:"…just kidding♪", fakeSwap:"Paw swap!", nap:"zzz…", wake:"Huh?! I wasn't sleeping!", back:n=>n?n+", you're back!":"You're back!", xmas:"Merry Christmas!", sayNext:"Next!", call:["Rock…","Paper…","Shoot!"], boop:["boop♡","fluff♡","lick♡","nuzzle♡"], you:"You", dog:"Tequila",
     win:"You win!", lose:"You lose…", draw:"Tie", champ:"Tequila wins!", champCheat:"Paw wins it all!",
     sayWin:["Impossible…","Getting serious"], sayLose:["Here we go","Respect the CEO"], sayChamp:"Too easy", sayCheat:"Paw beats all", sayDraw:"Copycat",
     winMsg:["",""], loseMsg:"", drawMsg:"", champMsg:"Penalty: an outing with Tequila", cheatMsg:"",
@@ -810,7 +836,7 @@ function setSay(key,idx=-1){ sayKey=key; sayIdx=idx; sayNow(); }
 function paintText(){
   const t=T[lang]; document.documentElement.lang=lang;
   for(const k of ["tag","title","sub","q","foot","pbT","pbS","photoBtn"]) $(k).textContent=t[k];
-  $("lang").textContent=t.lang; renderHands(); renderPips(); sayNow();
+  $("lang").textContent=t.lang; if(typeof renderSetup==="function" && document.body.classList.contains("setting")) renderSetup(); renderHands(); renderPips(); sayNow();
   if(last) showResult(last,false);
 }
 const HEART='<svg viewBox="0 0 40 40"><path d="M20 34C8 26 4 19 6 13c2-6 10-7 14-1 4-6 12-5 14 1 2 6-2 13-14 21z" fill="#ff8fb0"/></svg>';
@@ -1043,12 +1069,32 @@ $("shareBtn").addEventListener("click", ()=>{
 
 $("wardBtn").addEventListener("click", e=>{ e.stopPropagation(); const o=$("styleBar").classList.toggle("open"); $("wardBtn").setAttribute("aria-expanded",o); sfx.tap(); if(o) $("styleBar").scrollIntoView({behavior:"smooth",block:"nearest"}); });
 $("styleBar").addEventListener("click", e=>{
-  const b=e.target.closest(".chip"); if(!b) return;
+  const b=e.target.closest(".chip"); if(!b) return; pickStyle(b); });
+function pickStyle(b){
   if(b.dataset.sc){ scene=b.dataset.sc; applyScene(); sfx.sparkle(); }
   if(b.dataset.ofPick){ outfit=b.dataset.ofPick; applyOutfit(); $("askDog").innerHTML=""; $("avDog").innerHTML=""; PK.innerHTML=""; clonePeek(); anim("hop"); face("happy"); setTimeout(()=>face("idle"),900); sfx.boop(); }
   try{ localStorage.setItem("tq-scene",scene); localStorage.setItem("tq-of",outfit); }catch(err){} schedPrev();
-  renderStyleBar();
-});
+  renderStyleBar(); if(document.body.classList.contains("setting")) renderSetup();
+}
+let suStep=1;
+function renderSetup(){
+  const t=T[lang];
+  $("stp").innerHTML=t.stp.map((l,i)=>`${i?"<i></i>":""}<span class="${i+1===suStep?"on":i+1<suStep?"done":""}"><b>${i+1<suStep?"✓":i+1}</b>${l}</span>`).join("");
+  $("setT").textContent=suStep===1?t.set1T:t.set2T; $("setS").textContent=suStep===1?t.set1S:t.set2S;
+  $("setGrid").innerHTML=suStep===1
+    ? Object.keys(SCENES).map(k=>`<button class="opt${k===scene?" sel":""}" type="button" data-sc="${k}" aria-pressed="${k===scene}"><span class="sw" style="background:${SCENE_ICON[k]}"></span>${(t.scN||{})[k]||k}</button>`).join("")
+    : Object.keys(OUTFITS).map(k=>`<button class="opt${k===outfit?" sel":""}" type="button" data-of-pick="${k}" aria-pressed="${k===outfit}"><span class="ic">${OUTFITS[k]}</span>${(t.ofN||{})[k]||k}</button>`).join("");
+  $("setBack").hidden=suStep===1; $("setBack").textContent=t.setBack;
+  $("setGo").textContent=suStep===1?t.setNext:t.setStart; $("setSkip").textContent=t.setSkip;
+}
+$("setGrid").addEventListener("click",e=>{ const b=e.target.closest(".opt"); if(!b) return; unlock(); pickStyle(b); const t=T[lang];
+  say(b.dataset.sc? pick(t.scSay) : b.dataset.ofPick==="none"? t.noneSay : pick(t.ofSay)); anim("hop"); face("happy"); setTimeout(()=>face("idle"),900);
+  window.scrollTo({top:0,behavior:"smooth"}); });
+function endSetup(){ document.body.classList.remove("setting"); setSay("sayStart"); say(T[lang].sayStart); anim("hop"); sfx.sparkle(); setTimeout(()=>$("hands").scrollIntoView({behavior:"smooth",block:"center"}),150); }
+$("setGo").addEventListener("click",()=>{ unlock(); sfx.tap(); if(suStep===1){ suStep=2; renderSetup(); $("setup").scrollIntoView({behavior:"smooth",block:"start"}); } else endSetup(); });
+$("setBack").addEventListener("click",()=>{ sfx.tap(); suStep=1; renderSetup(); });
+$("setSkip").addEventListener("click",()=>{ unlock(); endSetup(); });
+document.body.classList.add("setting"); renderSetup();
 $("lang").addEventListener("click", ()=>{ sfx.tap(); lang = lang==="ja"?"en":"ja"; paintText(); });
 
 /* ---- mini Tequila strolling across the screen ---- */
