@@ -1,5 +1,5 @@
-// Tequila janken — offline service worker (build 20261204233509)
-const V = "tq-20261204233509";
+// Tequila janken — offline service worker (build 20261204233931)
+const V = "tq-20261204233931";
 const CORE = ["./", "index.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "icon-64.png", "icon-32.png",
   "media/bark1.mp3", "media/bark2.mp3", "media/bark3.mp3", "media/bark4.mp3", "media/bark-double.mp3",
   "media/real-blanket.jpg", "media/real-vest.jpg", "media/real-santa.jpg", "media/real-sweater.jpg",

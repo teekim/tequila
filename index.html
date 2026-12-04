@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<script>(function(){var B="20261204233509";fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=(v||"").trim();if(!v||v===B)return;try{if(sessionStorage.getItem("tq-reload")===v)return;sessionStorage.setItem("tq-reload",v)}catch(e){}location.replace(location.pathname+"?v="+v+location.hash)}).catch(function(){})})();</script>
+<script>(function(){var B="20261204233931";fetch("version.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(v){v=(v||"").trim();if(!v||v===B)return;try{if(sessionStorage.getItem("tq-reload")===v)return;sessionStorage.setItem("tq-reload",v)}catch(e){}location.replace(location.pathname+"?v="+v+location.hash)}).catch(function(){})})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -436,7 +436,7 @@ footer{text-align:center;font-size:13px;opacity:.6;padding:8px 20px 22px}
 #dog{width:min(70vw,300px,33dvh)}
 h1{font-size:clamp(24px,min(9vw,5.2dvh),44px)}
 .wrap{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
-.played .wrap{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+.fin .wrap{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
 .setting h1{font-size:clamp(20px,min(7vw,4dvh),32px);margin-top:8px}
 .setting .sub{display:none}
 .setting .dogbox{height:min(48vw,23dvh)}
@@ -456,6 +456,55 @@ h1{font-size:clamp(24px,min(9vw,5.2dvh),44px)}
 .setSkip{min-height:30px;margin-top:4px}
 .setting .wrap{padding-bottom:calc(8px + env(safe-area-inset-bottom))}
 @media (max-height:700px){.q{margin-bottom:8px;font-size:19px}.pips{margin-bottom:8px}.play{padding-top:12px}.hand{padding:8px 4px 6px}}
+
+/* ---- janken screen v2 ---- */
+.pips{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:0 auto 12px;max-width:380px;background:#fff;border:3px solid #4a2a35;border-radius:20px;box-shadow:0 4px 0 #4a2a35;padding:7px 12px}
+.pips .sb{display:flex;flex-direction:column;align-items:center;gap:2px}
+.pips .sb b{font:900 12px "Zen Maru Gothic",sans-serif;color:#4a2a35}
+.pips .sl2{display:flex;gap:4px}
+.pips i{width:24px;height:24px;display:grid;place-items:center}
+.pips i svg{width:100%;height:100%;fill:#f1dde3}
+.pips .me i.on svg{fill:#ff5c8a;animation:slotPop .5s cubic-bezier(.3,1.8,.5,1)}
+.pips .tq i.on svg{fill:#e9822f;animation:slotPop .5s cubic-bezier(.3,1.8,.5,1)}
+@keyframes slotPop{0%{transform:scale(0)}100%{transform:scale(1)}}
+.pips .rd{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:linear-gradient(#ffa3c4,#ff7fae);border:3px solid #4a2a35;color:#fff;font:400 22px/1 "Mochiy Pop One",sans-serif;-webkit-text-stroke:1px #4a2a35;paint-order:stroke;margin:-14px 0}
+.pips .rd small{font:900 8px "Zen Maru Gothic",sans-serif;-webkit-text-stroke:0;letter-spacing:.06em;margin-bottom:-6px}
+.q{font-size:20px;margin-bottom:12px}
+.hands{gap:12px}
+.hand{background:#fff;border:3px solid #4a2a35;border-radius:22px;box-shadow:0 6px 0 #4a2a35;padding:12px 4px 8px;color:#4a2a35;transition:transform .12s,box-shadow .12s,opacity .2s;animation:handBob 2.2s ease-in-out infinite}
+.hand:nth-child(2){animation-delay:-.7s}.hand:nth-child(3){animation-delay:-1.4s}
+@keyframes handBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.hand svg{width:clamp(52px,16vw,70px);height:clamp(52px,16vw,70px)}
+.hand span{font:400 15px "Mochiy Pop One",sans-serif}
+.hand:hover{border-color:#4a2a35}
+.hand:active{transform:translateY(5px);box-shadow:0 1px 0 #4a2a35;animation:none}
+.hand.pick{background:#fff0f6;border-color:#4a2a35;box-shadow:0 6px 0 #ff5c8a;animation:pickJump .5s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes pickJump{0%{transform:translateY(0) scale(1)}100%{transform:translateY(-8px) scale(1.06)}}
+.hand:disabled:not(.pick){opacity:.35;animation:none;transform:scale(.94)}
+.result{background:#fff;border:4px solid #4a2a35;border-radius:26px;box-shadow:0 7px 0 #4a2a35;padding:16px 16px 18px}
+.vsrow{gap:8px;align-items:center;margin:0 0 6px}
+.vsrow .sd{font:900 12px "Zen Maru Gothic",sans-serif;opacity:1;position:relative}
+.vsrow .sd:first-child{animation:inL .45s cubic-bezier(.3,1.5,.5,1) both}
+.vsrow .sd:last-child{animation:inR .45s cubic-bezier(.3,1.5,.5,1) .08s both}
+@keyframes inL{0%{transform:translateX(-90px) rotate(-20deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes inR{0%{transform:translateX(90px) rotate(20deg);opacity:0}100%{transform:none;opacity:1}}
+.vsrow .sl{width:clamp(84px,25vw,104px);height:clamp(84px,25vw,104px);border-radius:22px;background:#fff7f0;border:3px solid #4a2a35;box-shadow:0 5px 0 #4a2a35}
+.vsrow .sl svg{width:72%;height:72%}
+.vsrow .sl.w{background:#ffe3ec;box-shadow:0 5px 0 #ff5c8a,0 0 0 5px #ffd3e2;animation:winGlow 1.2s ease-in-out infinite}
+@keyframes winGlow{50%{box-shadow:0 5px 0 #ff5c8a,0 0 0 9px #ffe9f0}}
+.vsrow .sd:has(.sl.w)::before{content:"👑";position:absolute;top:-20px;left:50%;transform:translateX(-50%) rotate(-10deg);font-size:24px;animation:crown .5s .35s cubic-bezier(.3,1.8,.5,1) both}
+@keyframes crown{0%{transform:translateX(-50%) scale(0)}100%{transform:translateX(-50%) rotate(-10deg) scale(1)}}
+.vsrow .sl.l{opacity:1;filter:grayscale(.75) brightness(1.05);transform:rotate(-6deg) scale(.92)}
+.vsrow b{display:grid;place-items:center;width:46px;height:46px;margin:-18px 0 0;border-radius:50%;background:#ffd24a;border:3px solid #4a2a35;color:#4a2a35;font:400 17px "Mochiy Pop One",sans-serif;animation:vsPop .4s .2s cubic-bezier(.3,1.8,.5,1) both}
+@keyframes vsPop{0%{transform:scale(0) rotate(-40deg)}100%{transform:scale(1) rotate(0)}}
+.verdict{font-size:clamp(28px,9vw,36px);-webkit-text-stroke:1.5px #4a2a35;paint-order:stroke;animation:vsPop .45s .3s cubic-bezier(.3,1.8,.5,1) both}
+.verdict.win{color:#ff7fae}.verdict.lose,.verdict.cheat{color:#ffb347}
+#again.nextGo{background:linear-gradient(#ffa3c4,#ff7fae);color:#fff;border:3px solid #4a2a35;box-shadow:0 5px 0 #4a2a35;font:400 18px "Mochiy Pop One",sans-serif;-webkit-text-stroke:1px #4a2a35;paint-order:stroke;border-radius:18px}
+#again.nextGo:active{transform:translateY(4px);box-shadow:0 1px 0 #4a2a35}
+.treatBtn{background:#fff5e6;color:#4a2a35;border:3px solid #4a2a35;box-shadow:0 5px 0 #4a2a35;border-radius:18px;font:400 15px "Mochiy Pop One",sans-serif}
+.treatBtn:active{transform:translateY(4px);box-shadow:0 1px 0 #4a2a35}
+@media (prefers-reduced-motion:reduce){.hand,.vsrow .sd,.vsrow b,.verdict,.vsrow .sl.w{animation:none!important}}
+@media (max-height:700px){.result{padding:12px 14px 14px}.vsrow .sl{width:78px;height:78px}.verdict{font-size:28px;margin-bottom:4px}.result .btn{min-height:48px;margin-top:8px}.pips{margin-bottom:8px}}
 </style>
 </head>
 <body>
@@ -759,7 +808,7 @@ const T = {
     dq:"行き先", dates:[["カフェ","カフェ"],["ごはん","ごはん"],["ピクニック","ピクニック"]],
     dmTpl:l=>"テキーラにじゃんけんで負けました。罰ゲームの"+l+"、いつにしますか？", copied:"DM文コピーしたよ", picked:l=>l+"に決定！",
     treat:"おやつをあげる", treatN:n=>"おやつ ×"+n, treatFull:"もうムリ…", treatSay:["許すワン","採用だワン","好きだワン","パパ、この人だワン","…あれ？"], rumble:"おなかが…", plop:"ぷりっ♪", relief:"スッキリ！パパ片付けて", clean:"パパ「すみません…」", petMuch:"なですぎワン！ぷんぷん", petBack:"…うそ。もっとなでて♡", wPetMuch:"ぷんぷん！", wPoop:["ちょっと失礼","ふんばり中…"], wPoop2:"見なかったことに",
-    igLose:"テキーラをフォロー", dadT:"パパにDM（おでかけの日程）", dadMini:"パパへの連絡はこちら → @r.b3ll0t", igDog:"@uvxteki", next:"次へ", again:"もう一回",
+    igLose:"テキーラをフォロー", dadT:"パパにDM（おでかけの日程）", dadMini:"パパへの連絡はこちら → @r.b3ll0t", igDog:"@uvxteki", next:"つぎの勝負 ▶", again:"もう一回",
     woof:["ワン！","ワンワン！","ワン？"], sniff:"くんくん", pee:"しー…", oops:"見てないよね？", foot:"",
     orProfile:"DMが開かない時 →", pbT:"テキーラと写真撮った？", pbS:"", photoBtn:"フレームをつける", met:"テキーラに会った日 ♡", wan:"ワン♡", frameTip:"長押しで保存", shareImg:"シェア",
     phL:"テキーラと写真撮る？（なくてもOK）", phCamL:"撮る", phLibL:"写真を選ぶ", go1:"次へ", go3:"スキップ", go4:"契約する", pa:"甲：", youDef:"あなた", sigWord:"サイン：", nmL:"", nmPh:"お名前", sigL:"サイン", sigClr:"消す", share:"インスタのストーリーに載せる", igTip:"画像を長押しで保存 → インスタでストーリーに追加してね", making:"…", saveTip:"長押しで保存", close:"閉じる",
@@ -776,7 +825,7 @@ const T = {
     dq:"Where", dates:[["Café","café"],["Food","food"],["Picnic","picnic"]],
     dmTpl:l=>"I lost to Tequila at janken. When's our "+l.toLowerCase()+" outing?", copied:"DM text copied", picked:l=>l+" it is!",
     treat:"Give a treat", treatN:n=>"Treats ×"+n, treatFull:"No more…", treatSay:["Forgiven","Hired","Love you","Dad, it's her","…uh oh"], rumble:"My tummy…", plop:"plop♪", relief:"Much better! Dad, clean up", clean:"Dad: \"So sorry…\"", petMuch:"Too many pets! Hmph!", petBack:"…just kidding. More pets♡", wPetMuch:"Hmph!", wPoop:["Excuse me","Working on it…"], wPoop2:"You saw nothing",
-    igLose:"Follow Tequila", dadT:"DM his dad (to plan the outing)", dadMini:"Dad's DM → @r.b3ll0t", igDog:"@uvxteki", next:"Next", again:"Again",
+    igLose:"Follow Tequila", dadT:"DM his dad (to plan the outing)", dadMini:"Dad's DM → @r.b3ll0t", igDog:"@uvxteki", next:"Next round ▶", again:"Again",
     woof:["Woof!","Woof woof!","Woof?"], sniff:"sniff", pee:"psss…", oops:"You saw nothing", foot:"",
     orProfile:"Not opening? →", pbT:"Photo with Tequila?", pbS:"", photoBtn:"Add a frame", met:"The day I met Tequila ♡", wan:"Woof♡", frameTip:"Long-press to save", shareImg:"Share",
     phL:"Photo with Tequila? (optional)", phCamL:"Take one", phLibL:"Choose", go1:"Next", go3:"Skip", go4:"Sign it", pa:"A: ", youDef:"You", sigWord:"Signed: ", nmL:"", nmPh:"Your name", sigL:"Sign", sigClr:"Clear", share:"Share to Instagram Story", igTip:"Long-press to save, then add it to your Instagram Story", making:"…", saveTip:"Long-press to save", close:"Close",
@@ -862,7 +911,8 @@ $("mus").addEventListener("click", e=>{ e.stopPropagation(); ac(); unlocked=true
 
 /* ---- UI ---- */
 function renderHands(){ $("hands").innerHTML = ORDER.map(k=>`<button class="hand" type="button" data-k="${k}">${ICON[k]}<span>${T[lang][k]}</span></button>`).join(""); }
-function renderPips(){ const t=T[lang], row=(n,c)=>`<span class="pip">${n}${[0,1].map(i=>`<i class="${i<c?"on":""}"></i>`).join("")}</span>`; $("pips").innerHTML = row(t.you,M.you)+row(t.dog,M.dog); }
+function renderPips(){ const t=T[lang], H='<svg viewBox="0 0 24 24"><path d="M12 21C5 16 2 12 3.5 8 5 4.5 10 4.3 12 8c2-3.7 7-3.5 8.5 0C22 12 19 16 12 21z"/></svg>', P='<svg viewBox="0 0 24 24"><ellipse cx="12" cy="15.5" rx="5.2" ry="4.4"/><circle cx="6" cy="10" r="2.2"/><circle cx="10" cy="6.6" r="2.2"/><circle cx="14" cy="6.6" r="2.2"/><circle cx="18" cy="10" r="2.2"/></svg>', slots=(c,ic)=>[0,1].map(i=>`<i class="${i<c?"on":""}">${ic}</i>`).join(""), rd=Math.min(3,M.you+M.dog+1);
+  $("pips").innerHTML = `<span class="sb me"><b>${t.you}</b><span class="sl2">${slots(M.you,H)}</span></span><span class="rd"><small>ROUND</small>${rd}</span><span class="sb tq"><b>${t.dog}</b><span class="sl2">${slots(M.dog,P)}</span></span>`; }
 function face(mode){ $("eyes").style.display=mode==="idle"?"":"none"; $("eyesHappy").style.display=mode==="happy"?"":"none"; $("eyesSad").style.display=mode==="sad"?"":"none"; $("tongue").style.display=mode==="happy"?"":"none"; }
 function anim(cls){ const d=$("dog"); d.classList.remove("shake","hop","droop","squish","run","rumble"); void d.offsetWidth; if(cls) d.classList.add(cls); }
 let sayKey="sayStart", sayIdx=-1;
@@ -916,7 +966,7 @@ function showResult(r,fresh){
   $("shareBtn").innerHTML=IGI+"<span></span>"; $("shareBtn").lastChild.textContent=t.share;
   $("igLabel").textContent=t.igLose; $("dadCard").classList.toggle("on",fin); $("dadT").textContent=t.dadT; $("dadH").textContent="@"+IG.dad+(dateChoice!==null?" ・ "+t.dates[dateChoice][0]:""); $("dadCard").href="https://ig.me/m/"+encodeURIComponent(IG.dad); { const mk=(h,txt)=>{ const a=document.createElement("a"); a.href="https://www.instagram.com/"+encodeURIComponent(h)+"/"; a.target="_blank"; a.rel="noopener"; a.textContent=txt; return a; }; $("handle").replaceChildren(mk(IG.dad,t.orProfile+" @"+IG.dad)); } $("igBtn").href="https://www.instagram.com/"+encodeURIComponent(IG.dog)+"/";
   $("dogLink").textContent=t.igDog; $("dogLink").href="https://www.instagram.com/"+encodeURIComponent(IG.dog)+"/";
-  $("again").textContent = fin ? t.again : t.next;
+  $("again").textContent = fin ? t.again : t.next; $("again").classList.toggle("nextGo",!fin);
   $("result").classList.add("on");
   if(fresh){ document.body.classList.add("played"); window.scrollTo({top:0,behavior:"smooth"}); }
 }
